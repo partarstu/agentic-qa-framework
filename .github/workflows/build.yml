@@ -146,7 +146,6 @@ jobs:
 
   unit-tests:
     name: Unit tests
-    needs: compile
     if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -168,8 +167,9 @@ jobs:
           path: ~/.npm
           key: npm-${{ runner.os }}-${{ hashFiles('ui_test_execution_agent/src/main/frontend/package-lock.json') }}
 
+      # It builds every module itself, since a job gets no output of another, so it starts without waiting for the compile job.
       - name: Build and unit tests of all modules
-        run: mvn -B verify -P linux
+        run: mvn -B -T 1C verify -P linux
 
   dependency-check:
     name: OWASP dependency-check
@@ -227,8 +227,7 @@ jobs:
 
   integration:
     name: Integration tests
-    needs: unit-tests
-    if: ${{ !cancelled() && (inputs.run_integration_tests || (github.event_name == 'pull_request' && !github.event.repository.private)) && contains(fromJSON('["success","skipped"]'), needs.unit-tests.result) }}
+    if: inputs.run_integration_tests || (github.event_name == 'pull_request' && !github.event.repository.private)
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

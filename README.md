@@ -361,7 +361,7 @@ mvn -B test -P linux -Dtest.excluded.groups= -Dgroups=integration -Djacoco.skip=
 
 ### Continuous Integration
 
-The GitHub workflows in `.github/workflows/` pin every action to a commit SHA with its version as a comment. The **Build** workflow (`build.yml`) runs by hand in a private repository, and in a public one also on every pull request, with every job but the retrieval check, which runs only by hand. A manual run shows one checkbox per group of jobs: **Compile, unit tests and the static checks** (stages 1 and 2) and **Run the integration tests** (both ticked by default), and **Run the retrieval check** (unticked). It runs in stages: a job starts only once the jobs it needs succeeded or were left unticked, so a compile error skips the tests and failed unit tests skip the integration tests. A newer run of a branch cancels its running build. Build publishes no image.
+The GitHub workflows in `.github/workflows/` pin every action to a commit SHA with its version as a comment. The **Build** workflow (`build.yml`) runs by hand in a private repository, and in a public one also on every pull request, with every job but the retrieval check, which runs only by hand. A manual run shows one checkbox per group of jobs: **Compile, unit tests and the static checks** (stages 1 and 2) and **Run the integration tests** (both ticked by default), and **Run the retrieval check** (unticked). It runs in stages: a job starts only once the jobs it needs succeeded or were left unticked. The unit and the integration tests need no other job, since each builds the modules itself (a job gets no output of another), so they start right away and a compile error fails them too; failed unit tests skip the jobs that need them. A newer run of a branch cancels its running build. Build publishes no image.
 
 | Stage | Job | Needs | What it checks |
 |---|---|---|---|
@@ -370,9 +370,9 @@ The GitHub workflows in `.github/workflows/` pin every action to a commit SHA wi
 | 1 | `dashboard-ui` | - | `npm ci`, `lint`, `build` and `test` of `orchestrator/ui` and `npm audit --omit=dev --audit-level=high` |
 | 1 | `architecture` | - | The CALM validation (*Architecture model (CALM)*) |
 | 1 | `security` | - | Semgrep Community Edition with the `p/java` ruleset; a finding fails the job |
-| 2 | `unit-tests` | `compile` | `mvn -B verify -P linux`, the unit tests of every module (from the Maven cache, not from the `compile` job's output) |
+| 1 | `unit-tests` | - | `mvn -B -T 1C verify -P linux`, the unit tests of every module, built in parallel (from the Maven cache, not from the `compile` job's output) |
 | 2 | `dependency-check` | `compile` | OWASP `dependency-check-maven` over the Maven dependencies and the npm lock files of the dashboard and the UI agent's panel, failing at a CVSS score of 7. It reads the NVD API key from the repository secret `NVD_API_KEY` and caches the vulnerability database; the false positives are suppressed in `dependency-check-suppressions.xml`, each with its reason; the report is uploaded as an artifact; a run without the key (a pull request from a fork) ends with a notice instead of scanning |
-| 3 | `integration` | `unit-tests` | Only when **Run the integration tests** is ticked: the integration tests (*Integration Tests*) |
+| 1 | `integration` | - | Only when **Run the integration tests** is ticked: the integration tests (*Integration Tests*) |
 | 3 | `retrieval` | `unit-tests` | Only when **Run the retrieval check** is ticked: builds the RAG sync and embedding images and runs the retrieval check (`RetrievalCheckTest` of `agent_core`, tagged `retrieval`), which syncs the test corpus into a real Qdrant with those images (two runs) and checks that the runs agree, find the expected documents and keep the stored reference results, then uploads `agent_core/target/retrieval-check/` |
 
 `cla.yml` checks the contributor licence agreement of pull requests.
