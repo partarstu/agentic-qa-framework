@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { ACTIVITY_LIMIT, applyLiveEvent, INITIAL_LIVE_STATE, SEEN_LIMIT, type LiveEvent, type LiveState } from './liveState';
 
-const RUNNING = { task_id: 'task-1', agent_id: 'design', description: 'Design tests', current_activity: 'Reading the story' };
+const RUNNING = { taskId: 'task-1', agentId: 'design', description: 'Design tests', currentActivity: 'Reading the story' };
 
 function run(events: LiveEvent[], state: LiveState = INITIAL_LIVE_STATE) {
   const started: string[] = [];
@@ -19,21 +19,21 @@ function run(events: LiveEvent[], state: LiveState = INITIAL_LIVE_STATE) {
   return { state, started, ended };
 }
 
-const activity = (task_id: string, text = 'Working'): LiveEvent => ({ type: 'activity', task_id, agent_id: 'design', text, receivedAt: 1 });
+const activity = (taskId: string, text = 'Working'): LiveEvent => ({ type: 'activity', taskId, agentId: 'design', text, receivedAt: 1 });
 const snapshot = (...tasks: (typeof RUNNING)[]): LiveEvent => ({ type: 'snapshot', tasks });
-const poll = (...taskIds: string[]): LiveEvent => ({ type: 'poll', tasks: taskIds.map((task_id) => ({ task_id, agent_id: 'design' })) });
+const poll = (...taskIds: string[]): LiveEvent => ({ type: 'poll', tasks: taskIds.map((taskId) => ({ taskId, agentId: 'design' })) });
 
 describe('applyLiveEvent', () => {
   it('takes the running tasks of a snapshot without announcing them', () => {
     const { state, started } = run([snapshot(RUNNING)]);
 
-    expect(state.running).toEqual({ 'task-1': { task_id: 'task-1', agent_id: 'design', current_activity: 'Reading the story' } });
+    expect(state.running).toEqual({ 'task-1': { taskId: 'task-1', agentId: 'design', currentActivity: 'Reading the story' } });
     expect(state.synced).toBe(true);
     expect(started).toEqual([]);
   });
 
   it('replaces the running tasks with those of a later snapshot', () => {
-    const { state } = run([snapshot(RUNNING), activity('task-2'), snapshot({ ...RUNNING, task_id: 'task-3' })]);
+    const { state } = run([snapshot(RUNNING), activity('task-2'), snapshot({ ...RUNNING, taskId: 'task-3' })]);
 
     expect(Object.keys(state.running)).toEqual(['task-3']);
   });
@@ -42,7 +42,7 @@ describe('applyLiveEvent', () => {
     const { state, started } = run([snapshot(), activity('task-2', 'Reading'), activity('task-2', 'Writing')]);
 
     expect(started).toEqual(['task-2']);
-    expect(state.running['task-2'].current_activity).toBe('Writing');
+    expect(state.running['task-2'].currentActivity).toBe('Writing');
     expect(state.activity.map(({ text, key }) => [key, text])).toEqual([[1, 'Reading'], [2, 'Writing']]);
   });
 
@@ -60,7 +60,7 @@ describe('applyLiveEvent', () => {
     const { state, started } = run([snapshot(), poll('task-2')]);
 
     expect(started).toEqual(['task-2']);
-    expect(state.running['task-2']).toEqual({ task_id: 'task-2', agent_id: 'design', current_activity: null });
+    expect(state.running['task-2']).toEqual({ taskId: 'task-2', agentId: 'design', currentActivity: null });
   });
 
   it('records the tasks of a poll before the first snapshot silently', () => {
@@ -71,7 +71,7 @@ describe('applyLiveEvent', () => {
   });
 
   it('neither announces nor runs again a finished task that a poll still lists', () => {
-    const { state, started, ended } = run([snapshot(), activity('task-2'), { type: 'done', task_id: 'task-2', status: 'COMPLETED' }, poll('task-2')]);
+    const { state, started, ended } = run([snapshot(), activity('task-2'), { type: 'done', taskId: 'task-2', status: 'COMPLETED' }, poll('task-2')]);
 
     expect(started).toEqual(['task-2']);
     expect(ended).toEqual(['COMPLETED']);
@@ -79,7 +79,7 @@ describe('applyLiveEvent', () => {
   });
 
   it('does not run a finished task again on a late activity event', () => {
-    const { state } = run([snapshot(), activity('task-2'), { type: 'done', task_id: 'task-2', status: 'FAILED' }, activity('task-2', 'late')]);
+    const { state } = run([snapshot(), activity('task-2'), { type: 'done', taskId: 'task-2', status: 'FAILED' }, activity('task-2', 'late')]);
 
     expect(state.running).toEqual({});
     expect(state.activity.at(-1)?.text).toBe('late');

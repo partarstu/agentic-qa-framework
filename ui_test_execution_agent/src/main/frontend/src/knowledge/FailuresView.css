@@ -1,0 +1,106 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Failures: a time axis of the hints, then each hint as a card */
+@layer components {
+  .failures,
+  .failures-page {
+    display: grid;
+    gap: var(--space-3);
+
+    & > h3 {
+      font-size: var(--text-lg);
+    }
+  }
+
+  .failures-search {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    inline-size: min(100%, 32rem);
+    justify-self: center;
+
+    & > form,
+    & > .node-hits {
+      justify-self: stretch;
+    }
+  }
+
+  .hint-axis {
+    inline-size: 100%;
+    max-inline-size: 52rem;
+    block-size: auto;
+
+    & .trend-axis {
+      fill: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+    }
+  }
+
+  .hint-mark line {
+    stroke: var(--warning);
+    stroke-width: 2;
+  }
+
+  .hint-mark-expired line {
+    stroke: var(--muted);
+    stroke-dasharray: 4 3;
+  }
+
+  .hint-dot {
+    fill: var(--warning);
+  }
+
+  .hint-dot-unresolved {
+    fill: var(--panel);
+    stroke: var(--failed);
+    stroke-width: 2;
+  }
+
+  .hint-expiry {
+    fill: var(--muted);
+  }
+
+  .hints {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hint {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--raised);
+    border-inline-start: 3px solid var(--warning);
+    border-radius: var(--radius-sm);
+  }
+
+  .hint-expired {
+    border-inline-start-color: var(--rule);
+  }
+
+  .hint-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .hint-unresolved {
+    color: var(--failed);
+    font-weight: 600;
+  }
+
+  .hint-resolution {
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--passed);
+  }
+}

@@ -1,0 +1,285 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Knowledge tab: the graph's readouts, the view tabs, then one question-first view at a time, and what the views share */
+@layer components {
+  .knowledge {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .knowledge-head {
+    display: grid;
+    gap: var(--space-3);
+
+    & h2 {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+  }
+
+  /*
+   * The graph's numbers as one compact row of tiles, the coverage ones two columns wide for their bar; where the row does not fit
+   * it scrolls sideways instead of wrapping, so the views stay on the first screen and no tile is left alone on a line
+   */
+  .readouts-scroller {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: thin;
+  }
+
+  .readouts {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(7.5rem, 1fr);
+    gap: var(--space-2);
+
+    & > * {
+      scroll-snap-align: start;
+    }
+  }
+
+  .readout {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    padding: var(--space-2) var(--space-3);
+    background: var(--raised);
+    border-radius: var(--radius-lg);
+
+    & dt {
+      color: var(--muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    & dd {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+  }
+
+  .readout-skeleton {
+    block-size: 4.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .readout-coverage {
+    grid-column: span 2;
+  }
+
+  .readout-quiet dd {
+    color: var(--muted);
+    font-size: var(--text-md);
+    font-weight: 600;
+  }
+
+  .readout-coverage dd {
+    display: grid;
+    grid-template-columns: auto minmax(6rem, 1fr);
+    align-items: center;
+    gap: 0 var(--space-2);
+  }
+
+  .readout-detail {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+
+  /* One line of views that scrolls sideways on a narrow screen instead of wrapping; the focus scrolls a view into sight */
+  .knowledge-tabs.tab-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-block-end: 1px solid var(--rule);
+    scrollbar-width: none;
+
+    & [role="tab"] {
+      flex: none;
+    }
+  }
+
+  .knowledge-view {
+    min-inline-size: 0;
+  }
+
+  /* The table or list behind a chart or a canvas, for reading it as text and reaching it from the keyboard */
+  .table-alternative {
+    font-size: var(--text-sm);
+
+    & summary {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    & table {
+      margin-block-start: var(--space-2);
+      font-size: var(--text-xs);
+    }
+
+    & th,
+    & td {
+      padding: var(--space-1) var(--space-3);
+      text-align: end;
+      border-block-start: 1px solid var(--rule);
+    }
+
+    & th[scope="row"] {
+      text-align: start;
+      font-weight: 400;
+    }
+  }
+
+  .view-panel {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: var(--text-xs);
+
+    & li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+  }
+
+  .kind-swatch,
+  .ring-swatch,
+  .layer-swatch,
+  .swatch {
+    display: inline-block;
+    flex: none;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 3px;
+  }
+
+  .kind-composite {
+    background: var(--kind-composite);
+  }
+
+  .kind-atomic {
+    background: var(--kind-atomic);
+  }
+
+  .kind-element {
+    background: var(--kind-element);
+    rotate: 45deg;
+    scale: 0.85;
+  }
+
+  .kind-test_case {
+    background: var(--kind-test-case);
+  }
+
+  .ring-swatch {
+    border: 3px solid;
+  }
+
+  .ring-warning {
+    border-color: var(--warning);
+  }
+
+  .ring-failed {
+    border-color: var(--failed);
+  }
+
+  .ring-active {
+    border: 0;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .ring-lens {
+    border: 2px dotted var(--ink);
+  }
+
+  .layer-procedure,
+  .layer-prerequisite,
+  .layer-effect {
+    border-radius: 50%;
+  }
+
+  .layer-procedure {
+    background: var(--series-1);
+  }
+
+  .layer-prerequisite {
+    background: var(--series-2);
+  }
+
+  .layer-effect {
+    background: var(--series-3);
+  }
+
+  .series-1 {
+    fill: var(--series-1);
+    background: var(--series-1);
+  }
+
+  .series-2 {
+    fill: var(--series-2);
+    background: var(--series-2);
+  }
+
+  .series-3 {
+    fill: var(--series-3);
+    background: var(--series-3);
+  }
+
+  .series-4 {
+    fill: var(--series-4);
+    background: var(--series-4);
+  }
+
+  .status-passed {
+    fill: var(--passed);
+    background: var(--passed);
+  }
+
+  .status-failed {
+    fill: var(--failed);
+    background: var(--failed);
+  }
+
+  .status-muted {
+    fill: var(--muted);
+    background: var(--muted);
+  }
+
+  .canvas-tooltip {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    max-inline-size: 22rem;
+    padding: var(--space-1) var(--space-2);
+    translate: 12px 12px;
+    pointer-events: none;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-2);
+    font-size: var(--text-xs);
+
+    & span {
+      color: var(--muted);
+    }
+  }
+}

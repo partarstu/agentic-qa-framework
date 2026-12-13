@@ -1,0 +1,41 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+@layer components {
+  /* The signal head keeps its own dark body in both themes, so its lamps read like real lamps */
+  .signal-mark-head {
+    fill: #141B24;
+    stroke: #55606F;
+    stroke-width: 1;
+  }
+
+  .signal-mark-lamp {
+    fill: #3A4554;
+  }
+
+  .signal-mark-bottom {
+    fill: #3CC8BA;
+  }
+
+  .signal-mark-waiting {
+    & .signal-mark-bottom {
+      fill: #3A4554;
+    }
+
+    & .signal-mark-top {
+      fill: #E2A43E;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: lamp 1.2s ease-in-out infinite;
+      }
+    }
+  }
+
+  @keyframes lamp {
+    50% {
+      opacity: 0.45;
+    }
+  }
+}

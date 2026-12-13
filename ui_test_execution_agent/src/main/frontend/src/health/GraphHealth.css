@@ -1,0 +1,282 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+@layer components {
+  .health {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+
+    & > .section-head {
+      margin-block-end: 0;
+    }
+
+    @container (width < 40rem) {
+      padding: var(--space-4);
+    }
+  }
+
+  .health-loading {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .health-skeleton-verdict {
+    block-size: 5rem;
+  }
+
+  .health-skeleton-row {
+    block-size: 3.5rem;
+  }
+
+  /* The verdict: the worst severity found, as a shield in its colour with the counts behind it */
+  .health-verdict {
+    --tone: var(--passed);
+    --tone-soft: var(--passed-soft);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: var(--tone-soft);
+    border-radius: var(--radius-lg);
+  }
+
+  .health-verdict-warning {
+    --tone: var(--warning);
+    --tone-soft: var(--warning-soft);
+  }
+
+  .health-verdict-critical {
+    --tone: var(--failed);
+    --tone-soft: var(--failed-soft);
+  }
+
+  .health-verdict-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    color: var(--tone);
+    background: var(--panel);
+    border-radius: 50%;
+    box-shadow: var(--shadow-1);
+  }
+
+  .health-verdict-text {
+    display: grid;
+    gap: 0.125rem;
+  }
+
+  .health-verdict-title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .health-verdict-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    color: var(--ink);
+    font-weight: 600;
+
+    & > span {
+      white-space: nowrap;
+    }
+
+    /* Each separator trails its count, so a wrapped line never starts with one */
+    & > span:not(:last-child)::after {
+      content: "·";
+      margin-inline-start: var(--space-3);
+      color: var(--muted);
+    }
+  }
+
+  /* The counts per severity double as the filter of the list below */
+  .stat-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .stat-tile {
+    --tone: var(--ink);
+    position: relative;
+    display: grid;
+    gap: 0.125rem;
+    padding: var(--space-3) var(--space-4);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-color: var(--field-border);
+    }
+
+    &:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (forced-colors: active) {
+      &:has(input:checked) {
+        border-width: 3px;
+      }
+    }
+  }
+
+  .stat-tile-critical {
+    --tone: var(--failed);
+  }
+
+  .stat-tile-warning {
+    --tone: var(--warning);
+  }
+
+  .stat-tile-ok {
+    --tone: var(--passed);
+  }
+
+  .stat-tile-label {
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .stat-tile-value {
+    color: var(--tone);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .categories {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+
+    & > li + li {
+      border-block-start: 1px solid var(--rule);
+    }
+  }
+
+  .category summary {
+    display: grid;
+    grid-template-columns: auto 7.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+
+    &:hover {
+      background: var(--raised);
+    }
+
+    & .aspect {
+      justify-self: start;
+    }
+
+    @container (width < 40rem) {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+
+      & .aspect {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      & .category-text {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      & .category-count {
+        grid-row: 1 / span 2;
+        grid-column: 3;
+      }
+    }
+  }
+
+  .category-text {
+    display: grid;
+    gap: 0.1rem;
+    min-inline-size: 0;
+  }
+
+  .category-name {
+    font-weight: 650;
+  }
+
+  .category-description {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+
+  .category-count {
+    min-inline-size: 2rem;
+    padding: 0 var(--space-2);
+    border-radius: 999px;
+    background: var(--raised);
+    font-weight: 650;
+    text-align: center;
+  }
+
+  .category-findings {
+    margin: 0 var(--space-3) var(--space-3) calc(var(--space-3) + 18px + var(--space-3));
+  }
+
+  .findings {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+
+    /* A finding reads as one row, its text first and its actions trailing at the end, wrapping under it on a narrow screen */
+    & li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1) var(--space-3);
+      padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+      background: var(--raised);
+      border-radius: var(--radius-sm);
+      overflow-wrap: anywhere;
+
+      & > span:first-child {
+        flex: 1 1 20rem;
+        padding-block: var(--space-1);
+      }
+    }
+  }
+
+  .finding-refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-inline-start: auto;
+
+    & > button.quiet {
+      color: var(--accent);
+    }
+  }
+}

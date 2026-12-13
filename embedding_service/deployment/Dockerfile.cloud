@@ -1,0 +1,53 @@
+#
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+# SPDX-License-Identifier: AGPL-3.0-only
+# Full license text and warranty disclaimer: LICENSE in the repository root.
+#
+
+FROM amazoncorretto:27.0.1-al2023-headless@sha256:50eb062ff2ecbaad147774908765c75bf33480dd80b6955b7b70b13a9457eff2
+
+ARG APP_DIR=/app
+ARG APP_LOG_DIR=${APP_DIR}/log
+ARG SOURCE_JAR_PATH=embedding_service/target/embedding-service-*.jar
+ARG DESTINATION_JAR_PATH=${APP_DIR}/app.jar
+ARG SOURCE_MODEL_PATH=embedding_service/target/model
+ARG MODEL_DIR=${APP_DIR}/local_models/embedding_model
+ARG TOKENIZER_CACHE_DIR=${APP_DIR}/.djl.ai
+
+RUN dnf install -y libstdc++ shadow-utils ca-certificates && dnf clean all
+
+RUN mkdir -p ${APP_DIR} ${APP_LOG_DIR} ${TOKENIZER_CACHE_DIR}
+
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+
+# Owned at the copy, since a later chown would store the 1.1 GB model in a second layer.
+RUN chown appuser:appgroup ${APP_DIR} ${APP_LOG_DIR} ${TOKENIZER_CACHE_DIR}
+COPY --chown=appuser:appgroup ${SOURCE_JAR_PATH} ${DESTINATION_JAR_PATH}
+COPY --chown=appuser:appgroup ${SOURCE_MODEL_PATH} ${MODEL_DIR}
+
+# The build fetches the model only at package, so files left by a test build alone cannot serve a check.
+RUN for file in tokenizer.json onnx/model.onnx onnx/model.onnx_data; do \
+        test -s "${MODEL_DIR}/${file}" \
+            || { echo "The model lacks ${file}: build it with 'mvn package -pl agent_core,embedding_service -am'." >&2; exit 1; }; \
+    done
+
+USER appuser
+
+WORKDIR ${APP_DIR}
+
+ENV APP_JAR_PATH=${DESTINATION_JAR_PATH}
+ENV LOG_DIR=${APP_LOG_DIR}
+ENV DEPLOYMENT_ENV="cloud"
+ENV TZ="Europe/Vienna"
+# The tokenizer extracts its native library there; the service user has no home directory.
+ENV DJL_CACHE_DIR=${TOKENIZER_CACHE_DIR}
+
+# The service reads AGENT_HOST and PORT through AgentConfig; the model path is relative to the working directory.
+ENV AGENT_HOST="0.0.0.0"
+ENV PORT="8080"
+
+EXPOSE 8080
+
+# Dependencies still call the deprecated sun.misc.Unsafe memory-access methods, which JDK 27 otherwise warns about (JEP 498), and
+# the native libraries (ONNX Runtime, tokenizers) load through restricted methods, which a later JDK blocks without native access (JEP 472).
+ENTRYPOINT ["java", "--sun-misc-unsafe-memory-access=allow", "--enable-native-access=ALL-UNNAMED", "-jar", "/app/app.jar"]

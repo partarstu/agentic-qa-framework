@@ -14,8 +14,8 @@ export async function getStreamToken(): Promise<string> {
   if (cached && cached.sessionToken === sessionToken && cached.expiresAt - Date.now() > RENEW_BEFORE_EXPIRY_MS) {
     return cached.token;
   }
-  const response = await request<{ stream_token: string; expires_at: string }>('/api/dashboard/stream-token', { method: 'POST' });
-  cached = { token: response.stream_token, expiresAt: new Date(response.expires_at).getTime(), sessionToken };
+  const response = await request<{ streamToken: string; expiresAt: string }>('/api/dashboard/stream-token', { method: 'POST' });
+  cached = { token: response.streamToken, expiresAt: new Date(response.expiresAt).getTime(), sessionToken };
   return cached.token;
 }
 

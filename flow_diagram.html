@@ -1,9 +1,10 @@
 <!--
-SPDX-FileCopyrightText: 2025-2026 Taras Paruta (partarstu@gmail.com)
 
-SPDX-License-Identifier: AGPL-3.0-only
+    Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+    SPDX-License-Identifier: AGPL-3.0-only
+    Full license text and warranty disclaimer: LICENSE in the repository root.
+
 -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,63 +64,73 @@ SPDX-License-Identifier: AGPL-3.0-only
             <div class="mermaid">
 graph TD
     subgraph "Workflow 4: RAG Database Update"
-        RAG1[API call<br>/update-jira-db] --> RAG2[Orchestrator acquires<br>the project's sync lock];
-        RAG2 --> RAG3[rag-sync job syncs Jira issues<br>via Jira REST API to Vector DB];
-        RAG3 --> RAG4[Return update summary];
-        RAG4 --> RAG5((End));
-        RAG6[API call<br>/update-confluence-db] --> RAG7[rag-sync job syncs Confluence pages<br>and attachments to Vector DB];
-        RAG7 --> RAG4;
+        RAG1["API call<br>/update-jira-db, /update-test-case-db,<br>/update-confluence-db, /update-sharepoint-db"] --> RAG2{"Orchestrator takes<br>the scope's sync lock"};
+        RAG2 -- Held by another run --> RAG3[Answer 409];
+        RAG2 -- Taken --> RAG4["Start the RAG sync as a Cloud Run job<br>or through the local sync service"];
+        RAG4 --> RAG5["RAG sync ingests the Jira issues, test cases,<br>Confluence pages or SharePoint files<br>into the vector database"];
+        RAG4 --> RAG6["Answer 202: sync started"];
+        RAG3 --> RAG7((End));
+        RAG6 --> RAG7;
     end
 
     subgraph "Workflow 3: Test Execution and Reporting"
-        TE1[API call /execute-tests] --> TE2[Fetch TCs which are ready for automated execution];
-        TE2 --> TE3["Group TCs by type (UI, API etc.)"];
-        TE3 --> TE4[Distribute each test type to dedicated execution agents swarm];
-        TE4 --> TE7[Each agent swarm executes tests];
-        TE7 --> TE8[Gather execution results];
-        TE8 --> TE9{"Any failed tests?"};
-        TE9 -- Yes --> TE11[Delegate handling incidents to the dedicated agents];
-        TE9 -- No --> TE16[Create test execution results in Test Mgmt System];
-        TE11 --> TE13[Each agent identifies if<br>the incident is already reported];
-        TE13 -- Yes --> TE14[Each agent returns existing<br>incident report IDs/Keys];
-        TE13 -- No --> TE15[Each agent creates an incident report<br>in Test Mgmt System with all attachments];
-        TE14 --> TE16;
-        TE15 --> TE16;
-        TE16 --> TE17[Generate Allure reports];
-        TE17 --> TE18((End));
+        TE1[API call /execute-tests] --> TE2["Fetch the project's test cases that are<br>ready for execution and labelled 'automated'"];
+        TE2 --> TE3["Group the test cases by test-type label<br>(UI, API etc.)"];
+        TE3 --> TE4[Routing model selects all suitable<br>execution agents for each label];
+        TE4 --> TE5["Each group runs on its agents in parallel;<br>a test case of a broken agent is re-queued"];
+        TE5 --> TE6[Gather execution results];
+        TE6 --> TE7{"Any failed tests?"};
+        TE7 -- Yes --> TE8[Ask the incident creation agent<br>for each failed test in parallel];
+        TE7 -- No --> TE11;
+        TE8 --> TE9{"Agent finds the incident<br>already reported?"};
+        TE9 -- Yes --> TE10A[Agent returns the existing bug keys];
+        TE9 -- No --> TE10B[Agent creates the bug in Jira,<br>links it to the test case<br>and attaches the result files];
+        TE10A --> TE11[Upload the results into a new test plan<br>of the test management system];
+        TE10B --> TE11;
+        TE11 --> TE12[Generate the Allure report];
+        TE12 --> TE13((End));
+        TE20[API call /execute-test] --> TE21[Run one test case on the chosen agent];
+        TE21 --> TE22["Answer its runs<br>(no upload, no incident)"];
+        TE22 --> TE13;
     end
 
-    subgraph "Workflow 2: Test Case Generation, Classification and Review"
-        TCG1[Webhook<br>/story-ready-for-test-case-generation] --> TCG2[Extract user story ID];
-        TCG2 --> TCG3[Select agent for<br>'Generate test cases'];
-        TCG3 --> TCG4[Send generation task];
-        TCG4 --> TCG5[Wait and receive generated TCs];
-        TCG5 --> TCG6[Select agent for<br>'Classify test cases'];
-        TCG6 --> TCG7[Send classification task];
-        TCG7 --> TCG8[Wait for classification completion];
-        TCG8 --> TCG9[Select agent for<br>'Review test cases'];
-        TCG9 --> TCG10[Send review task];
-        TCG10 --> TCG11[Wait for review completion];
-        TCG11 --> TCG12((End));
+    subgraph "Workflow 2: Test Case Design"
+        TCD1[Jira webhook<br>/story-ready-for-test-case-generation] --> TCD2[Extract the user story key];
+        TCD2 --> TCD3[Routing model selects the agent for<br>'Design test cases'];
+        TCD3 --> TCD4[Test case design agent generates<br>the test cases from the acceptance criteria];
+        TCD4 --> TCD6[Review the test cases];
+        TCD6 --> TCD7{"Blocking findings left and<br>iteration limit not reached?"};
+        TCD7 -- Yes --> TCD8[Fix, delete or add test cases];
+        TCD8 --> TCD6;
+        TCD7 -- No --> TCD9["Check for duplicates, save the test cases<br>linked to the story, classify and label them,<br>add the review comment"];
+        TCD9 --> TCD10["Return the saved keys,<br>iterations and stop reason"];
+        TCD10 --> TCD11((End));
     end
 
     subgraph "Workflow 1: Requirements Review"
-        RR1[Webhook<br>/new-requirements-available] --> RR2[Extract user story ID];
-        RR2 --> RR3[Select agent for<br>'Review user story'];
-        RR3 --> RR4[Send review task<br>to agent];
-        RR4 --> RR5[Wait for task completion];
+        RR1[Jira webhook<br>/new-requirements-available] --> RR2[Extract the user story key];
+        RR2 --> RR3[Routing model selects the agent for<br>'Review the Jira user story'];
+        RR3 --> RR4[Requirements review agent reviews<br>the story's focus areas in parallel];
+        RR4 --> RR5[Agent posts the merged review<br>as a comment to the story];
         RR5 --> RR6((End));
     end
 
-    subgraph "System Startup and Agent Discovery"
+    subgraph "System Startup, Agent Discovery and Recovery"
         A[Orchestrator starts] --> B[Initial agent discovery];
-        B --> C[Scan configured agent URLs];
+        B --> C[Probe every configured host<br>on every port of the range];
         C --> D{Fetch agent cards};
-        D -- Success --> E[Add/update agent in registry<br>Status: AVAILABLE];
-        D -- Failure --> F[Mark agent as BROKEN<br>Reason: OFFLINE];
-        E --> G{Periodic discovery loop};
+        D -- Success --> E["Register the agent or take over its changed card<br>Status: AVAILABLE"];
+        D -- Failure --> F[Skip the URL until the next run];
+        E --> G{"Periodic discovery loop<br>(every 5 minutes)"};
         F --> G;
         G --> C;
+        H["Health check<br>(every 60 seconds)"] --> I{"Idle agent answers?"};
+        I -- No --> J["Mark agent as BROKEN<br>Reason: OFFLINE"];
+        K[A task times out] --> L["Mark agent as BROKEN<br>Reason: TASK_STUCK"];
+        J --> M["Recovery checks every 60 seconds:<br>card answers again, stuck tasks cancelled"];
+        L --> M;
+        M -- Recovered --> N["Status: AVAILABLE"];
+        M -- Not recovered after 24 hours --> O["Stop the recovery<br>(agent stays BROKEN)"];
     end
             </div>
         </div>

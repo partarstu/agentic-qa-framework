@@ -50,13 +50,13 @@ describe('useEventStream', () => {
     await settle();
 
     const stream = FakeEventSource.latest();
-    expect(stream.url).toBe('/api/dashboard/stream?stream_token=token-1');
+    expect(stream.url).toBe('/api/dashboard/stream?streamToken=token-1');
     act(() => stream.open());
-    act(() => stream.emit('task_done', { task_id: 'task-1' }));
+    act(() => stream.emit('taskDone', { taskId: 'task-1' }));
 
     expect(result.current).toBe('open');
     expect(onOpen).toHaveBeenCalledOnce();
-    expect(onEvent).toHaveBeenCalledWith('task_done', { task_id: 'task-1' });
+    expect(onEvent).toHaveBeenCalledWith('taskDone', { taskId: 'task-1' });
   });
 
   it('reconnects after a failure with a growing delay, and starts over once a stream opens', async () => {
@@ -81,17 +81,17 @@ describe('useEventStream', () => {
     expect(FakeEventSource.instances).toHaveLength(5);
   });
 
-  it('reconnects at once with a new stream token after auth_error', async () => {
+  it('reconnects at once with a new stream token after authError', async () => {
     const { onOpen } = renderStream();
     await settle();
     const first = FakeEventSource.latest();
     act(() => first.open());
 
-    act(() => first.emit('auth_error', {}));
+    act(() => first.emit('authError', {}));
     await settle();
 
     expect(first.closed).toBe(true);
-    expect(FakeEventSource.latest().url).toBe('/api/dashboard/stream?stream_token=token-2');
+    expect(FakeEventSource.latest().url).toBe('/api/dashboard/stream?streamToken=token-2');
     act(() => FakeEventSource.latest().open());
     expect(onOpen).toHaveBeenCalledTimes(2);
   });
@@ -103,7 +103,7 @@ describe('useEventStream', () => {
     act(() => FakeEventSource.latest().fail());
     await act(() => vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS[0]));
 
-    expect(FakeEventSource.latest().url).toBe('/api/dashboard/stream?stream_token=token-2');
+    expect(FakeEventSource.latest().url).toBe('/api/dashboard/stream?streamToken=token-2');
   });
 
   it('closes the stream in a hidden tab and opens it again when the tab is shown', async () => {

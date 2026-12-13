@@ -1,0 +1,4 @@
+<configuration>
+    <property name="SERVICE_NAME" value="test_case_design"/>
+    <include resource="logback-structured.xml"/>
+</configuration>

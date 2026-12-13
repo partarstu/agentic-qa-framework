@@ -1,0 +1,250 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+@layer components {
+  /*
+   * On a desk-sized panel the Run tab fills the window under the app bar and every column scrolls on its own, so nothing pushes the
+   * current step or the live view out of sight: the run header on top, the timeline with the live tile or the compact step on the
+   * side, the step or the large live view in the middle, and the logs as a third column or, narrower, a row at the bottom.
+   */
+  .run {
+    display: grid;
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+    grid-template-rows: auto minmax(8rem, 1fr) auto;
+    grid-template-areas:
+      "head head"
+      "track main"
+      "side main";
+    gap: var(--space-4);
+    block-size: calc(100dvh - var(--appbar-block-size) - var(--space-5) - var(--space-6));
+    min-block-size: 30rem;
+
+    &.run-live-view {
+      grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    @container (width >= 80rem) {
+      &.run-logs-open {
+        grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr) minmax(20rem, 27rem);
+        grid-template-areas:
+          "head head head"
+          "track main logs"
+          "side main logs";
+      }
+
+      &.run-live-view.run-logs-open {
+        grid-template-columns: minmax(18rem, 23rem) minmax(0, 1fr) minmax(20rem, 26rem);
+      }
+    }
+
+    @container (width < 80rem) {
+      &.run-logs-open {
+        grid-template-rows: auto minmax(8rem, 1fr) auto minmax(10rem, 30%);
+        grid-template-areas:
+          "head head"
+          "track main"
+          "side main"
+          "logs logs";
+      }
+
+      &.run-live-view.run-logs-open {
+        grid-template-rows: auto auto minmax(0, 1fr) minmax(10rem, 30%);
+      }
+    }
+
+    @container (width < 56rem) {
+      &,
+      &.run-live-view,
+      &.run-logs-open,
+      &.run-live-view.run-logs-open {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas: "head" "main" "track" "side" "logs";
+        gap: var(--space-3);
+        block-size: auto;
+        min-block-size: 0;
+      }
+    }
+  }
+
+  .run-head {
+    grid-area: head;
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  .run-track {
+    grid-area: track;
+    display: grid;
+    min-inline-size: 0;
+    min-block-size: 0;
+
+    .run-live-view & {
+      max-block-size: 30dvh;
+    }
+  }
+
+  /* The track scrolls on its own, its heading staying at the top while the items scroll under it */
+  .run-track .timeline {
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    & > .section-head {
+      position: sticky;
+      /* A sticky box stops at the scroller's padding edge, so it is pulled up over the padding to the card's top */
+      inset-block-start: calc(-1 * var(--space-4));
+      z-index: 2;
+      margin-block: calc(-1 * var(--space-4)) var(--space-1);
+      padding-block: var(--space-4) var(--space-2);
+      background: var(--panel);
+    }
+  }
+
+  /* The middle column keeps a prompt in sight above the step or the live view, which take what is left */
+  .run-main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-inline-size: 0;
+    min-block-size: 0;
+
+    & > .run-prompt {
+      flex: none;
+      max-block-size: 60%;
+      overflow: auto;
+    }
+  }
+
+  .run-step-scroller {
+    flex: 1;
+    min-block-size: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .run-prompt {
+    min-inline-size: 0;
+    container-type: inline-size;
+  }
+
+  .run-live {
+    grid-area: side;
+    min-inline-size: 0;
+  }
+
+  /* The large live view takes what the column has left under a prompt or the question strip */
+  .run-live.run-main {
+    grid-area: main;
+
+    & > .live {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-block-size: 0;
+    }
+
+    & .live-stage {
+      flex: 1;
+      min-block-size: 0;
+    }
+
+    & .live-screen,
+    & .live-controlling .live-screen {
+      block-size: 100%;
+    }
+  }
+
+  .run-side-step {
+    grid-area: side;
+    display: grid;
+    min-inline-size: 0;
+    min-block-size: 0;
+  }
+
+  .run-logs {
+    grid-area: logs;
+    display: flex;
+    min-inline-size: 0;
+    min-block-size: 0;
+
+    & .log {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-block-size: 0;
+    }
+
+    & .log-frame {
+      flex: 1;
+      min-block-size: 0;
+    }
+
+    & .log-lines {
+      block-size: 100%;
+      max-block-size: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: logs-in var(--duration-slow) var(--ease-out) both;
+    }
+  }
+
+  @keyframes logs-in {
+    from {
+      opacity: 0;
+      translate: 1.5rem 0;
+    }
+  }
+
+  /* On a narrow panel the page scrolls as one, so the columns give their own scrolling back */
+  @container (width < 56rem) {
+    .run-track,
+    .run-live-view .run-track {
+      max-block-size: none;
+    }
+
+    .run-track .timeline,
+    .run-step-scroller,
+    .run-main > .run-prompt {
+      max-block-size: none;
+      overflow: visible;
+    }
+
+    .run-prompt .start-step-answers {
+      inset-block-start: var(--appbar-block-size);
+    }
+
+    .run-live.run-main {
+      & .live-screen {
+        block-size: min(56.25cqw, 60vh);
+      }
+
+      & .live-controlling .live-screen {
+        block-size: min(70vh, 48rem);
+      }
+    }
+
+    .run-logs .log-lines {
+      block-size: 22rem;
+    }
+  }
+
+  /* An answered prompt sinks and fades as it closes; it arrives with its own animation */
+  @media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(.prompt-leave) {
+      animation: prompt-leave 160ms var(--ease-out) both;
+    }
+  }
+
+  @keyframes prompt-leave {
+    to {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}

@@ -1,0 +1,4 @@
+<configuration>
+    <property name="SERVICE_NAME" value="requirements_review"/>
+    <include resource="logback-structured.xml"/>
+</configuration>

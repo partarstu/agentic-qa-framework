@@ -1,0 +1,58 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+@layer components {
+  .crop {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .crop-canvas {
+    position: relative;
+    justify-self: start;
+    max-inline-size: 100%;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+
+    & img {
+      display: block;
+      max-inline-size: 100%;
+    }
+  }
+
+  .crop-area {
+    position: absolute;
+    border: 2px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    box-shadow: 0 0 0 9999px rgb(0 0 0 / 35%);
+    pointer-events: none;
+  }
+
+  .crop-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    & legend {
+      margin-block-end: var(--space-1);
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    & label {
+      display: grid;
+      gap: var(--space-1);
+      inline-size: 6.5rem;
+      font-size: var(--text-sm);
+    }
+  }
+}

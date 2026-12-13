@@ -1,0 +1,61 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Why a procedure was chosen: the candidates as a compact table that scrolls inside the narrow timeline */
+@layer components {
+  .resolution {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .resolution-note {
+    color: var(--muted);
+  }
+
+  .candidates-scroll {
+    min-inline-size: 0;
+    overflow-x: auto;
+  }
+
+  .candidates {
+    inline-size: 100%;
+    font-size: var(--text-xs);
+
+    & caption {
+      padding-block-end: var(--space-1);
+      color: var(--muted);
+      text-align: start;
+    }
+
+    & th,
+    & td {
+      padding: var(--space-1) var(--space-2);
+      text-align: start;
+      vertical-align: top;
+      border-block-start: 1px solid var(--rule);
+    }
+
+    & thead th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    & tbody th {
+      font-weight: 400;
+    }
+
+    & tr[aria-current="true"] th {
+      font-weight: 650;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+  }
+
+  .candidate-unmet {
+    display: block;
+    color: var(--warning);
+  }
+}

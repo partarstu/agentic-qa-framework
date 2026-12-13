@@ -1,0 +1,7 @@
+code,http_status,meaning
+FEH-4091,409,Duplicate receipt: a receipt with the same hash was already submitted in the last 90 days
+FEH-4221,422,"Currency not supported (only EUR, CHF and PLN are accepted)"
+FEH-4222,422,Refund exceeds the reimbursed amount
+FEH-4223,422,Refund requested after the 45-day refund window
+FEH-4290,429,Rate limit of 120 requests per minute exceeded
+FEH-5031,503,Payout Gateway unavailable; the batch is retried at the next full hour

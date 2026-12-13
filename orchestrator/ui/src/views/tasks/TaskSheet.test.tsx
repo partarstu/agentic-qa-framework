@@ -43,23 +43,23 @@ describe('TaskSheet', () => {
   });
 
   it('tails a running task: the newest page on the stream open, then the streamed lines without duplicates, until it ends', async () => {
-    tasks = [task({ status: 'RUNNING', end_time: null, duration_ms: null, current_activity: 'Reading the story' })];
+    tasks = [task({ status: 'RUNNING', endTime: null, durationMs: null, currentActivity: 'Reading the story' })];
     renderView(<TaskSheet taskId="task-1" onClose={vi.fn()} />);
 
     expect(await screen.findByRole('dialog', { name: 'Review story QA-7' })).toBeTruthy();
     expect(screen.getByText('Reading the story')).toBeTruthy();
     await waitFor(() => expect(FakeEventSource.instances).toHaveLength(1));
     const stream = FakeEventSource.latest();
-    expect(stream.url).toBe('/api/dashboard/agents/requirements/stream?stream_token=token');
+    expect(stream.url).toBe('/api/dashboard/agents/requirements/stream?streamToken=token');
 
     act(() => stream.open());
     await waitFor(() => expect(lines()).toEqual(['line 2', 'line 1']));
-    act(() => stream.emit('log_batch', { task_id: 'task-1', entries: [line(2), line(3)] }));
-    act(() => stream.emit('log_batch', { task_id: 'task-2', entries: [logEntry({ id: 'task-2:1', task_id: 'task-2', message: 'other task' })] }));
+    act(() => stream.emit('logBatch', { taskId: 'task-1', entries: [line(2), line(3)] }));
+    act(() => stream.emit('logBatch', { taskId: 'task-2', entries: [logEntry({ id: 'task-2:1', taskId: 'task-2', message: 'other task' })] }));
     expect(lines()).toEqual(['line 3', 'line 2', 'line 1']);
 
     logPage = [line(4), line(3), line(2), line(1)];
-    act(() => stream.emit('task_done', { task_id: 'task-1', agent_id: 'requirements', status: 'COMPLETED' }));
+    act(() => stream.emit('taskDone', { taskId: 'task-1', agentId: 'requirements', status: 'COMPLETED' }));
 
     await waitFor(() => expect(lines()).toEqual(['line 4', 'line 3', 'line 2', 'line 1']));
     expect(stream.closed).toBe(true);
@@ -67,12 +67,12 @@ describe('TaskSheet', () => {
 
   it('shows a finished task with its timing, error, usage per operation and log page, and opens it in Logs', async () => {
     tasks = [task({
-      status: 'FAILED', error_message: 'Jira did not answer',
-      token_usage: {
-        model_name: 'gemini-3-flash', input_tokens: 900, output_tokens: 100, total_tokens: 1_000, cache_read_tokens: 0, requests: 2, tool_calls: 1, cost_usd: null,
+      status: 'FAILED', errorMessage: 'Jira did not answer',
+      tokenUsage: {
+        modelName: 'gemini-3-flash', inputTokens: 900, outputTokens: 100, totalTokens: 1_000, cacheReadTokens: 0, requests: 2, toolCalls: 1, costUsd: null,
         operations: [
-          { operation: 'main', model_name: 'gemini-3-flash', requests: 1, uncached_input_tokens: 600, cache_read_tokens: 0, cache_write_tokens: 0, output_tokens: 150, tool_calls: 1, cost_usd: null },
-          { operation: 'classifier', model_name: 'gemini-3-flash', requests: 1, uncached_input_tokens: 200, cache_read_tokens: 0, cache_write_tokens: 0, output_tokens: 50, tool_calls: 0, cost_usd: 0.0012 },
+          { operation: 'design_test_cases (lead)', modelName: 'gemini-3-flash', requests: 1, uncachedInputTokens: 600, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 150, toolCalls: 1, costUsd: null },
+          { operation: 'classify_test_cases', modelName: 'gemini-3-flash', requests: 1, uncachedInputTokens: 200, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 50, toolCalls: 0, costUsd: 0.0012 },
         ],
       },
     })];
@@ -82,8 +82,8 @@ describe('TaskSheet', () => {
     expect(FakeEventSource.instances).toHaveLength(0);
     expect(screen.getByText('Jira did not answer')).toBeTruthy();
     expect(within(screen.getByRole('list', { name: 'Tokens by operation' })).getAllByRole('listitem').map((item) => item.textContent))
-      .toEqual([expect.stringMatching(/^main: 750 tokens/), expect.stringMatching(/^classifier: 250 tokens/)]);
-    expect(screen.getByRole('rowheader', { name: 'classifier' })).toBeTruthy();
+      .toEqual([expect.stringMatching(/^Design test cases \(lead\): 750 tokens/), expect.stringMatching(/^Classify test cases: 250 tokens/)]);
+    expect(screen.getByRole('rowheader', { name: 'Classify test cases' })).toBeTruthy();
     expect(screen.getAllByText('Not priced').length).toBeGreaterThan(0);
     expect(await axeViolations()).toEqual([]);
 
@@ -101,6 +101,14 @@ describe('TaskSheet', () => {
 
     expect(navigation.openAgent).toHaveBeenCalledWith('requirements');
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('shows the requested task, not the newest one in the list', async () => {
+    tasks = [task({ taskId: 'task-2', description: 'Newer task' }), task()];
+    renderView(<TaskSheet taskId="task-1" onClose={vi.fn()} />);
+
+    expect(await screen.findByRole('dialog', { name: 'Review story QA-7' })).toBeTruthy();
+    expect(screen.queryByText('Newer task')).toBeNull();
   });
 
   it('says that a task outside the loaded list is not among the last 100', async () => {

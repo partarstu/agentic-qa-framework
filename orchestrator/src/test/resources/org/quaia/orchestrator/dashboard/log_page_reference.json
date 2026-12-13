@@ -1,0 +1,154 @@
+[
+ {
+  "limit": 100,
+  "offset": 0,
+  "level": null,
+  "messages": [
+   "line 6",
+   "line 5",
+   "line 4",
+   "line 3",
+   "line 2",
+   "line 1",
+   "line 0"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": 0,
+  "level": null,
+  "messages": [
+   "line 6",
+   "line 5"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": 1,
+  "level": null,
+  "messages": [
+   "line 5",
+   "line 4"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": 5,
+  "level": null,
+  "messages": [
+   "line 1",
+   "line 0"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": 6,
+  "level": null,
+  "messages": [
+   "line 0"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": 7,
+  "level": null,
+  "messages": []
+ },
+ {
+  "limit": 2,
+  "offset": 9,
+  "level": null,
+  "messages": []
+ },
+ {
+  "limit": 0,
+  "offset": 0,
+  "level": null,
+  "messages": []
+ },
+ {
+  "limit": -1,
+  "offset": 0,
+  "level": null,
+  "messages": []
+ },
+ {
+  "limit": 3,
+  "offset": -2,
+  "level": null,
+  "messages": [
+   "line 6"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": -10,
+  "level": null,
+  "messages": []
+ },
+ {
+  "limit": 10,
+  "offset": -3,
+  "level": null,
+  "messages": [
+   "line 6",
+   "line 5",
+   "line 4",
+   "line 3",
+   "line 2",
+   "line 1",
+   "line 0"
+  ]
+ },
+ {
+  "limit": 5,
+  "offset": 0,
+  "level": "warning",
+  "messages": [
+   "line 5",
+   "line 1"
+  ]
+ },
+ {
+  "limit": 5,
+  "offset": 0,
+  "level": "",
+  "messages": [
+   "line 6",
+   "line 5",
+   "line 4",
+   "line 3",
+   "line 2"
+  ]
+ },
+ {
+  "limit": 5,
+  "offset": 0,
+  "level": "error",
+  "messages": [
+   "line 3"
+  ]
+ },
+ {
+  "limit": 5,
+  "offset": 0,
+  "level": "critical",
+  "messages": []
+ },
+ {
+  "limit": 1,
+  "offset": 1,
+  "level": "info",
+  "messages": [
+   "line 2"
+  ]
+ },
+ {
+  "limit": 2,
+  "offset": -1,
+  "level": "info",
+  "messages": [
+   "line 4"
+  ]
+ }
+]

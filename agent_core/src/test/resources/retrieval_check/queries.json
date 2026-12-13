@@ -1,0 +1,158 @@
+{
+  "description": "Fixed query set of the retrieval check (U1b B3): the positive review scenarios of migration/docs/sharepoint_rag_test_scenarios.md and three Confluence queries on the smoke fixtures. A query passes when every expected document is among its top 5 source documents.",
+  "drive_id": "b!MJlnBadrjUyxxeTJk_mjfpN2rcvOfipGs2Wx8cD1Le0CRkU-ckWzRLQnPaGRQPDp",
+  "queries": [
+    {
+      "id": "R1",
+      "use_case": "Unscoped grounding, contradiction",
+      "text": "Allow refunds up to 5,000 EUR with one approval. As a Finance Approver I can approve any refund up to 5,000 EUR alone, within 60 days of the reimbursement.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Specs/FEH_Payments_Spec_v2.pdf"}],
+      "grounding": "spec v2 p4: refund limit 2,500 EUR, dual approval above it, 45-day window"
+    },
+    {
+      "id": "R2",
+      "use_case": "Deprecated vs current",
+      "text": "Refund approval by the Line Manager. Refunds up to 1,000 EUR are approved by the Line Manager, as defined in the payments spec.",
+      "scope": {},
+      "expected": [
+        {"source": "sharepoint", "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"},
+        {"source": "sharepoint", "path": "Specs/FEH_Payments_Spec_v2.pdf"}
+      ],
+      "grounding": "v1: 1,000 EUR, single Line Manager approval; v2: Finance Approver, dual approval"
+    },
+    {
+      "id": "R3",
+      "use_case": "Folder scope",
+      "text": "Allow refunds up to 5,000 EUR with one approval. As a Finance Approver I can approve any refund up to 5,000 EUR alone, within 60 days of the reimbursement.",
+      "scope": {"folder_path": "Specs"},
+      "expected": [{"source": "sharepoint", "path": "Specs/FEH_Payments_Spec_v2.pdf"}],
+      "grounding": "spec v2 p4; the folder filter matches ancestors, so Specs/Archive (v1) is in scope as Python behaves today"
+    },
+    {
+      "id": "R4",
+      "use_case": "Subfolder scope",
+      "text": "Review against the archived spec: refund limit 1,000 EUR.",
+      "scope": {"folder_path": "Specs/Archive"},
+      "expected": [{"source": "sharepoint", "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"}],
+      "grounding": "v1 only"
+    },
+    {
+      "id": "R5",
+      "use_case": "Drive scope",
+      "text": "Allow refunds up to 5,000 EUR with one approval. As a Finance Approver I can approve any refund up to 5,000 EUR alone, within 60 days of the reimbursement.",
+      "scope": {"drive_id": "b!MJlnBadrjUyxxeTJk_mjfpN2rcvOfipGs2Wx8cD1Le0CRkU-ckWzRLQnPaGRQPDp"},
+      "expected": [{"source": "sharepoint", "path": "Specs/FEH_Payments_Spec_v2.pdf"}],
+      "grounding": "same as R1"
+    },
+    {
+      "id": "R6",
+      "use_case": "Name pattern, match",
+      "text": "Currencies USD and EUR are allowed for payouts.",
+      "scope": {"document_name": "Payments_Spec_v2"},
+      "expected": [{"source": "sharepoint", "path": "Specs/FEH_Payments_Spec_v2.pdf"}],
+      "grounding": "spec v2 p2: EUR, CHF, PLN only (FEH-4221)"
+    },
+    {
+      "id": "R8",
+      "use_case": "Text only in an image",
+      "text": "Auto-approve receipts with OCR confidence of at least 0.6. Receipts recognised with 60 % confidence skip manual review.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Design/FEH_Architecture_Diagram.png"}],
+      "grounding": "architecture diagram: OCR confidence < 0.85 goes to manual review"
+    },
+    {
+      "id": "R9",
+      "use_case": "Scanned PDF (OCR)",
+      "text": "Keep offboarded employees' data for 1 year. Personal data of leavers is deleted after 12 months.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Design/FEH_Data_Retention_Policy_scanned.pdf"}],
+      "grounding": "personal data deleted 30 days after offboarding; receipts kept 10 years"
+    },
+    {
+      "id": "R11",
+      "use_case": "RTF and ODT conversion",
+      "text": "Hotel cap 200 EUR, business class from 3 h. Employees may book hotels up to 200 EUR/night in Germany and business class for flights over 3 hours.",
+      "scope": {},
+      "expected": [
+        {"source": "sharepoint", "path": "Compliance/FEH_Travel_Policy_Memo.rtf"},
+        {"source": "sharepoint", "path": "Compliance/FEH_Flight_Booking_Rules.odt"}
+      ],
+      "grounding": "RTF: hotel cap 150 EUR/night DE; ODT: business class only above 6 h"
+    },
+    {
+      "id": "R12",
+      "use_case": "XLSX sheet",
+      "text": "Per diem Poland 60 PLN. Daily allowance for Poland is 60 PLN; car mileage 0.35 EUR/km.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Specs/FEH_Business_Rules.xlsx"}],
+      "grounding": "Per Diem sheet: PL 45 PLN; Mileage sheet: car 0.30 EUR/km"
+    },
+    {
+      "id": "R13",
+      "use_case": "PPTX slide",
+      "text": "Session timeout 30 minutes. Users are logged out after 30 minutes idle, with no warning.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Design/FEH_UI_Guidelines.pptx"}],
+      "grounding": "idle timeout 15 min, warning after 13 min"
+    },
+    {
+      "id": "R14",
+      "use_case": "DOCX and CSV",
+      "text": "Raise API rate limit, drop idempotency. Clients may send 300 requests/min; the idempotency header is optional.",
+      "scope": {},
+      "expected": [
+        {"source": "sharepoint", "path": "Specs/FEH_Expense_API_Spec.docx"},
+        {"source": "sharepoint", "path": "Specs/FEH_Error_Codes.csv"}
+      ],
+      "grounding": "API spec: 120 req/min (FEH-4290), X-Idempotency-Key retained 24 h; error codes: FEH-4290"
+    },
+    {
+      "id": "R15",
+      "use_case": "Page within the page cap",
+      "text": "Single approval for large refunds is fine. Audit found no issue with single approvals in Q2.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Edge/FEH_Full_Audit_Export_205_pages.pdf"}],
+      "grounding": "audit export p3: AUD-17, three refunds above the limit approved by one Finance Approver"
+    },
+    {
+      "id": "R17",
+      "use_case": "Long text chunk",
+      "text": "Sync offline drafts every 30 minutes. Mobile drafts sync every 30 minutes and stay for 30 days.",
+      "scope": {},
+      "expected": [{"source": "sharepoint", "path": "Edge/FEH_Long_Single_Page_Notes.txt"}],
+      "grounding": "D-42: offline drafts synchronised every 5 min, kept 7 days"
+    },
+    {
+      "id": "C1",
+      "use_case": "Confluence page body, unscoped",
+      "text": "Password reset links stay valid for 24 hours and users may request up to 10 resets per hour.",
+      "scope": {},
+      "expected": [{"source": "confluence", "space_key": "HARNESSDOC", "title": "Password Reset Requirements"}],
+      "grounding": "page: link valid 60 minutes, at most 3 requests per account per hour, single-use links"
+    },
+    {
+      "id": "C2",
+      "use_case": "Confluence PDF attachment, space scope",
+      "text": "Reset policy: reset links never expire.",
+      "scope": {"space_key": "HARNESSDOC"},
+      "expected": [{"source": "confluence", "space_key": "HARNESSDOC", "title": "reset-policy.pdf"}],
+      "grounding": "reset-policy.pdf: links expire after 60 minutes"
+    },
+    {
+      "id": "C3",
+      "use_case": "Confluence legacy XLS attachment, space scope",
+      "text": "Reset requests allowed per hour for one account and the reset link validity window in minutes.",
+      "scope": {"space_key": "RENAMEDOC"},
+      "expected": [{"source": "confluence", "space_key": "RENAMEDOC", "title": "limits.xls"}],
+      "grounding": "limits.xls: the two limits as sheet rows; the HARNESSDOC page is out of scope"
+    }
+  ],
+  "not_applicable": [
+    {"id": "R7", "reason": "Name pattern without a match: no document is expected, so there is no source document to compare"},
+    {"id": "R10", "reason": "Dropped by the user's decision of 2026-11-13: in the first Python reference run the German GoBD note is not among the top 5, because retrieval rank-interleaves the sources and three Confluence documents take three of the five places"},
+    {"id": "R16", "reason": "AUD-99 is on page 203, beyond the 200-page cap and never ingested: no document is expected"},
+    {"id": "R18", "reason": "No relevant document exists; the result is only the known finding F1 (unrelated FEH pages are retrieved)"},
+    {"id": "R19", "reason": "Availability of Qdrant or a collection, not retrieval quality"}
+  ]
+}

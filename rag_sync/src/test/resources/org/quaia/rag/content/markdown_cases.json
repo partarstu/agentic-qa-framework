@@ -1,0 +1,242 @@
+[
+ {
+  "name": "corpus page 6606",
+  "title": "Password Reset Requirements",
+  "body": "<p>Overview of the password reset feature.</p><h2>Reset Link Policy</h2><ul><li>A reset link stays valid for 60 minutes.</li><li>At most 3 reset requests per account per hour.</li></ul><h2>Security Considerations</h2><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Reset links are single-use and bound to the requesting session.</p></ac:rich-text-body></ac:structured-macro><h2>Rate Limits</h2><table><tr><th>Scenario</th><th>Limit</th></tr><tr><td>Requests per hour</td><td>3</td></tr></table>",
+  "markdown": "# Password Reset Requirements\n\nOverview of the password reset feature.\n\n### Reset Link Policy\n\n- A reset link stays valid for 60 minutes.\n- At most 3 reset requests per account per hour.\n\n### Security Considerations\n\n> Reset links are single-use and bound to the requesting session.\n\n### Rate Limits\n\n| Scenario | Limit |\n| --- | --- |\n| Requests per hour | 3 |"
+ },
+ {
+  "name": "corpus page 7707",
+  "title": "Rename Candidate",
+  "body": "<h2>Section</h2><p>Stable page text.</p>",
+  "markdown": "# Rename Candidate\n\n### Section\n\nStable page text."
+ },
+ {
+  "name": "headings paragraphs and lists",
+  "title": "Title",
+  "body": "<h1>Title</h1><p>Intro text.</p><h2>Section</h2><ul><li>one</li><li>two</li></ul><ol><li>first</li><li>second</li></ol>",
+  "markdown": "# Title\n\n## Title\n\nIntro text.\n\n### Section\n\n- one\n- two\n\n1. first\n2. second"
+ },
+ {
+  "name": "heading levels shift down and stop at six",
+  "title": "Levels",
+  "body": "<h1>One</h1><h2>Two</h2><h3>Three</h3><h4>Four</h4><h5>Five</h5><h6>Six</h6><h3>  </h3><p>x</p>",
+  "markdown": "# Levels\n\n## One\n\n### Two\n\n#### Three\n\n##### Four\n\n###### Five\n\n###### Six\n\nx"
+ },
+ {
+  "name": "inline formatting",
+  "title": "T",
+  "body": "<p>a<br/>b <strong>bold</strong> <b>b2</b> <em>em</em> <i>it</i> <code>x &lt; y</code> <strong> </strong><em></em> <code> </code></p>",
+  "markdown": "# T\n\na\nb **bold** **b2** *em* *it* `x < y`  ` `"
+ },
+ {
+  "name": "unclosed br keeps what follows",
+  "title": "T",
+  "body": "<p>first<br>second</p><p>third</p>",
+  "markdown": "# T\n\nfirst\nsecond\n\nthird"
+ },
+ {
+  "name": "table",
+  "title": "T",
+  "body": "<table><tbody><tr><th>Key</th><th>Value</th></tr><tr><td>a</td><td>1</td></tr></tbody></table>",
+  "markdown": "# T\n\n| Key | Value |\n| --- | --- |\n| a | 1 |"
+ },
+ {
+  "name": "table cells header first padded line breaks",
+  "title": "T",
+  "body": "<table><tr><td>d1</td><th>h1</th></tr><tr><td>only</td></tr><tr><td>line<br/>break</td><td><p>p1</p><p>p2</p></td><td>x</td></tr><tr></tr></table><table><tr></tr></table>",
+  "markdown": "# T\n\n| h1 | d1 |  |\n| --- | --- | --- |\n| only |  |  |\n| line break | p1    p2 | x |"
+ },
+ {
+  "name": "nested table",
+  "title": "T",
+  "body": "<table><tr><td>outer<table><tr><td>inner</td></tr></table></td><td>b</td></tr></table>",
+  "markdown": "# T\n\n| outer  | inner | | --- | | b |\n| --- | --- |"
+ },
+ {
+  "name": "code macro default parameter",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"code\"><ac:default-parameter>python</ac:default-parameter><ac:plain-text-body><![CDATA[print('hi')]]></ac:plain-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n```python\nprint('hi')\n```"
+ },
+ {
+  "name": "code macro named language tabs and blank lines",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">python</ac:parameter><ac:plain-text-body><![CDATA[\n\ndef f():\n    if x:\n\n   \n        return 1\n\treturn 2  \n\n]]></ac:plain-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n```python\ndef f():\n    if x:\n\n\n        return 1\n    return 2\n```"
+ },
+ {
+  "name": "code macro without body",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\">java</ac:parameter></ac:structured-macro>",
+  "markdown": ""
+ },
+ {
+  "name": "code macro empty body",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"code\"><ac:plain-text-body><![CDATA[]]></ac:plain-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n```\n\n```"
+ },
+ {
+  "name": "code macro language blank falls back",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"code\"><ac:parameter ac:name=\"language\"></ac:parameter><ac:default-parameter>sql</ac:default-parameter><ac:plain-text-body>select 1</ac:plain-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n```sql\nselect 1\n```"
+ },
+ {
+  "name": "noformat and pre",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"noformat\"><ac:plain-text-body><![CDATA[first\n  second]]></ac:plain-text-body></ac:structured-macro><pre>a\n  b\n\tc</pre><pre>   </pre>",
+  "markdown": "# T\n\nfirst\n  second\n\n```\na\n  b\n    c\n```\n\n```\n\n```"
+ },
+ {
+  "name": "container macro",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Note text.</p></ac:rich-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n> Note text."
+ },
+ {
+  "name": "every box quoted",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"warning\"><ac:parameter ac:name=\"width\">50%</ac:parameter><ac:parameter ac:name=\"borderColor\">red</ac:parameter><ac:rich-text-body><p>First paragraph.</p><p>Second paragraph.</p><ul><li>item</li></ul></ac:rich-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n> First paragraph.\n>\n> Second paragraph.\n>\n> - item"
+ },
+ {
+  "name": "box title only and empty box",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"panel\"><ac:parameter ac:name=\"title\">Only Title</ac:parameter></ac:structured-macro><ac:structured-macro ac:name=\"note\"></ac:structured-macro>",
+  "markdown": "# T\n\n> Only Title"
+ },
+ {
+  "name": "box title first",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"panel\"><ac:parameter ac:name=\"title\">Panel Title</ac:parameter><ac:rich-text-body><p>Body.</p></ac:rich-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n> Panel Title\n>\n> Body."
+ },
+ {
+  "name": "nested boxes",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"section\"><ac:rich-text-body><ac:structured-macro ac:name=\"column\"><ac:parameter ac:name=\"width\">50%</ac:parameter><ac:rich-text-body><p>Left</p></ac:rich-text-body></ac:structured-macro></ac:rich-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n> > Left"
+ },
+ {
+  "name": "nested macro parameters",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"panel\"><ac:parameter ac:name=\"title\">Outer</ac:parameter><ac:rich-text-body><ac:structured-macro ac:name=\"info\"><ac:parameter ac:name=\"title\">Inner Title</ac:parameter><ac:rich-text-body><p>Inner</p></ac:rich-text-body></ac:structured-macro></ac:rich-text-body></ac:structured-macro>",
+  "markdown": "# T\n\n> Outer\n>\n> > Inner Title\n> >\n> > Inner"
+ },
+ {
+  "name": "layout",
+  "title": "T",
+  "body": "<ac:layout><ac:layout-section ac:type=\"two_equal\"><ac:layout-cell><p>Left</p><p>more</p></ac:layout-cell><ac:layout-cell><p>Right</p></ac:layout-cell><ac:layout-cell></ac:layout-cell></ac:layout-section></ac:layout><p>After</p>",
+  "markdown": "# T\n\n> Left\n>\n> more\n\n> Right\n\nAfter"
+ },
+ {
+  "name": "navigation macros dropped",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"toc\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"children\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"pagetree\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"jira\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"navmap\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"contentbylabel\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"TOC\"><ac:rich-text-body><p>Listing</p></ac:rich-text-body></ac:structured-macro><p>Kept.</p>",
+  "markdown": "# T\n\nKept."
+ },
+ {
+  "name": "status and date",
+  "title": "T",
+  "body": "<p>State: <ac:structured-macro ac:name=\"status\"><ac:parameter ac:name=\"colour\">Yellow</ac:parameter><ac:parameter ac:name=\"title\"> IN REVIEW </ac:parameter></ac:structured-macro> due <time datetime=\"2026-12-24\" /> on <ac:structured-macro ac:name=\"date\"><ac:parameter ac:name=\"value\">2026-01-02</ac:parameter><ac:parameter ac:name=\"x\">y</ac:parameter></ac:structured-macro> none <ac:structured-macro ac:name=\"status\"></ac:structured-macro> <ac:structured-macro ac:name=\"date\"></ac:structured-macro></p>",
+  "markdown": "# T\n\nState: IN REVIEW due 2026-12-24 on 2026-01-02 none"
+ },
+ {
+  "name": "file macros",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"view-file\"><ac:parameter ac:name=\"name\"><ri:attachment ri:filename=\"view-file.bin\" /></ac:parameter></ac:structured-macro><ac:structured-macro ac:name=\"viewpdf\"><ac:parameter ac:name=\"name\"><ri:attachment ri:filename=\"viewpdf.bin\" /></ac:parameter></ac:structured-macro><ac:structured-macro ac:name=\"viewdoc\"><ac:parameter ac:name=\"name\"><ri:attachment ri:filename=\"viewdoc.bin\" /></ac:parameter></ac:structured-macro><ac:structured-macro ac:name=\"viewxls\"><ac:parameter ac:name=\"name\"><ri:attachment ri:filename=\"viewxls.bin\" /></ac:parameter></ac:structured-macro><ac:structured-macro ac:name=\"viewppt\"><ac:parameter ac:name=\"name\"><ri:attachment ri:filename=\"viewppt.bin\" /></ac:parameter></ac:structured-macro><ac:structured-macro ac:name=\"viewpdf\"></ac:structured-macro>",
+  "markdown": "# T\n\n[image: view-file.bin]\n\n[image: viewpdf.bin]\n\n[image: viewdoc.bin]\n\n[image: viewxls.bin]\n\n[image: viewppt.bin]"
+ },
+ {
+  "name": "unknown macros",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"mystery\"><ac:rich-text-body><p>Mystery content</p></ac:rich-text-body></ac:structured-macro><ac:structured-macro ac:name=\"mystery\" ac:schema-version=\"1\"/><ac:structured-macro ac:name=\"empty-body\"><ac:rich-text-body></ac:rich-text-body><ac:plain-text-body>plain fallback</ac:plain-text-body></ac:structured-macro><ac:structured-macro ac:name=\"blank-plain\"><ac:plain-text-body>  \n </ac:plain-text-body></ac:structured-macro><ac:structured-macro ac:name=\"blank-rich\"><ac:rich-text-body><p> </p></ac:rich-text-body></ac:structured-macro>",
+  "markdown": "# T\n\nMystery content\n\nplain fallback\n\n\n"
+ },
+ {
+  "name": "placeholders and task lists",
+  "title": "T",
+  "body": "<p>Before<ac:placeholder>Screenshot here</ac:placeholder>After.</p><ac:task-list><ac:task><ac:task-id>1</ac:task-id><ac:task-status>incomplete</ac:task-status><ac:task-body>Do it</ac:task-body></ac:task></ac:task-list><p>x<ac:parameter ac:name=\"a\">p</ac:parameter>y</p><!-- a comment --><p>end</p>",
+  "markdown": "# T\n\nBeforeAfter.\n\nxy\n\nend"
+ },
+ {
+  "name": "links and images",
+  "title": "T",
+  "body": "<p><a href=\"https://x\">Link text</a> <a href=\"https://y\"></a></p><p><ac:image><ri:attachment ri:filename=\"diagram.png\"></ri:attachment></ac:image></p>",
+  "markdown": "# T\n\nLink text\n\n[image: diagram.png]"
+ },
+ {
+  "name": "shown files and images",
+  "title": "T",
+  "body": "<ac:structured-macro ac:name=\"view-file\"><ac:parameter ac:name=\"name\"><ri:attachment ri:filename=\"spec.pdf\" /></ac:parameter></ac:structured-macro><p><ac:image><ri:url ri:value=\"https://example.com/a%20b/pic%C3%A9.png?x=1#f\" /></ac:image> <ac:image><ri:attachment ri:filename=\"diagram.png\" /></ac:image> <ac:image><ri:url ri:value=\"https://example.com/dir/\" /></ac:image> <ac:image ac:default-parameter=\"default.png\"></ac:image> <ac:image><ri:url ri:value=\"plain+name%2\" /></ac:image> <ac:image></ac:image> <ri:attachment ri:filename=\"bare.txt\" /></p>",
+  "markdown": "# T\n\n[image: spec.pdf]\n\n[image: picé.png] [image: diagram.png] [image: https://example.com/dir/] [image: default.png] [image: plain+name%2]  [image: bare.txt]"
+ },
+ {
+  "name": "link forms",
+  "title": "T",
+  "body": "<p><ac:link><ri:attachment ri:filename=\"data.csv\" /><ac:link-body>the data</ac:link-body></ac:link> <ac:link><ri:attachment ri:filename=\"x.pdf\" /></ac:link> <ac:link><ri:page ri:content-title=\"Other Page\" /></ac:link> <ac:link><ri:page ri:content-title=\"P\" /><ac:plain-text-link-body>plain body</ac:plain-text-link-body></ac:link> <ac:link></ac:link>after</p>",
+  "markdown": "# T\n\nthe data [image: x.pdf] Other Page plain body after"
+ },
+ {
+  "name": "nested lists",
+  "title": "T",
+  "body": "<ul><li>Alpha<ul><li>Alpha-1<ul><li>Alpha-1-a</li></ul></li><li>Alpha-2</li></ul></li><li>Beta</li></ul><ol><li>First<ol><li>First-a</li><li>First-b</li></ol></li><li>Second</li></ol>",
+  "markdown": "# T\n\n- Alpha\n    - Alpha-1\n        - Alpha-1-a\n    - Alpha-2\n- Beta\n\n1. First\n    1. First-a\n    2. First-b\n2. Second"
+ },
+ {
+  "name": "list items with blocks and empty items",
+  "title": "T",
+  "body": "<ol><li>one</li><li> </li><li><p>three a</p><p>three b</p></li><li></li><li>five</li></ol><ul><li><p>p</p><ul><li>sub</li></ul></li></ul><ul><li></li></ul>",
+  "markdown": "# T\n\n1. one\n3. three a\n    \n    three b\n5. five\n\n- p\n    \n    - sub"
+ },
+ {
+  "name": "entities and whitespace",
+  "title": "T",
+  "body": "<p>A&amp;B</p><p></p><p>   spaced   </p><p></p><p></p><p>end &lt;tag&gt; caf&eacute; a&nbsp;b</p><p>&nbsp;</p><p> x </p>",
+  "markdown": "# T\n\nA&B\n\nspaced\n\nend <tag> café a b\n\nx"
+ },
+ {
+  "name": "line ends",
+  "title": "T",
+  "body": "<p>one\r\ntwo\rthree</p>\r\n\r\n\r\n<p>four</p>",
+  "markdown": "# T\n\none\ntwo\nthree\n\nfour"
+ },
+ {
+  "name": "time",
+  "title": "T",
+  "body": "<p>at <time datetime=\"2026-01-01\">ignored</time> later</p>",
+  "markdown": "# T\n\nat 2026-01-01 later"
+ },
+ {
+  "name": "other elements and unclosed elements",
+  "title": "T",
+  "body": "<div><span>a</span> <x:y>b</x:y> <ac:emoticon ac:name=\"smile\"/></div><table><tbody><tr><td>c</td></tr></tbody></table><hr/><p>after hr</p><ac:layout><ac:layout-section><ac:layout-cell><p>cell</p></ac:layout-cell></ac:layout-section></ac:layout><p>unclosed <strong>bold<p>next",
+  "markdown": "# T\n\na b\n\n| c |\n| --- |\n\nafter hr\n\n> cell\n\nunclosed **bold\n\nnext**"
+ },
+ {
+  "name": "image url parameters",
+  "title": "T",
+  "body": "<p><ac:image><ri:url ri:value=\"https://x/img/pic.png;v=2\" /></ac:image> <ac:image><ri:url ri:value=\"https://x/img/;v=2\" /></ac:image> <ac:image><ri:url ri:value=\"data:x/y.png;base64\" /></ac:image> <ac:image><ri:url ri:value=\"HTTP://x/p%20q.png;a;b\" /></ac:image> <ac:image><ri:url ri:value=\"plain;x.png\" /></ac:image> <ac:image><ri:url ri:value=\"mailto:a/b.png;c\" /></ac:image> <ac:image><ri:url ri:value=\" \thttps://x/a\tb/c.png\" /></ac:image> <ac:image><ri:url ri:value=\"https://x/a.png?q=1;2#f;3\" /></ac:image></p>",
+  "markdown": "# T\n\n[image: pic.png] [image: https://x/img/;v=2] [image: y.png;base64] [image: p q.png] [image: plain] [image: b.png;c] [image: c.png] [image: a.png]"
+ },
+ {
+  "name": "renders to nothing",
+  "title": "Empty",
+  "body": "<ac:structured-macro ac:name=\"toc\"></ac:structured-macro><p> </p><ac:placeholder>x</ac:placeholder>",
+  "markdown": ""
+ },
+ {
+  "name": "empty body",
+  "title": "Empty",
+  "body": "",
+  "markdown": ""
+ },
+ {
+  "name": "plain text body",
+  "title": "Plain",
+  "body": "just text",
+  "markdown": "# Plain\n\njust text"
+ }
+]

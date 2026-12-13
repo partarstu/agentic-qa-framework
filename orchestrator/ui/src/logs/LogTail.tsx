@@ -25,7 +25,7 @@ export type LogTailState = ReturnType<typeof useLogTail>;
 export type LogTone = 'error' | 'warn' | 'other';
 
 export function levelTone(level: string): LogTone {
-  if (level === 'ERROR' || level === 'CRITICAL') {
+  if (level === 'ERROR') {
     return 'error';
   }
   return level === 'WARNING' ? 'warn' : 'other';
@@ -176,7 +176,7 @@ function LogLine({ entry, query, taskLabel }: { entry: LogEntry; query: string; 
     <div className={`log-line log-${levelTone(entry.level)}`}>
       {entry.timestamp && <><span className="log-time">{entry.timestamp.replace('T', ' ')}</span>{' '}</>}
       <span className="log-level">{entry.level}</span>{' '}
-      {taskLabel && entry.task_id && <><span className="log-task">[{taskLabel(entry.task_id)}]</span>{' '}</>}
+      {taskLabel && entry.taskId && <><span className="log-task">[{taskLabel(entry.taskId)}]</span>{' '}</>}
       <span className="log-logger">{highlighted(entry.logger, query)}</span>{' - '}
       {highlighted(entry.message, query)}
     </div>

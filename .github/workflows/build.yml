@@ -1,0 +1,320 @@
+name: Build
+
+# Every check of the repository in stages, each job starting once the jobs it needs succeeded. In a private repository it runs only by
+# hand, with a checkbox per group of jobs; in a public one every pull request also starts every job but the retrieval check, which makes
+# billed model calls and runs only by hand. It builds and pushes no image.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_checks:
+        description: 'Compile, unit tests and the static checks (license headers, dashboard UI, CALM, Semgrep, OWASP dependency-check)'
+        type: boolean
+        default: true
+      run_integration_tests:
+        description: 'Run the integration tests'
+        type: boolean
+        default: true
+      run_retrieval_check:
+        description: 'Run the retrieval check'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer manual run of a branch cancels its running build.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '27.0.1.1.4'
+          distribution: 'corretto'
+          cache: 'maven'
+
+      # The Maven cache above already holds the Node archive the frontend build downloads; this caches npm's packages.
+      - name: Cache npm packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('ui_test_execution_agent/src/main/frontend/package-lock.json') }}
+
+      - name: Compile and package every module
+        run: mvn -B package -P linux -DskipTests
+
+  license:
+    name: License headers
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '27.0.1.1.4'
+          distribution: 'corretto'
+          cache: 'maven'
+
+      - name: Check license headers
+        run: mvn -B license:check -P linux
+
+  dashboard-ui:
+    name: Dashboard UI
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: orchestrator/ui
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: orchestrator/ui/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check and bundle
+        run: npm run build
+
+      - name: Unit tests
+        run: npm run test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+  architecture:
+    name: Architecture (CALM)
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Validate CALM architecture model
+        run: npx -y @finos/calm-cli@1.60.1 validate -p calm/patterns/execution-agents.pattern.json -a calm/architecture/execution-agents.arch.json -u calm/url-mapping.json --strict -f pretty
+
+  security:
+    name: Semgrep
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: semgrep/semgrep:1.186.0@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Scan with the Java ruleset
+        run: semgrep scan --config p/java --metrics=off --error
+
+  unit-tests:
+    name: Unit tests
+    needs: compile
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '27.0.1.1.4'
+          distribution: 'corretto'
+          cache: 'maven'
+
+      - name: Cache npm packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('ui_test_execution_agent/src/main/frontend/package-lock.json') }}
+
+      - name: Build and unit tests of all modules
+        run: mvn -B verify -P linux
+
+  dependency-check:
+    name: OWASP dependency-check
+    needs: compile
+    if: inputs.run_checks || (github.event_name == 'pull_request' && !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '27.0.1.1.4'
+          distribution: 'corretto'
+          cache: 'maven'
+
+      # A new cache entry per run keeps the vulnerability database current; the newest one is restored first.
+      - name: Cache the vulnerability database
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/owasp/dependency-check-data
+          key: dependency-check-data-${{ github.run_id }}
+          restore-keys: dependency-check-data-
+
+      # The Maven modules are scanned through their dependencies, the npm projects through their package-lock.json files.
+      - name: Scan the dependencies
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        # A pull request from a fork gets no secrets, so it ends with a notice instead of scanning without the key.
+        run: |
+          if [ -z "$NVD_API_KEY" ]; then
+            echo "::notice title=OWASP dependency-check::Skipped: NVD_API_KEY is not available to this run."
+            exit 0
+          fi
+          mvn -B org.owasp:dependency-check-maven:13.0.0:aggregate -P linux \
+            -DnvdApiKey="$NVD_API_KEY" \
+            -DfailBuildOnCVSS=7 \
+            -DsuppressionFile="$GITHUB_WORKSPACE/dependency-check-suppressions.xml" \
+            -DossIndexAnalyzerEnabled=false \
+            -DnodeAuditSkipDevDependencies=true \
+            -DnodePackageSkipDevDependencies=true \
+            -DscanDirectory="$GITHUB_WORKSPACE/orchestrator/ui,$GITHUB_WORKSPACE/ui_test_execution_agent/src/main/frontend" \
+            -Dformats=HTML,JSON
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-check-report
+          path: target/dependency-check-report.*
+          if-no-files-found: ignore
+
+  integration:
+    name: Integration tests
+    needs: unit-tests
+    if: ${{ !cancelled() && (inputs.run_integration_tests || (github.event_name == 'pull_request' && !github.event.repository.private)) && contains(fromJSON('["success","skipped"]'), needs.unit-tests.result) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '27.0.1.1.4'
+          distribution: 'corretto'
+          cache: 'maven'
+
+      - name: Cache npm packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('ui_test_execution_agent/src/main/frontend/package-lock.json') }}
+
+      # The UI agent's integration tests mock the screen, but any AWT/Swing class that loads still needs a
+      # display on headless Linux, so the run happens under a virtual X server (xvfb-run) rather than
+      # with -Djava.awt.headless=true, which would break the agent's AWT Robot paths.
+      - name: Install Xvfb
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
+
+      # Integration tests are excluded from the default build (excludedGroups=integration); here that exclusion is
+      # cleared and we opt in with -Dgroups=integration so ONLY @Tag("integration") tests run. -P linux pulls the
+      # Linux-native OpenCV/JavaCV binaries the UI module needs to compile and load. -T 1C parallelizes
+      # the reactor across modules: the single-threaded constraint (junit-platform.properties) is
+      # intra-JVM and Surefire forks one JVM per module, so the api and ui modules can safely build and
+      # test concurrently once agent_core is done.
+      # -Djacoco.skip=true drops the JaCoCo instrumentation + report: nothing consumes them in this job.
+      - name: Run integration tests
+        run: >
+          xvfb-run -a mvn -B -T 1C test -P linux
+          -Dtest.excluded.groups=
+          -Dgroups=integration
+          -Djacoco.skip=true
+
+  retrieval:
+    name: Retrieval check
+    needs: unit-tests
+    if: ${{ !cancelled() && inputs.run_retrieval_check && contains(fromJSON('["success","skipped"]'), needs.unit-tests.result) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 27
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          java-version: '27.0.1.1.4'
+          distribution: 'corretto'
+          cache: 'maven'
+
+      - name: Package the RAG sync and the embedding service
+        run: mvn -B clean package -pl agent_core,rag_sync,embedding_service -am -P linux -DskipTests
+
+      - name: Build the images
+        run: |
+          docker build -f rag_sync/deployment/Dockerfile.cloud -t quaia-rag-sync:retrieval .
+          docker build -f embedding_service/deployment/Dockerfile.cloud -t quaia-embedding:retrieval .
+
+      - name: Run the retrieval check
+        env:
+          RETRIEVAL_CHECK_RAG_SYNC_IMAGE: quaia-rag-sync:retrieval
+          RETRIEVAL_CHECK_EMBEDDING_IMAGE: quaia-embedding:retrieval
+        run: >
+          mvn -B test -pl agent_core -P linux
+          -Dtest.excluded.groups=
+          -Dgroups=retrieval
+          -Dsurefire.failIfNoSpecifiedTests=false
+          -Dtest=RetrievalCheckTest
+          -Djacoco.skip=true
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: retrieval-check
+          path: agent_core/target/retrieval-check/
+          if-no-files-found: ignore
+
+      - name: Remove the stack
+        if: always()
+        run: docker compose -p retrieval down -v --remove-orphans

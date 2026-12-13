@@ -1,107 +1,133 @@
 ---
 name: creating-new-agent
-description: Creates a new A2A agent service in the QuAIA framework - architecture check first, then config class, output model, prompts, agent class, Dockerfile, CALM node, unit tests and smoke-suite coverage. Use when the user asks to add a new specialized agent with its own tools, prompts or MCP integrations.
+description: Creates a new A2A agent module (a test execution agent, or a QuAIA agent that answers a task with one structured result), a new service that is no agent, or a new LangChain4j sub-agent in the QuAIA project - Maven module, configuration, result records, agent interfaces, tools, Avaje Inject wiring, A2A executor and agent card, server, structured logging, deployment, CALM architecture node, unit tests, the acceptance tests the project requires and integration tests where worthwhile. Use when the user asks to add a new agent, sub-agent or service with its own prompts, tools or routes.
 ---
 
 # Creating a New Agent
 
-An agent is an A2A service under `agents/<agent_name>/` built on `common.agent_base.AgentBase`. There are no code templates: every step names the existing file to mirror. `agents/test_case_classification/main.py` is the smallest agent class (config, prompt, one custom tool), though it runs only in-process inside the Test Case Design agent, so `agents/incident_creation/` shows the deployed parts (module-level `app`, Dockerfile); `agents/test_case_design/main.py` shows an agent whose MCP tool stores its result in the run's dependencies; `agents/requirements_review/main.py` shows retrieval (RAG) over the vector database.
+Every agent and service module is built on `agent_core`. Pick the kind first and mirror its reference module: read the file named in each step and mirror it, instead of copying code from memory.
+
+| Kind | Reference | Executor | Answers |
+|------|-----------|----------|---------|
+| Test execution agent | `api_test_execution_agent` | `AbstractAgentExecutor` | the test case's `TestCaseRun`, streamed step by step |
+| QuAIA agent, one task at a time | `incident_creation_agent` (sub-agents: `requirements_review_agent`) | `AgentTaskExecutor` | one structured result (`agentExecutionResult`), the `agentUsage` and `logs` artifacts |
+| Service that is no agent | `prompt_guard_service` | none: routes on `JavalinAppFactory` | JSON over HTTP |
+
+For a new **sub-agent inside an existing module**, do steps 4, 5, 7 and 11, and the integration tests of step 12 when the plan names them. For a **service that is no agent**, do steps 1-3, 9 (its *Service* paragraph) and 10-14.
 
 Copy this checklist and track progress:
 
 ```
-- [ ] 1. Architecture check (architecture first)
-- [ ] 2. Config class
-- [ ] 3. Output model
-- [ ] 4. Prompt class and system prompt
-- [ ] 5. Agent class
-- [ ] 6. Dockerfile and Cloud Build
-- [ ] 7. CALM model
-- [ ] 8. Unit tests
-- [ ] 9. Smoke and A/B suites
-- [ ] 10. Agent starts locally
+- [ ] 1. CALM model (architecture first)
+- [ ] 2. Maven module
+- [ ] 3. Configuration
+- [ ] 4. Result record
+- [ ] 5. Agent interface and system prompt
+- [ ] 6. Tools
+- [ ] 7. Agent wiring (bean factory and request scope)
+- [ ] 8. Orchestration agent or main agent run
+- [ ] 9. A2A executor, agent card and server
+- [ ] 10. Deployment
+- [ ] 11. Unit tests
+- [ ] 12. Integration tests
+- [ ] 13. Documentation
+- [ ] 14. Build and start locally
 ```
 
-Target layout (no `__init__.py`; `agents/` uses namespace packages):
+Target layout, mirroring the reference module:
 
 ```
-agents/<agent_name>/
-├── Dockerfile
-├── main.py
-├── prompt.py
-└── system_prompts/
-    └── main_prompt_template.md
+<module>/
+├── pom.xml
+├── README.md
+├── deployment/
+│   └── Dockerfile.cloud
+└── src/
+    ├── main/java/org/quaia/
+    │   ├── <Name>Server.java, <Name>AgentConfig.java, <Name>AgentCardFactory.java
+    │   ├── <Name>BeanFactory.java, package-info.java
+    │   ├── a2a/        (the executor)
+    │   ├── agents/     (LangChain4j agent interfaces)
+    │   └── tools/      (tool classes)
+    ├── main/resources/
+    │   ├── config.properties, logback.xml
+    │   └── prompt_templates/system/agents/<agent path>/v1.0.0/<prompt>.md
+    └── test/java/org/quaia/   (unit tests, integration/)
 ```
 
-## 1. Architecture check (architecture first)
+## 1. CALM model (architecture first)
 
-A new agent is a new architecture node, so *Architecture first (CALM)* in `AGENTS.md` applies: when the approved plan carries its approval line, continue with step 2; otherwise carry out steps 1-5 of its procedure for the elements of step 7 before anything below. `calm/` itself changes only in step 7.
+A new agent or service is a new architecture node, so *Architecture first (CALM)* in `AGENTS.md` applies before anything below is written: model the node, its relationships (to the orchestrator, the LLM provider, the external systems it calls, its runtime) and the controls on them (the bearer token, the internal service key, the prompt-injection guard), validate, render and get the user's approval.
 
-## 2. Config class
 
-Add a `<AgentName>AgentConfig` class to `config.py`, mirroring `TestCaseClassificationAgentConfig`:
+## 2. Maven module
 
-- `PORT`: pick a default no other agent uses (search `config.py` for `"PORT"`).
-- `THINKING_LEVEL`: `ThinkingEffort | None` read through the `_thinking_level("<AGENT_NAME>", "<default>")` helper of `config.py`, e.g. `_thinking_level("TEST_CASE_CLASSIFICATION", "medium")`; the default is a lowercase level (`"minimal"`, `"low"`, `"medium"`, `"high"` or `"xhigh"`) or `None` (thinking off), the `<AGENT_NAME>_THINKING_LEVEL` environment variable overrides it (`none` = off), and the variable is documented in the README *Environment Variables* block.
-- `MODEL_NAME`: keep `DEFAULT_MODEL_NAME` unless the agent needs a different model.
-- `VERSION`: read from `<AGENT_NAME>_AGENT_VERSION` with the default `"1.0.0"`; document the variable in the README *Environment Variables* block next to the other agent versions.
-- `MAX_REQUESTS_PER_TASK`: the tool-call budget per task.
-- `SKILL_ID`, `SKILL_NAME`, `SKILL_DESCRIPTION`: the declared skill every agent must have. `AgentBase` requires it and builds the agent card description from model, version and skill name, which the orchestrator's routing uses. Keep `SKILL_ID` stable and lower-kebab-case.
+- Add the module to `<modules>` of the parent `pom.xml`.
+- Model `pom.xml` on the reference module's: parent reference, `agent-core` dependency (plus its `test-jar` for the test doubles), Avaje Inject with its generator, the shade plugin with `<main.class>` naming the module's server class. Declare the dependencies as `JAVA_GUIDELINES.md` § 15 requires.
 
-## 3. Output model
+## 3. Configuration
 
-Add the structured result to `common/models.py`, mirroring `ClassifiedTestCases`. Its base `BaseAgentResult` carries `llm_comments` for the model to report gaps or problems.
+- The configuration extends `org.quaia.core.AgentConfig`, is a `@Singleton`, and loads every setting of its own in its constructor with `loadProperty(...)`/`loadPropertyAsInteger(...)`, giving a property key, an environment variable and a default; a setting more than one module reads is a record of `org.quaia.core.config` that `AgentConfig` reads instead. An execution agent mirrors `ApiTestAgentConfig`. A QuAIA agent passes its `AgentConfig.AgentVariables` to the super constructor, as `IncidentCreationAgentConfig` does with `AgentVariables.of("INCIDENT_CREATION")`, so its version, prompt version and model settings are read under its own variables (`INCIDENT_CREATION_AGENT_VERSION`, `INCIDENT_CREATION_AGENT_PROMPT_VERSION`). A service mirrors `PromptGuardConfig`.
+- Every sub-agent gets its model name, model provider and prompt version as settings.
+- Default the values in `src/main/resources/config.properties`, starting from the reference module's: a `port` no other agent or service uses, `agent.version=1.0.0` and `otel.service.name` with the module's name. Every module's `logback.xml` includes `agent_core`'s `logback-structured.xml`, the one log layout of every agent and service.
 
-## 4. Prompt class and system prompt
+## 4. Result record
 
-- `agents/<agent_name>/prompt.py`, mirroring `agents/requirements_review/prompt.py`: a `PromptBase` subclass whose `get_script_dir()` points at the agent's `system_prompts/` directory and whose default template name is `main_prompt_template.md` (the classification agent keeps its template next to `prompt.py` instead, so it is not the mirror for this file).
-- `agents/<agent_name>/system_prompts/main_prompt_template.md` from [resources/system_prompt_template.md](resources/system_prompt_template.md): the `# Input` section is mandatory; Markdown with headings, a numbered task sequence and fenced examples (escape literal braces as `{{`/`}}` when the prompt class formats placeholders), tools described by purpose, and an explicit instruction for what to return when a tool is missing or fails.
+The reusable types are in `org.quaia.core.dto` (e.g. `VerificationExecutionResult`, `EmptyExecutionResult`, and the results QuAIA's orchestrator reads, such as `TestCaseDesignResult`). A new record is modelled on `VerificationExecutionResult`, including its static `@Tool(value = TOOL_DESCRIPTION, returnBehavior = IMMEDIATE_IF_LAST)` method with the `@P(FINAL_RESULT_PARAM_DESCRIPTION)` parameter, which the LLM calls to end the execution. A record that only one agent returns is nested in that agent's interface, with the records it is built from (*Files and nesting* of `JAVA_GUIDELINES.md`); a record that several agents or modules share, or that the orchestrator reads, gets a file of its own in `org.quaia.core.dto`.
 
-## 5. Agent class
+## 5. Agent interface and system prompt
 
-Create `agents/<agent_name>/main.py`, mirroring `agents/test_case_classification/main.py`:
+- Model the interface on `agents/ApiTestStepActionAgent`: one method annotated with `@UserMessage`, using `{{variable}}` placeholders bound by `@V("variable")` parameters, or, for a QuAIA agent whose message is built from sections, `@UserMessage List<Content>` from `MarkdownSections#userMessageContents` as `agents/IncidentCreationAgent` does. `getAgentTaskDescription()` is used in logs.
+- Put the system prompt in `src/main/resources/prompt_templates/system/agents/<agent path>/v1.0.0/<prompt>.md`: the task as a numbered sequence, the tools described by purpose and no names from the code (*Project conventions* in `AGENTS.md`), and what to return when a tool fails or information is missing. A QuAIA agent's prompt never mentions the activity tool: `mainAgentSetup` adds it with its instruction.
 
-- Build the Jira tool allowlist from the constants in `common/services/atlassian_tools.py` (`JIRA_GET_ISSUE`, `JIRA_ADD_COMMENT`, `JIRA_CREATE_ISSUE`, `JIRA_UPDATE_ISSUE`), never from string literals, and always pass it: the combined server also advertises Confluence tools, and an agent must not receive tools it was not built for. An agent that needs no Atlassian tool passes an empty tuple.
-- Pass MCP tools as factories, `mcp_toolset_factories=[lambda: build_atlassian_mcp_server_toolset(_JIRA_TOOL_ALLOWLIST)]`: `AgentBase` opens a fresh MCP session for every run and closes it afterwards. Omit the argument if the agent needs no MCP tools.
-- A sub-agent needing Jira tools opens its own session per run, as `agents/test_case_generation/main.py` does with `async with build_atlassian_mcp_server_toolset(...) as toolset: await sub_agent.run(prompt, toolsets=[toolset])`.
-- Retrieval over the vector database follows `agents/requirements_review/main.py` (`common.services.document_retrieval` and `VectorDbService`).
-- Custom tools are methods passed via `tools=[...]`; the LLM reads their signature and docstring as the tool specification.
-- A tool takes every value it needs as its own parameter, which the model fills from the task text (e.g. a Jira issue key). `AgentBase` gives a task run dependencies only when the agent declares `deps_type` and the task message carries a structured data part, as the Test Case Design agent's request does; a text-driven agent declares no `deps_type`, and its tools never read `ctx.deps` (the classification agent's `deps_type=TestCaseKeys` is not read by its tool and not part of the pattern to mirror).
-- Pass the declared skill via `skill=AgentSkillDeclaration(...)` (required): it becomes the agent card's skill and feeds the composed card description.
-- Module-level `app = agent.a2a_server` is what gunicorn serves.
+## 6. Tools
 
-## 6. Dockerfile and Cloud Build
+- Model tool classes on `tools/ApiRequestTools` (a QuAIA agent: `tools/IncidentTools`); mark optional parameters with `@P(required = false)`.
+- Wrap unexpected exceptions with `rethrowAsToolException(e, "<operation>")`.
+- Reuse the shared tools and clients of `agent_core` (`TestContextDataTools`, `AtlassianMcpTools`, `TestManagementClient`, `VectorSearch`, `JiraRestClient`) instead of re-implementing them; an external system none of them reaches gets its client in `agent_core`'s `clients`, on `HttpCalls`.
 
-- `agents/<agent_name>/Dockerfile`, copied from `agents/incident_creation/Dockerfile` with the module path changed. It builds on `agentic-qa-base:latest` (`docker build -t agentic-qa-base:latest -f Dockerfile.base .`).
-- If the agent is deployed to Cloud Run, mirror every `requirements-review-agent` entry in `cloudbuild.yaml`: build, push, deploy, and the final `images` list.
+## 7. Agent wiring
 
-## 7. CALM model
+- An execution agent's sub-agents are created per request. Model the wiring on `ApiAgentsBeanFactory`: a package-private `@Factory` annotated with the module's request scope, one `@Bean` method per agent that builds it with `AiServices.builder(...)`, `chatModel(modelFactory.getModel(...).chatModel())`, `systemMessageProvider(_ -> prompt)` with `PromptUtils.loadSystemPrompt(...)`, `toolProvider(new InheritanceAwareToolProvider<>(List.of(tools...), ResultType.class))`, `toolExecutionErrorHandler(new DefaultToolErrorHandler(config.getActionRetryPolicy()))` and `maxToolCallingRoundTrips(config.budgets().toolCallsBudget())`. For a new module, create the request scope annotation, the request scope factory and `package-info.java` as in `ApiAgentRequestScope`, `ApiAgentRequestScopeFactory` and `api_test_execution_agent/src/main/java/org/quaia/package-info.java`. The `<Name>AgentRequestModule` is generated by the Avaje Inject annotation processor.
+- A QuAIA agent builds its main agent and its sub-agents in its executor through `AgentTaskExecutor` (`runMainAgent` with a `MainAgentRun`, `subAgent(...)` per sub-agent operation), which applies the agent defaults, the budgets and the prompt guard; its bean factory (`RequirementsReviewBeanFactory`) provides only the shared clients it needs.
 
-Apply the architecture the user approved in step 1 to `calm/`:
+## 8. Orchestration agent or main agent run
 
-1. Add a `node` (`node-type: "service"`) to `calm/architecture/quaia.arch.json`, mirroring the existing agent nodes, including the `prompt-injection-guard` control with a unique `control-id`.
-2. Add its `unique-id` to the Cloud Run `deployed-in` relationship's `nodes`, plus every new `relationship` it introduces (e.g. a call to the embedding service or Qdrant).
-3. Assert the node and its control in `calm/patterns/quaia.pattern.json`.
-4. Validate (*Commands* in `AGENTS.md`).
+- An execution agent: model `<Name>TestAgent` on `ApiTestAgent`: request-scoped, constructor injection of the configuration, `TestExecutionContext`, `LogCapture` and a `Provider<...>` per sub-agent. It takes the test case the executor extracted, runs preconditions and steps, emits progress through the context's event emitter and returns a `TestExecutionResult` that keeps the shared status contract.
+- A QuAIA agent: its executor's `run(TaskRequest)` reads the task's input, runs the main agent with `runMainAgent` and returns the result record, as `IncidentTaskExecutor` does; work it hands to other threads runs in the task's `TaskContext`.
 
-## 8. Unit tests
+## 9. A2A executor, agent card and server
 
-Create `tests/agents/test_<agent_name>.py` with the `writing-unit-tests` skill. Model construction tests on `tests/agents/test_requirements_review.py` and custom tool tests on `tests/agents/test_test_case_review.py`.
+- An execution agent: `a2a/<Name>AgentExecutor` extends `AbstractAgentExecutor` and implements `executeTestCase(String, StreamingEventEmitter)` by opening a request scope in try-with-resources and delegating to the orchestration agent, as `ApiAgentExecutor` does.
+- A QuAIA agent: `a2a/<Name>TaskExecutor` extends `AgentTaskExecutor<ResultType>` (or `ConcurrentTaskExecutor` for several tasks at once), as `IncidentTaskExecutor` does.
+- The card: `<Name>AgentCardFactory`, an Avaje `@Factory`, builds it with `AgentCardProducer#agentCard` of `agent_core` from the agent's name and `AgentSkillDeclaration` (a skill with a stable `id`; the sub-agent lines of `AgentCardProducer#subAgentLines`), as `IncidentAgentCardFactory` does. The orchestrator's routing model selects the agent by this card.
+- The server: its `main` calls `AbstractServer.run()`, as `IncidentCreationServer` does.
+- **Service**: the server class is a `@Singleton` that starts its routes on `JavalinAppFactory#create`, with `serveHealth`, `guarded` routes behind the internal service key (`InboundCredentialCheck`) and request bodies read with `requestBody`, and its `main` calls `AbstractServer.launch()`, as `PromptGuardServer` does; the shared failure answers of `JavalinAppFactory` are used, never answers of its own.
+
+## 10. Deployment
+
+Every module gets `deployment/Dockerfile.cloud`, built from the shaded jar, as the reference module has it. A deployable module is added to the Maven build and the image steps of `cloudbuild-images.yaml`, which build and push the images, tagged with the commit they are built from, under the name of its workload, and as a workload of `deploy/manifest.yaml` with `image: commit`, its `kind`, `selection`, `agent`, `required` settings, `env`, `secrets` and `deployment` block, a `ManifestSettingsTest` like the API agent's that generates its settings list `deploy/settings/<workload>.txt` (`-Dmanifest.settings.write=true`) and checks it, mirroring the API agent's entry; the deployment entry point `deploy/deploy.py` deploys it through the provider of the environment (*Cloud Deployment* in the root README). A new workload kind or deployment property is also turned into the provider's options in `deploy/providers/gcp/apply.py`. The orchestrator finds a new agent by its host and port (`AGENT_DISCOVERY_PORTS` and `AGENT_DISCOVERY_HOSTS`).
+
+
+## 11. Unit tests
+
+Write the tests with the `writing-unit-tests` skill. Mirror the reference module's tests: configuration (`ApiTestAgentConfigTest`, `IncidentCreationAgentConfigTest`), orchestration (`ApiTestAgentTest`) or executor (`a2a/ApiAgentExecutorTest`, `a2a/IncidentTaskExecutorTest`), agent card (`a2a/ApiAgentCardFactoryTest`, `IncidentAgentCardFactoryTest`), agent interfaces (`agents/AgentsInterfacesTest`), every tool class (`tools/ApiRequestToolsTest`, `tools/IncidentToolsTest`) and the log layout (`StructuredLoggingConfigurationTest`).
+
+## 12. Integration tests
+
+- **Integration tests** where the plan decides they are worthwhile, with the `writing-integration-tests` skill: `integration/<Name>IntegrationTest`, tagged `@Tag("integration")`, that starts the module from its real bean scope (or, for an execution agent, drives the real orchestration agent) with the scripted `FakeChatModel` of `agent_core`'s test-jar and mocks only the external boundaries with the WireMock doubles of that test-jar, plus `src/test/resources/junit-platform.properties` disabling parallel execution as in the other modules. Model it on `IncidentAgentA2aIntegrationTest` (QuAIA agent), `ApiAgentA2aIntegrationTest` (execution agent over A2A) or `PromptGuardIntegrationTest` (service).
+
+## 13. Documentation
+
+- Write the module's `README.md` (overview, key classes, configuration, agents, tools, tests, deployment) and update the root `README.md` (project structure, module overview, dependency diagram, test suites, deployment) and the module list of *Project* in `AGENTS.md`.
+- When this completes every item of the agent's plan, move what the plan records that is still needed into these READMEs and move the plan file into `plans/done/` (*Working with the user* in `AGENTS.md`).
+- Add an IntelliJ IDEA run configuration for the server's main class to the local `.run/` folder and to the compound `All Services`.
+
+## 14. Build and start locally
 
 ```bash
-uv run pytest tests/agents/test_<agent_name>.py -v
+mvn clean package -pl <module> -am -DskipTests
+java -jar <module>/target/<artifact>-<version>.jar
 ```
 
-## 9. Smoke and A/B suites
-
-A new agent is a new flow, so `tests/smoke/` covers it in the same change as *Smoke suite* in `AGENTS.md` requires. The agent also needs its own service in `docker-compose.smoke.yml`, mirroring `requirements_review` (build, `<<: *agent-env`, which points it at the LLM mock, `AGENT_BASE_URL`, `depends_on`, healthcheck), added to the orchestrator's `REMOTE_EXECUTION_AGENT_HOSTS` and `depends_on`. Every LLM call of the agent and its sub-agents needs a scripted answer in `tests/smoke/mocks/llm_mock.py` (an operation in its dispatch and a handler), a routing rule for the agent's task description there, and the agent's name in `MODEL_DRIVEN_AGENT_NAMES` of `tests/smoke/conftest.py`. The A/B stack runs the agent on the real model through its service in `docker-compose.ab.yml`, and the workflow whose output the agent produces gets its A/B test as *A/B suite* in `AGENTS.md` requires.
-
-## 10. Agent starts locally
-
-From the repository root (running `main.py` as a script cannot import `config`):
-
-```bash
-uv run python -m agents.<agent_name>.main
-```
-
-The agent card must be served at `http://localhost:<PORT>/.well-known/agent-card.json`.
+An agent's card must be served at `http://localhost:<port>/.well-known/agent-card.json`, a service's health at `http://localhost:<port>/health`.

@@ -17,14 +17,14 @@ installDom();
 let tasks: TaskInfo[] | Promise<never> | Response = [];
 
 const usage = (total: number, cost: number | null) => ({
-  model_name: 'gemini-3-flash', input_tokens: total, output_tokens: 0, total_tokens: total, cache_read_tokens: 0, requests: 1, tool_calls: 0, cost_usd: cost,
+  modelName: 'gemini-3-flash', inputTokens: total, outputTokens: 0, totalTokens: total, cacheReadTokens: 0, requests: 1, toolCalls: 0, costUsd: cost,
 });
 
 const TASKS = [
-  task({ task_id: 'task-1', description: 'Review story QA-7', start_time: '2026-10-16T10:00:00Z', duration_ms: 60_000, token_usage: usage(500, 0.01) }),
-  task({ task_id: 'task-2', description: 'Run TC-1', agent_id: 'ui', agent_name: 'UI test execution', status: 'FAILED', start_time: '2026-10-16T11:00:00Z',
-    duration_ms: 5_000, token_usage: usage(2_000, null) }),
-  task({ task_id: 'task-3', description: 'Review story QA-8', status: 'RUNNING', start_time: '2026-10-16T12:00:00Z', end_time: null, duration_ms: null }),
+  task({ taskId: 'task-1', description: 'Review story QA-7', startTime: '2026-10-16T10:00:00Z', durationMs: 60_000, tokenUsage: usage(500, 0.01) }),
+  task({ taskId: 'task-2', description: 'Run TC-1', agentId: 'ui', agentName: 'UI test execution', status: 'FAILED', startTime: '2026-10-16T11:00:00Z',
+    durationMs: 5_000, tokenUsage: usage(2_000, null) }),
+  task({ taskId: 'task-3', description: 'Review story QA-8', status: 'RUNNING', startTime: '2026-10-16T12:00:00Z', endTime: null, durationMs: null }),
 ];
 
 const rowNames = () => screen.getAllByRole('rowheader').map((cell) => cell.textContent);

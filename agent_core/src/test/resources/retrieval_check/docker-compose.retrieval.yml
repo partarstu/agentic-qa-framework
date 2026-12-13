@@ -1,0 +1,53 @@
+#
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+# SPDX-License-Identifier: AGPL-3.0-only
+# Full license text and warranty disclaimer: LICENSE in the repository root.
+#
+
+# The retrieval check's stack, started by RetrievalCheckStack: a real Qdrant, the embedding service and the sync job as a one-off service. The job and embedding images are chosen by variables. The job reads SharePoint and Confluence from the Graph and Confluence doubles the check runs on the host, reached at host.docker.internal, with the other origin of their downloads at retrieval-other-origin. Qdrant and the embedding service have no health check, because a chosen image need not contain a probe tool: the check polls their readiness from the host.
+
+services:
+  qdrant:
+    image: "qdrant/qdrant:${QDRANT_IMAGE_TAG:-v1.19.1}"
+    ports:
+      - "127.0.0.1:${RETRIEVAL_QDRANT_PORT:?}:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  embedding:
+    image: "${EMBEDDING_IMAGE:?}"
+    pull_policy: never
+    environment:
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:${RETRIEVAL_EMBEDDING_PORT:?}:8080"
+
+  job:
+    image: "${RAG_SYNC_IMAGE:?}"
+    pull_policy: never
+    profiles: ["job"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "retrieval-other-origin:host-gateway"
+    environment:
+      TZ: "Europe/Vienna"
+      QDRANT_URL: "http://qdrant:6333"
+      EMBEDDING_SERVICE_URL: "http://embedding:8080"
+      QDRANT_SHAREPOINT_COLLECTION_NAME: "${SHAREPOINT_COLLECTION:?}"
+      QDRANT_CONFLUENCE_COLLECTION_NAME: "${CONFLUENCE_COLLECTION:?}"
+      SHAREPOINT_TENANT_ID: "retrieval-tenant"
+      SHAREPOINT_CLIENT_ID: "retrieval-client"
+      SHAREPOINT_CLIENT_SECRET: "retrieval-placeholder"
+      SHAREPOINT_AUTHORITY_URL: "http://host.docker.internal:${GRAPH_PORT:?}"
+      SHAREPOINT_GRAPH_BASE_URL: "http://host.docker.internal:${GRAPH_PORT:?}"
+      CONFLUENCE_URL: "http://host.docker.internal:${CONFLUENCE_PORT:?}"
+      CONFLUENCE_USERNAME: "retrieval"
+      CONFLUENCE_API_TOKEN: "retrieval-placeholder"
+    depends_on:
+      qdrant:
+        condition: service_started
+      embedding:
+        condition: service_started
+
+volumes:
+  qdrant_storage:

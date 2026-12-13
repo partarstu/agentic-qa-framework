@@ -24,8 +24,8 @@ interface AgentNode {
 export function agentNodes(agents: AgentInfo[], running: Record<string, LiveTask>): AgentNode[] {
   return agents.map((agent) => {
     const taskIds = new Set([
-      ...agent.running_tasks.map(({ task_id }) => task_id),
-      ...Object.values(running).filter(({ agent_id }) => agent_id === agent.id).map(({ task_id }) => task_id),
+      ...agent.runningTasks.map(({ taskId }) => taskId),
+      ...Object.values(running).filter(({ agentId }) => agentId === agent.id).map(({ taskId }) => taskId),
     ]);
     const state: NodeState = agent.status === 'BROKEN' ? 'broken' : taskIds.size > 0 ? 'busy' : 'available';
     return { agent, state, running: taskIds.size };

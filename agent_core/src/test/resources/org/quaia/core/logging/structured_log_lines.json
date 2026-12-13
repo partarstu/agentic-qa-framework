@@ -1,0 +1,120 @@
+{
+  "reference": [
+    {
+      "line": "{\"timestamp\": \"2026-05-04T10:33:56.123456+00:00\", \"level\": \"WARNING\", \"severity\": \"WARNING\", \"message\": \"Retrying step 3\", \"logger\": \"org.quaia.agents.UiAgent\", \"module\": \"UiAgent\", \"line\": 88, \"agentName\": \"UI Agent\", \"taskId\": \"t-1\", \"agentId\": \"ui-1\", \"custom\": {\"attempt\": \"2\"}}",
+      "rendered": "2026-05-04T10:33:56.123456+00:00 - org.quaia.agents.UiAgent - WARNING - Retrying step 3"
+    },
+    {
+      "line": "{\"timestamp\": \"2026-05-04T10:33:56+00:00\", \"level\": \"INFO\", \"severity\": \"INFO\", \"message\": \"Step done\", \"logger\": \"ui_agent\", \"module\": \"main\", \"line\": 7, \"agentName\": \"UI Agent\", \"taskId\": \"t-1\", \"agentId\": null}",
+      "rendered": "2026-05-04T10:33:56+00:00 - ui_agent - INFO - Step done"
+    },
+    {
+      "line": "{\"timestamp\": \"t\", \"level\": \"ERROR\", \"message\": \"Failed\", \"logger\": \"a\", \"exception\": \"Traceback: boom\"}",
+      "rendered": "t - a - ERROR - Failed\nTraceback: boom"
+    },
+    {
+      "line": "{\"timestamp\": \"t\", \"level\": \"ERROR\", \"message\": \"Failed\", \"logger\": \"a\", \"exception\": \"java.lang.IllegalStateException: x\\n\\tat A.b(A.java:1)\"}",
+      "rendered": "t - a - ERROR - Failed\njava.lang.IllegalStateException: x\n\tat A.b(A.java:1)"
+    },
+    {
+      "line": "{\"timestamp\": \"t\", \"level\": \"ERROR\", \"message\": \"Failed\", \"logger\": \"a\", \"exception\": \"\"}",
+      "rendered": "t - a - ERROR - Failed"
+    },
+    {
+      "line": "{\"message\": \"only a message\"}",
+      "rendered": " -  -  - only a message"
+    },
+    {
+      "line": "{\"message\": \"\"}",
+      "rendered": " -  -  - "
+    },
+    {
+      "line": "{\"level\": \"DEBUG\", \"message\": \"no timestamp or logger\"}",
+      "rendered": " -  - DEBUG - no timestamp or logger"
+    },
+    {
+      "line": "{\"timestamp\": \"t\", \"logger\": \"a\", \"message\": \"a - message - with - separators\"}",
+      "rendered": "t - a -  - a - message - with - separators"
+    },
+    {
+      "line": "{\"timestamp\": \"t\", \"logger\": \"a\", \"level\": \"INFO\", \"message\": \"two\\nlines\"}",
+      "rendered": "t - a - INFO - two\nlines"
+    },
+    {
+      "line": "{\"timestamp\": \"t\", \"logger\": \"a\", \"level\": \"INFO\", \"message\": \"unicode \\u00e9\\u4e2d \\ud83d\\ude00\"}",
+      "rendered": "t - a - INFO - unicode é中 😀"
+    },
+    {
+      "line": "  {\"timestamp\": \"t\", \"logger\": \"a\", \"level\": \"INFO\", \"message\": \"surrounded by blanks\"}  ",
+      "rendered": "t - a - INFO - surrounded by blanks"
+    },
+    {
+      "line": "{\"message\": \"first\", \"message\": \"last wins\"}",
+      "rendered": " -  -  - last wins"
+    },
+    {
+      "line": "2026-01-01 12:00:00,000 - agent - INFO - legacy text",
+      "rendered": "2026-01-01 12:00:00,000 - agent - INFO - legacy text"
+    },
+    {
+      "line": "12:00:00.123 INFO Logger - logback",
+      "rendered": "12:00:00.123 INFO Logger - logback"
+    },
+    {
+      "line": "[1, 2]",
+      "rendered": "[1, 2]"
+    },
+    {
+      "line": "{}",
+      "rendered": "{}"
+    },
+    {
+      "line": "{\"level\": \"INFO\"}",
+      "rendered": "{\"level\": \"INFO\"}"
+    },
+    {
+      "line": "\"a json string\"",
+      "rendered": "\"a json string\""
+    },
+    {
+      "line": "42",
+      "rendered": "42"
+    },
+    {
+      "line": "null",
+      "rendered": "null"
+    },
+    {
+      "line": "",
+      "rendered": ""
+    },
+    {
+      "line": "   ",
+      "rendered": "   "
+    },
+    {
+      "line": "{\"message\": \"x\"} trailing",
+      "rendered": "{\"message\": \"x\"} trailing"
+    },
+    {
+      "line": "{\"message\": \"x\"",
+      "rendered": "{\"message\": \"x\""
+    },
+    {
+      "line": "{'message': 'single quotes'}",
+      "rendered": "{'message': 'single quotes'}"
+    },
+    {
+      "line": "plain text line",
+      "rendered": "plain text line"
+    },
+    {
+      "line": "{\"message\": \"x\"}{\"message\": \"y\"}",
+      "rendered": "{\"message\": \"x\"}{\"message\": \"y\"}"
+    },
+    {
+      "line": "{\"timestamp\": 1714818836, \"logger\": \"a\", \"level\": \"INFO\", \"message\": 5}",
+      "rendered": "1714818836 - a - INFO - 5"
+    }
+  ]
+}

@@ -19,15 +19,15 @@ let agents: AgentInfo[] | Promise<never> | Response = [];
 let logs: LogEntry[] = [];
 
 const TASKS = [
-  task({ task_id: 'task-1', status: 'COMPLETED', duration_ms: 60_000, token_usage: null }),
-  task({ task_id: 'task-2', description: 'Review story QA-8', status: 'FAILED', start_time: '2026-10-16T11:00:00Z', duration_ms: 20_000 }),
-  task({ task_id: 'task-3', agent_id: 'ui', agent_name: 'UI test execution', description: 'Run TC-1' }),
-  task({ task_id: 'task-4', description: 'Review story QA-9', status: 'RUNNING', start_time: '2026-10-16T12:00:00Z', end_time: null, duration_ms: null }),
+  task({ taskId: 'task-1', status: 'COMPLETED', durationMs: 60_000, tokenUsage: null }),
+  task({ taskId: 'task-2', description: 'Review story QA-8', status: 'FAILED', startTime: '2026-10-16T11:00:00Z', durationMs: 20_000 }),
+  task({ taskId: 'task-3', agentId: 'ui', agentName: 'UI test execution', description: 'Run TC-1' }),
+  task({ taskId: 'task-4', description: 'Review story QA-9', status: 'RUNNING', startTime: '2026-10-16T12:00:00Z', endTime: null, durationMs: null }),
 ];
 
 describe('AgentSheet', () => {
   beforeEach(() => {
-    logs = [logEntry({ id: 'task-1:1', task_id: 'task-1', message: 'Reading the story', timestamp: '' })];
+    logs = [logEntry({ id: 'task-1:1', taskId: 'task-1', message: 'Reading the story', timestamp: '' })];
     FakeEventSource.install();
     clearStreamToken();
     stubRoutes(({ path }) => {
@@ -47,7 +47,7 @@ describe('AgentSheet', () => {
   });
 
   it('shows the running and recent tasks, the stats of the last 100 tasks and the capabilities, and streams the logs of its tasks', async () => {
-    agents = [agent({ running_tasks: [{ task_id: 'task-4', description: 'Review story QA-9', start_time: new Date(Date.now() - 65_000).toISOString() }] })];
+    agents = [agent({ runningTasks: [{ taskId: 'task-4', description: 'Review story QA-9', startTime: new Date(Date.now() - 65_000).toISOString() }] })];
     const { navigation } = renderView(<AgentSheet agentId="requirements" onClose={vi.fn()} />);
 
     expect(await screen.findByRole('dialog', { name: 'Requirements review' })).toBeTruthy();
@@ -61,7 +61,7 @@ describe('AgentSheet', () => {
     await waitFor(() => expect(FakeEventSource.instances).toHaveLength(1));
     act(() => FakeEventSource.latest().open());
     expect(await screen.findByText('[Review story QA-7]')).toBeTruthy();
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-4', entries: [logEntry({ id: 'task-4:1', task_id: 'task-4', message: 'Next story' })] }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-4', entries: [logEntry({ id: 'task-4:1', taskId: 'task-4', message: 'Next story' })] }));
     expect(screen.getByText('[Review story QA-9]')).toBeTruthy();
     expect(await axeViolations()).toEqual([]);
 
@@ -80,8 +80,8 @@ describe('AgentSheet', () => {
     expect(await screen.findByText(/Reading the story/)).toBeTruthy();
     expect(screen.getByText('None.')).toBeTruthy();
 
-    logs = [logEntry({ id: 'task-5:1', task_id: 'task-5', message: 'Quick review' }), ...logs];
-    act(() => FakeEventSource.latest().emit('task_done', { task_id: 'task-5', agent_id: 'requirements', status: 'COMPLETED' }));
+    logs = [logEntry({ id: 'task-5:1', taskId: 'task-5', message: 'Quick review' }), ...logs];
+    act(() => FakeEventSource.latest().emit('taskDone', { taskId: 'task-5', agentId: 'requirements', status: 'COMPLETED' }));
     expect(await screen.findByText(/Quick review/)).toBeTruthy();
   });
 

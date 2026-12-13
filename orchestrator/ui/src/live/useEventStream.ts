@@ -7,9 +7,9 @@ import { clearStreamToken, getStreamToken } from '../data/streamToken';
 
 export type StreamStatus = 'connecting' | 'open' | 'reconnecting';
 
-export type StreamEventName = 'snapshot' | 'agent_activity' | 'task_done' | 'log_batch' | 'gap';
+export type StreamEventName = 'snapshot' | 'agentActivity' | 'taskDone' | 'logBatch' | 'gap';
 
-const EVENT_NAMES: StreamEventName[] = ['snapshot', 'agent_activity', 'task_done', 'log_batch', 'gap'];
+const EVENT_NAMES: StreamEventName[] = ['snapshot', 'agentActivity', 'taskDone', 'logBatch', 'gap'];
 
 export const RETRY_DELAYS_MS = [1_000, 2_000, 5_000, 10_000, 30_000];
 
@@ -63,7 +63,7 @@ export function useEventStream(url: string | null, { onEvent, onOpen }: Handlers
       if (stopped) {
         return;
       }
-      const stream = new EventSource(`${url}?stream_token=${encodeURIComponent(token)}`);
+      const stream = new EventSource(`${url}?streamToken=${encodeURIComponent(token)}`);
       source = stream;
       stream.onopen = () => {
         attempt = 0;
@@ -74,7 +74,7 @@ export function useEventStream(url: string | null, { onEvent, onOpen }: Handlers
         stream.addEventListener(name, (message) => handleEvent(name, JSON.parse((message as MessageEvent<string>).data)));
       }
       // The stream token expired, not the login: a new one comes from the still valid session, and a rejected session logs out there
-      stream.addEventListener('auth_error', () => {
+      stream.addEventListener('authError', () => {
         stream.close();
         clearStreamToken();
         void connect();

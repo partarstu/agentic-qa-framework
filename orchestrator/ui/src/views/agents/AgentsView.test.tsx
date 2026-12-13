@@ -19,9 +19,9 @@ let agents: AgentInfo[] | Promise<never> | Response = [];
 
 const AGENTS = [
   agent({ description: '<ul><li>Reviews stories</li></ul><a href="javascript:alert(1)">docs</a><script>alert(2)</script>' }),
-  agent({ id: 'ui', name: 'UI test execution', status: 'BUSY', task_capacity: 1,
-    running_tasks: [{ task_id: 'task-2', description: 'Run TC-1', start_time: '2026-10-16T10:00:00Z' }] }),
-  agent({ id: 'incident', name: 'Incident creation', status: 'BROKEN', broken_reason: 'TASK_STUCK', stuck_task_id: 'task-9' }),
+  agent({ id: 'ui', name: 'UI test execution', status: 'BUSY', taskCapacity: 1,
+    runningTasks: [{ taskId: 'task-2', description: 'Run TC-1', startTime: '2026-10-16T10:00:00Z' }] }),
+  agent({ id: 'incident', name: 'Incident creation', status: 'BROKEN', brokenReason: 'TASK_STUCK', stuckTaskId: 'task-9' }),
 ];
 
 describe('AgentsView', () => {
@@ -32,7 +32,7 @@ describe('AgentsView', () => {
   it('shows a card per agent with its status, capacity, live activity, version and sanitised description', async () => {
     agents = AGENTS;
     renderView(<AgentsView />, {
-      live: { ...INITIAL_LIVE_STATE, running: { 'task-2': { task_id: 'task-2', agent_id: 'ui', current_activity: 'Clicking Save' } } },
+      live: { ...INITIAL_LIVE_STATE, running: { 'task-2': { taskId: 'task-2', agentId: 'ui', currentActivity: 'Clicking Save' } } },
     });
 
     const card = (await screen.findByRole('button', { name: 'UI test execution' })).closest('li')!;

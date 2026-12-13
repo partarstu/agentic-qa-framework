@@ -13,13 +13,13 @@ installDom();
 
 const AGENTS = [
   agent({ id: 'requirements', name: 'Requirements review' }),
-  agent({ id: 'ui', name: 'UI test execution', running_tasks: [{ task_id: 'task-1', description: 'Run TC-1', start_time: '2026-10-16T10:00:00Z' }] }),
-  agent({ id: 'incident', name: 'Incident creation', status: 'BROKEN', broken_reason: 'OFFLINE' }),
+  agent({ id: 'ui', name: 'UI test execution', runningTasks: [{ taskId: 'task-1', description: 'Run TC-1', startTime: '2026-10-16T10:00:00Z' }] }),
+  agent({ id: 'incident', name: 'Incident creation', status: 'BROKEN', brokenReason: 'OFFLINE' }),
 ];
 
 describe('Topology', () => {
   it('lights the edge of an agent with a running task and lists every agent with its state for a screen reader', async () => {
-    render(<Topology agents={AGENTS} running={{ 'task-2': { task_id: 'task-2', agent_id: 'ui', current_activity: null } }} />);
+    render(<Topology agents={AGENTS} running={{ 'task-2': { taskId: 'task-2', agentId: 'ui', currentActivity: null } }} />);
 
     expect(document.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
     expect([...document.querySelectorAll('.topology-edge')].map((edge) => edge.getAttribute('class'))).toEqual([
@@ -32,7 +32,7 @@ describe('Topology', () => {
   });
 
   it('marks an agent busy from the live store before its poll lists the task', () => {
-    render(<Topology agents={[AGENTS[0]]} running={{ 'task-3': { task_id: 'task-3', agent_id: 'requirements', current_activity: 'Reading' } }} />);
+    render(<Topology agents={[AGENTS[0]]} running={{ 'task-3': { taskId: 'task-3', agentId: 'requirements', currentActivity: 'Reading' } }} />);
 
     expect(screen.getByRole('listitem').textContent).toBe('Requirements review: Busy, 1 task running');
   });

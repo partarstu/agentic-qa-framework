@@ -1,0 +1,82 @@
+#
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+# SPDX-License-Identifier: AGPL-3.0-only
+# Full license text and warranty disclaimer: LICENSE in the repository root.
+#
+
+# Builds the image of every deployable agent and service from one commit and pushes it as gcr.io/<project>/<image>:<_IMAGE_TAG>, the
+# image named after its workload in deploy/manifest.yaml; the third-party images are not built here. The Deploy workflow submits it with
+# the commit's full SHA as _IMAGE_TAG, and deploy/deploy.py then deploys these images.
+
+steps:
+  # glibc-based, because the Node binaries the UI agent's frontend build downloads do not run on Alpine's musl; they also need libatomic.
+  - name: 'amazoncorretto:27.0.1-al2023@sha256:7ea74bb42ee0f34bfd69052476a3e7f27d152d1f5b3bff966cde2c890f6e994a'
+    id: 'maven-build'
+    dir: '/workspace'
+    entrypoint: 'bash'
+    env:
+      - 'IMAGE_TAG=$_IMAGE_TAG'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        if ! [[ "$$IMAGE_TAG" =~ ^[0-9a-f]{40}$$ ]]; then
+          echo "_IMAGE_TAG must be the full SHA of the built commit, but is '$$IMAGE_TAG'." >&2
+          exit 1
+        fi
+        dnf install -y -q tar gzip libatomic
+        curl -fsSLo /tmp/maven.tar.gz https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz
+        echo "$$(curl -fsSL https://archive.apache.org/dist/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz.sha512)  /tmp/maven.tar.gz" | sha512sum -c -
+        tar xzf /tmp/maven.tar.gz -C /opt
+        modules=orchestrator,requirements_review_agent,test_case_design_agent,incident_creation_agent,api_test_execution_agent,ui_test_execution_agent,rag_sync,prompt_guard_service,embedding_service,document_conversion_service
+        /opt/apache-maven-3.9.16/bin/mvn -B clean package -DskipTests -P linux -am -pl "$$modules"
+
+  # One image after another, because the machine has two CPUs; the UI agent's image builds on its base image, which is rebuilt only
+  # when it is missing, older than 30 days (so that it gets Chrome's security fixes) or _BUILD_BASE_IMAGE is true.
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-images'
+    dir: '/workspace'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        build() {
+          docker build -t "gcr.io/$PROJECT_ID/$$1:$_IMAGE_TAG" -f "$$2" .
+          docker push "gcr.io/$PROJECT_ID/$$1:$_IMAGE_TAG"
+        }
+        build orchestrator orchestrator/deployment/Dockerfile
+        build rag-sync-job rag_sync/deployment/Dockerfile.cloud
+        build requirements-review-agent requirements_review_agent/deployment/Dockerfile.cloud
+        build test-case-design-agent test_case_design_agent/deployment/Dockerfile.cloud
+        build incident-creation-agent incident_creation_agent/deployment/Dockerfile.cloud
+        build api-test-execution-agent api_test_execution_agent/deployment/Dockerfile.cloud
+        build embedding-service embedding_service/deployment/Dockerfile.cloud
+        build document-conversion-service document_conversion_service/deployment/Dockerfile.cloud
+        build prompt-guard-service prompt_guard_service/deployment/Dockerfile.cloud
+        base="gcr.io/$PROJECT_ID/ui-testing-agent-base:latest"
+        base_is_fresh() {
+          docker pull "$$base" && [ $$(( $$(date +%s) - $$(date -d "$$(docker inspect -f '{{.Created}}' "$$base")" +%s) )) -lt $$((30 * 86400)) ]
+        }
+        if [ "$_BUILD_BASE_IMAGE" = "true" ] || ! base_is_fresh; then
+          docker build -t "$$base" -f ui_test_execution_agent/deployment/Dockerfile.base .
+          docker push "$$base"
+        fi
+        docker tag "$$base" ui-testing-agent-base:latest
+        build ui-test-execution-agent ui_test_execution_agent/deployment/cloud/Dockerfile
+    waitFor: [ 'maven-build' ]
+
+substitutions:
+  # Required: the full SHA of the commit the images are built from.
+  _IMAGE_TAG: ''
+  # Rebuilds the UI agent's base image even when it exists.
+  _BUILD_BASE_IMAGE: 'false'
+
+# The Maven build and ten images, two of them with their ML models, outlast the default timeout.
+timeout: 7200s
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  # The 2-CPU standard machine of Cloud Build's free tier; the first 100 GB of disk are free.
+  machineType: 'E2_STANDARD_2'
+  diskSizeGb: 100

@@ -21,3 +21,22 @@
 # Ensure YAML files are treated as text with LF line endings
 *.yaml text eol=lf
 *.yml text eol=lf
+
+# Captured and locked contract files keep their bytes: no end-of-line conversion on any platform
+migration/contracts/** text eol=lf
+rag_sync/src/test/resources/integration/cli_golden.json text eol=lf
+
+# The prompt guard's corpus is checked byte for byte against corpus.sha256 of the corpus check
+prompt_guard_service/src/test/resources/corpus.json text eol=lf
+
+# Copies of the Python repository's files keep their bytes, so that their checksums equal the baseline manifest
+migration/tools/** text eol=lf
+migration/docs/feature_inventory.md text eol=lf
+migration/docs/sharepoint_rag_test_scenarios.md text eol=lf
+
+# The batch scripts keep their bytes (CRLF) so that they run and their checksums equal the manifest
+migration/tools/run/** -text
+
+# The retrieval check's data keeps its bytes, and its corpus is verified byte for byte against corpus.sha256
+agent_core/src/test/resources/retrieval_check/** text eol=lf
+agent_core/src/test/resources/retrieval_check/corpus/** binary

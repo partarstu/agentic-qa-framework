@@ -1,0 +1,64 @@
+#
+# rag-sync - RAG sync of the Jira issues, test cases, Confluence spaces and SharePoint drives into the vector database: the command-line runner of the sync job and the local sync service.
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+FROM eclipse-temurin:27.0.1.1_4-jre-resolute
+
+ARG APP_DIR=/app
+ARG APP_LOG_DIR=${APP_DIR}/log
+ARG SOURCE_JAR_PATH=rag_sync/target/rag-sync-3.1.0-SNAPSHOT.jar
+ARG SOURCE_TESSDATA_PATH=rag_sync/target/tessdata
+ARG DESTINATION_JAR_PATH=${APP_DIR}/app.jar
+
+# The document conversion service converts the office documents; the metric-compatible substitutes of the Microsoft fonts and Noto keep
+# the renderings of PDFs that do not embed their fonts stable. curl serves the container health check.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    fonts-crosextra-carlito \
+    fonts-crosextra-caladea \
+    fonts-liberation \
+    fonts-noto-core \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p ${APP_DIR} ${APP_LOG_DIR}
+
+RUN groupadd -r appgroup && useradd -r -m -g appgroup appuser
+
+COPY ${SOURCE_JAR_PATH} ${DESTINATION_JAR_PATH}
+COPY ${SOURCE_TESSDATA_PATH} ${APP_DIR}/tessdata
+
+# The OCR engine's native libraries are those of the build's Maven profile, so a jar built without -P linux cannot run here.
+RUN grep -aq 'org/bytedeco/tesseract/linux-x86_64/' ${DESTINATION_JAR_PATH} \
+    || (echo "The jar lacks the Linux OCR libraries: build it with 'mvn package -P linux'." >&2 && exit 1)
+
+RUN chown -R appuser:appgroup ${APP_DIR}
+
+USER appuser
+
+WORKDIR ${APP_DIR}
+
+ENV APP_JAR_PATH=${DESTINATION_JAR_PATH}
+ENV LOG_DIR=${APP_LOG_DIR}
+ENV TESSDATA_PREFIX=${APP_DIR}/tessdata
+ENV DEPLOYMENT_ENV="cloud"
+ENV TZ="Europe/Vienna"
+
+# The sync job runs the command-line runner for one scope to completion with the scope options and the lock token as arguments;
+# the local sync service is started by command instead, with the same options: java -cp /app/app.jar org.quaia.rag.RagSyncServer --port <port>.
+# Dependencies still call the deprecated sun.misc.Unsafe memory-access methods, which JDK 27 otherwise warns about (JEP 498), and
+# JavaCPP loads the OCR engine's native libraries through restricted methods, which a later JDK blocks without native access (JEP 472).
+ENTRYPOINT ["java", "--sun-misc-unsafe-memory-access=allow", "--enable-native-access=ALL-UNNAMED", "-jar", "/app/app.jar"]

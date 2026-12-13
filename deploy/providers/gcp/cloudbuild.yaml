@@ -1,0 +1,60 @@
+#
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+# SPDX-License-Identifier: AGPL-3.0-only
+# Full license text and warranty disclaimer: LICENSE in the repository root.
+#
+
+# The Google Cloud side of a deployment: submitted by submit.py with the plan that deploy/deploy.py wrote (_PLAN), it checks what the
+# plan's actions need before anything changes, copies the third-party images into the project's registry, runs every action at once
+# (apply.py) and fails when one of them failed. It builds nothing: the images were published by cloudbuild-images.yaml.
+
+steps:
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:586.0.0'
+    id: 'preflight'
+    dir: '/workspace'
+    entrypoint: 'bash'
+    args: [ '-c', 'python3 deploy/providers/gcp/apply.py preflight "$_PLAN" && python3 deploy/providers/gcp/apply.py mirror "$_PLAN"' ]
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'mirror-third-party-images'
+    dir: '/workspace'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+        while read -r source copy; do
+          if [ -n "$$source" ]; then
+            docker pull "$$source"
+            docker tag "$$source" "$$copy"
+            docker push "$$copy"
+          fi
+        done < deploy/rendered/mirror.txt
+    waitFor: [ 'preflight' ]
+
+  # Records the failed workloads as its step output, which submit.py reads, and always succeeds itself.
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:586.0.0'
+    id: 'apply'
+    dir: '/workspace'
+    entrypoint: 'python3'
+    args: [ 'deploy/providers/gcp/apply.py', 'apply', '$_PLAN' ]
+    env:
+      - 'BUILD_ID=$BUILD_ID'
+    waitFor: [ 'mirror-third-party-images' ]
+
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:586.0.0'
+    id: 'check'
+    dir: '/workspace'
+    entrypoint: 'python3'
+    args: [ '-c', 'import json, sys; failed = json.load(open("deploy/rendered/apply-result.json"))["failed"]; sys.exit(1 if failed else 0)' ]
+    waitFor: [ 'apply' ]
+
+substitutions:
+  _PLAN: 'deploy/rendered/plan.json'
+
+timeout: 3600s
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  # The 2-CPU standard machine of Cloud Build's free tier.
+  machineType: 'E2_STANDARD_2'

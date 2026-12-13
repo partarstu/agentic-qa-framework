@@ -17,9 +17,9 @@ installDom();
 let errors: ErrorInfo[] | Promise<never> | Response = [];
 
 const ERRORS = [
-  error({ error_id: 'e1', timestamp: '2026-10-16T10:00:00Z', task_id: 'task-1', message: 'Jira did not answer' }),
-  error({ error_id: 'e2', timestamp: '2026-10-16T11:00:00Z', task_id: 'task-old', message: 'Qdrant refused the batch', traceback_snippet: 'QdrantError: too large' }),
-  error({ error_id: 'e3', timestamp: '2026-10-16T12:00:00Z', task_id: null, agent_id: null, module: 'orchestrator.discovery', message: 'Agent probe failed' }),
+  error({ errorId: 'e1', timestamp: '2026-10-16T10:00:00Z', taskId: 'task-1', message: 'Jira did not answer' }),
+  error({ errorId: 'e2', timestamp: '2026-10-16T11:00:00Z', taskId: 'task-old', message: 'Qdrant refused the batch', tracebackSnippet: 'QdrantError: too large' }),
+  error({ errorId: 'e3', timestamp: '2026-10-16T12:00:00Z', taskId: null, agentId: null, message: 'Agent probe failed' }),
 ];
 
 describe('ErrorsView', () => {
@@ -29,7 +29,7 @@ describe('ErrorsView', () => {
         case '/api/dashboard/errors':
           return errors;
         case '/api/dashboard/tasks':
-          return [task({ task_id: 'task-1' })];
+          return [task({ taskId: 'task-1' })];
         case '/api/dashboard/agents':
           return [agent()];
         default:
@@ -38,12 +38,12 @@ describe('ErrorsView', () => {
     });
   });
 
-  it('groups the errors by module and agent, the group of the newest error first', () => {
+  it('groups the errors by agent, the group of the newest error first', () => {
     const groups = groupErrors(ERRORS, (agentId) => `Agent ${agentId}`);
 
-    expect(groups.map(({ module, agent: name, errors: grouped }) => [module, name, grouped.map(({ error_id }) => error_id)])).toEqual([
-      ['orchestrator.discovery', 'Orchestrator', ['e3']],
-      ['orchestrator.main', 'Agent requirements', ['e2', 'e1']],
+    expect(groups.map(({ agent: name, errors: grouped }) => [name, grouped.map(({ errorId }) => errorId)])).toEqual([
+      ['Orchestrator', ['e3']],
+      ['Agent requirements', ['e2', 'e1']],
     ]);
   });
 
@@ -51,7 +51,7 @@ describe('ErrorsView', () => {
     errors = ERRORS;
     const { navigation } = renderView(<ErrorsView />);
 
-    const group = (await screen.findByRole('heading', { name: /orchestrator\.main · Requirements review/ })).closest('section')!;
+    const group = (await screen.findByRole('heading', { name: /^Requirements review/ })).closest('section')!;
     expect(within(group).getByText('2 errors')).toBeTruthy();
     const outside = within(group).getByText('Qdrant refused the batch').closest('li')!;
     expect(await within(outside).findByText('Not among the last 100 tasks')).toBeTruthy();

@@ -24,15 +24,15 @@ export function successRate(completed: number, failed: number): number | null {
 export function taskStats(tasks: TaskInfo[]): TaskStats {
   const completed = tasks.filter(({ status }) => status === 'COMPLETED').length;
   const failed = tasks.filter(({ status }) => status === 'FAILED').length;
-  const durations = tasks.flatMap(({ duration_ms }) => (duration_ms === null ? [] : [duration_ms]));
-  const costs = tasks.flatMap(({ token_usage }) => (token_usage?.cost_usd == null ? [] : [token_usage.cost_usd]));
+  const durations = tasks.flatMap(({ durationMs }) => (durationMs === null ? [] : [durationMs]));
+  const costs = tasks.flatMap(({ tokenUsage }) => (tokenUsage?.costUsd == null ? [] : [tokenUsage.costUsd]));
   return {
     total: tasks.length,
     completed,
     failed,
     successRate: successRate(completed, failed),
     averageDurationMs: durations.length === 0 ? null : durations.reduce((sum, value) => sum + value, 0) / durations.length,
-    tokens: tasks.reduce((sum, { token_usage }) => sum + (token_usage?.total_tokens ?? 0), 0),
+    tokens: tasks.reduce((sum, { tokenUsage }) => sum + (tokenUsage?.totalTokens ?? 0), 0),
     costUsd: costs.length === 0 ? null : costs.reduce((sum, value) => sum + value, 0),
   };
 }
@@ -44,5 +44,5 @@ export function isTaskActive(running: Record<string, LiveTask>, taskId: string, 
 
 /** Newest first, whatever order the list came in. */
 export function newestFirst(tasks: TaskInfo[]): TaskInfo[] {
-  return tasks.toSorted((first, second) => second.start_time.localeCompare(first.start_time));
+  return tasks.toSorted((first, second) => second.startTime.localeCompare(first.startTime));
 }

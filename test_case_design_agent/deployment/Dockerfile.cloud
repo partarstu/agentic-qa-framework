@@ -1,0 +1,52 @@
+#
+# test-case-design-agent - Agent designing the test cases of Jira user stories: generation, review, fixing, classification and publishing.
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+FROM amazoncorretto:27.0.1-al2023-headless@sha256:50eb062ff2ecbaad147774908765c75bf33480dd80b6955b7b70b13a9457eff2
+
+ARG APP_DIR=/app
+ARG APP_LOG_DIR=${APP_DIR}/log
+ARG SOURCE_JAR_PATH=test_case_design_agent/target/test-case-design-agent-*.jar
+ARG DESTINATION_JAR_PATH=${APP_DIR}/app.jar
+
+RUN dnf install -y shadow-utils ca-certificates && dnf clean all
+
+RUN mkdir -p ${APP_DIR} ${APP_LOG_DIR}
+
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+
+COPY ${SOURCE_JAR_PATH} ${DESTINATION_JAR_PATH}
+
+RUN chown -R appuser:appgroup ${APP_DIR}
+
+USER appuser
+
+WORKDIR ${APP_DIR}
+
+ENV APP_JAR_PATH=${DESTINATION_JAR_PATH}
+ENV LOG_DIR=${APP_LOG_DIR}
+ENV DEPLOYMENT_ENV="cloud"
+ENV TZ="Europe/Vienna"
+
+# The agent reads AGENT_HOST and PORT through AgentConfig.
+ENV AGENT_HOST="0.0.0.0"
+ENV PORT="8005"
+
+EXPOSE 8005
+
+# Dependencies still call the deprecated sun.misc.Unsafe memory-access methods, which JDK 27 otherwise warns about (JEP 498), and
+# the native libraries (ONNX Runtime, tokenizers) load through restricted methods, which a later JDK blocks without native access (JEP 472).
+ENTRYPOINT ["java", "--sun-misc-unsafe-memory-access=allow", "--enable-native-access=ALL-UNNAMED", "-jar", "/app/app.jar"]

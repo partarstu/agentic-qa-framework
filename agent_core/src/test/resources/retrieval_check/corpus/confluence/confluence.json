@@ -1,0 +1,102 @@
+{
+  "spaces": {
+    "HARNESSDOC": "9001",
+    "RENAMEDOC": "9002"
+  },
+  "pages": {
+    "6606": {
+      "id": "6606",
+      "status": "current",
+      "title": "Password Reset Requirements",
+      "spaceId": "9001",
+      "parentId": null,
+      "version": {
+        "createdAt": "2026-09-01T10:00:00Z",
+        "number": 4
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<p>Overview of the password reset feature.</p><h2>Reset Link Policy</h2><ul><li>A reset link stays valid for 60 minutes.</li><li>At most 3 reset requests per account per hour.</li></ul><h2>Security Considerations</h2><ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Reset links are single-use and bound to the requesting session.</p></ac:rich-text-body></ac:structured-macro><h2>Rate Limits</h2><table><tr><th>Scenario</th><th>Limit</th></tr><tr><td>Requests per hour</td><td>3</td></tr></table>"
+        }
+      },
+      "_links": {
+        "webui": "/spaces/HARNESSDOC/pages/6606"
+      }
+    },
+    "7707": {
+      "id": "7707",
+      "status": "current",
+      "title": "Rename Candidate",
+      "spaceId": "9002",
+      "parentId": null,
+      "version": {
+        "createdAt": "2026-09-01T10:00:00Z",
+        "number": 1
+      },
+      "body": {
+        "storage": {
+          "representation": "storage",
+          "value": "<h2>Section</h2><p>Stable page text.</p>"
+        }
+      },
+      "_links": {
+        "webui": "/spaces/RENAMEDOC/pages/7707/Rename+Candidate"
+      }
+    }
+  },
+  "attachments": {
+    "6606": [
+      {
+        "id": "att-1",
+        "status": "current",
+        "title": "reset-policy.pdf",
+        "pageId": "6606",
+        "mediaType": "application/pdf",
+        "fileSize": 881,
+        "version": {
+          "number": 1
+        },
+        "downloadLink": "/download/reset-policy.pdf"
+      },
+      {
+        "id": "att-2",
+        "status": "current",
+        "title": "flow-diagram.png",
+        "pageId": "6606",
+        "mediaType": "image/png",
+        "fileSize": 1246,
+        "version": {
+          "number": 1
+        },
+        "downloadLink": "/download/flow-diagram.png"
+      }
+    ],
+    "7707": [
+      {
+        "id": "att-3",
+        "status": "current",
+        "title": "notes.txt",
+        "pageId": "7707",
+        "mediaType": "text/plain",
+        "fileSize": 32,
+        "version": {
+          "number": 1
+        },
+        "downloadLink": "/download/notes.txt"
+      },
+      {
+        "id": "att-4",
+        "status": "current",
+        "title": "limits.xls",
+        "pageId": "7707",
+        "mediaType": "application/vnd.ms-excel",
+        "fileSize": 6144,
+        "version": {
+          "number": 1
+        },
+        "downloadLink": "/download/limits.xls"
+      }
+    ]
+  }
+}

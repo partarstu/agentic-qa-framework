@@ -1,0 +1,142 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Trends: one small stacked-bar chart per question, two figures above it and a table behind it */
+@layer components {
+  .trends {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* Four questions, so two columns at most: a third would leave one chart alone on its row */
+  .trend-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5) var(--space-6);
+
+    @container (width >= 64rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .trend {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .trend-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .trend-figures {
+    display: flex;
+    gap: var(--space-4);
+
+    & div {
+      display: grid;
+      justify-items: end;
+    }
+
+    & dt {
+      color: var(--muted);
+      font-size: var(--text-xs);
+    }
+
+    & dd {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      font-variant-numeric: proportional-nums;
+      line-height: 1.2;
+    }
+  }
+
+  .trend-plot {
+    position: relative;
+  }
+
+  .trend-chart {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .trend-grid-line {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .trend-baseline {
+    stroke: var(--field-border);
+    stroke-width: 1;
+  }
+
+  .trend-axis {
+    fill: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+  }
+
+  .trend-band {
+    fill: transparent;
+  }
+
+  .trend-week-hovered .trend-band {
+    fill: var(--raised);
+  }
+
+  .trend-tooltip {
+    position: absolute;
+    inset-block-start: 0;
+    z-index: 2;
+    display: grid;
+    gap: 0.1rem;
+    inline-size: max-content;
+    padding: var(--space-2) var(--space-3);
+    translate: var(--space-4) 0;
+    pointer-events: none;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-2);
+    font-size: var(--text-xs);
+  }
+
+  .trend-tooltip-before {
+    translate: calc(-100% - var(--space-4)) 0;
+  }
+
+  .trend-tooltip-title {
+    margin-block-end: var(--space-1);
+    color: var(--muted);
+  }
+
+  .trend-tooltip-row {
+    display: grid;
+    grid-template-columns: 0.75rem minmax(1.5rem, auto) auto;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+
+    & strong {
+      font-size: var(--text-sm);
+      text-align: end;
+    }
+
+    & span:last-child {
+      color: var(--muted);
+    }
+  }
+
+  .trend-tooltip-key {
+    block-size: 3px;
+    border-radius: 2px;
+  }
+}
