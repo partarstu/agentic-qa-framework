@@ -53,7 +53,7 @@ describe('request', () => {
 
   it('sends the stored token as a bearer header', async () => {
     storeSession('token-1', FUTURE, 'ops');
-    const { calls } = stubRoutes(() => ({ tasks_total: 1 }));
+    const { calls } = stubRoutes(() => ({ tasksTotal: 1 }));
 
     await getSummary();
 
@@ -145,7 +145,7 @@ describe('login', () => {
   beforeEach(() => localStorage.clear());
 
   it('stores the session it gets', async () => {
-    stubRoutes(() => ({ access_token: 'token-2', token_type: 'bearer', expires_at: FUTURE }));
+    stubRoutes(() => ({ accessToken: 'token-2', tokenType: 'bearer', expiresAt: FUTURE }));
 
     expect(await login('ops', 'secret')).toEqual({ kind: 'ok', username: 'ops' });
 

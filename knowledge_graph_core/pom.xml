@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.quaia</groupId>
+        <artifactId>test-execution-agent-parent</artifactId>
+        <version>3.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>knowledge-graph-core</artifactId>
+    <description>Knowledge graph model, repositories and embeddings shared by the agents that use the knowledge graph.</description>
+
+    <properties>
+        <!-- granite-embedding-97m-multilingual-r2 at the revision EmbeddingModelAssetManager downloads; another revision needs both digests
+             changed with it. The full-precision file: the 8-bit one cannot tell near-verbatim steps from swapped values. -->
+        <granite.model.url>https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2/resolve/835ad14087e140460703cf0fae09f97d469d65c2</granite.model.url>
+        <granite.model.directory>${project.build.directory}/model</granite.model.directory>
+        <granite.model.onnx.sha256>68e592b160673d30250824c1116bc6ab33f70efb22b97c9e1d7ce1e69c1c9d70</granite.model.onnx.sha256>
+        <granite.tokenizer.sha256>4f2842d568e2724370aec203652a42ac783c7937f8347a1a2cc7506d71f1582f</granite.tokenizer.sha256>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.quaia</groupId>
+            <artifactId>agent-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-text</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.microsoft.onnxruntime</groupId>
+            <artifactId>onnxruntime</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ai.djl.huggingface</groupId>
+            <artifactId>tokenizers</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.neo4j.driver</groupId>
+            <artifactId>neo4j-java-driver</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.avaje</groupId>
+            <artifactId>avaje-inject</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- The agents wire these components with @Component.Import. An Avaje module generated here would be loaded by every agent
+                 next to its own one and need the agent's configuration, which this module cannot depend on. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <proc>none</proc>
+                </configuration>
+            </plugin>
+            <!-- The images of the agents that read the knowledge graph copy these files, so they hold the model without downloading it at their start. -->
+            <plugin>
+                <groupId>com.googlecode.maven-download-plugin</groupId>
+                <artifactId>download-maven-plugin</artifactId>
+                <configuration>
+                    <outputDirectory>${granite.model.directory}</outputDirectory>
+                    <readTimeOut>120000</readTimeOut>
+                    <retries>3</retries>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>granite-model</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>wget</goal>
+                        </goals>
+                        <configuration>
+                            <uri>${granite.model.url}/onnx/model.onnx</uri>
+                            <sha256>${granite.model.onnx.sha256}</sha256>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>granite-tokenizer</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>wget</goal>
+                        </goals>
+                        <configuration>
+                            <uri>${granite.model.url}/tokenizer.json</uri>
+                            <sha256>${granite.tokenizer.sha256}</sha256>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

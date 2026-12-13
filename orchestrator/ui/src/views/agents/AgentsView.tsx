@@ -46,7 +46,7 @@ export function AgentsView() {
         <ul className="agent-grid">
           {nodes.map(({ agent, running }) => (
             <AgentCard key={agent.id} agent={agent} running={running}
-              activity={Object.values(live.running).find(({ agent_id, current_activity }) => agent_id === agent.id && current_activity)?.current_activity ?? null} />
+              activity={Object.values(live.running).find(({ agentId, currentActivity }) => agentId === agent.id && currentActivity)?.currentActivity ?? null} />
           ))}
         </ul>
       )}
@@ -56,7 +56,7 @@ export function AgentsView() {
 
 function AgentCard({ agent, running, activity }: { agent: AgentInfo; running: number; activity: string | null }) {
   const { openAgent } = useNavigation();
-  const capacity = `${running} of ${agent.task_capacity} ${agent.task_capacity === 1 ? 'slot' : 'slots'} busy`;
+  const capacity = `${running} of ${agent.taskCapacity} ${agent.taskCapacity === 1 ? 'slot' : 'slots'} busy`;
   return (
     <li className="agent-card card">
       <div className="agent-card-head">
@@ -66,7 +66,7 @@ function AgentCard({ agent, running, activity }: { agent: AgentInfo; running: nu
       <BrokenReason agent={agent} />
       <div className="agent-capacity">
         <span>{capacity}</span>
-        <Meter label="Capacity" value={running} max={agent.task_capacity} valueText={capacity} neutral />
+        <Meter label="Capacity" value={running} max={agent.taskCapacity} valueText={capacity} neutral />
       </div>
       {activity && <p className="activity-line"><Activity size={16} aria-hidden="true" /><span className="visually-hidden">Now: </span>{activity}</p>}
       <AgentDescription html={agent.description} clamped />
@@ -83,14 +83,14 @@ function AgentCard({ agent, running, activity }: { agent: AgentInfo; running: nu
 /** Why an agent is broken; a stuck task opens its sheet. */
 export function BrokenReason({ agent }: { agent: AgentInfo }) {
   const { openTask } = useNavigation();
-  if (agent.status !== 'BROKEN' || agent.broken_reason === null) {
+  if (agent.status !== 'BROKEN' || agent.brokenReason === null) {
     return null;
   }
-  const stuckTaskId = agent.stuck_task_id;
+  const stuckTaskId = agent.stuckTaskId;
   return (
     <p className="agent-broken">
-      <Aspect tone={BROKEN_REASON_TONES[agent.broken_reason]} quiet>{BROKEN_REASON_LABELS[agent.broken_reason]}</Aspect>
-      {agent.broken_reason === 'TASK_STUCK' && stuckTaskId !== null && (
+      <Aspect tone={BROKEN_REASON_TONES[agent.brokenReason]} quiet>{BROKEN_REASON_LABELS[agent.brokenReason]}</Aspect>
+      {agent.brokenReason === 'TASK_STUCK' && stuckTaskId !== null && (
         <button type="button" className="link" onClick={() => openTask(stuckTaskId)}>Open the stuck task</button>
       )}
     </p>

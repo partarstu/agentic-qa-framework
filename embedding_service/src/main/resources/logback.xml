@@ -1,0 +1,4 @@
+<configuration>
+    <property name="SERVICE_NAME" value="embedding_service"/>
+    <include resource="logback-structured.xml"/>
+</configuration>

@@ -8,7 +8,7 @@
   ],
   "properties": {
     "auth-method": {
-      "enum": ["api-key", "jwt", "hmac-signature", "mtls"],
+      "enum": ["api-key", "basic", "jwt", "hmac-signature", "mtls", "oauth2"],
       "description": "The mechanism used to authenticate the caller."
     },
     "enforced": {

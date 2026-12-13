@@ -29,7 +29,7 @@ function stubOrchestrator(route: (call: FetchCall) => unknown = () => undefined)
       case STREAM_TOKEN_PATH:
         return streamToken('token');
       case '/api/dashboard/summary':
-        return { tasks_total: 3 };
+        return { tasksTotal: 3 };
       default:
         return [];
     }
@@ -104,7 +104,7 @@ describe('App', () => {
     let rejected = false;
     stubOrchestrator(({ path }) => {
       if (path === '/api/auth/login') {
-        return { access_token: 'token', token_type: 'bearer', expires_at: FUTURE };
+        return { accessToken: 'token', tokenType: 'bearer', expiresAt: FUTURE };
       }
       return rejected && path.startsWith('/api/dashboard/') ? json({ detail: 'Token expired' }, { status: 401 }) : undefined;
     });

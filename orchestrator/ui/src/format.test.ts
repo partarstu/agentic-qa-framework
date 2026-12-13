@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { describe, expect, it } from 'vitest';
-import { age, compactCount, duration, percent, usd } from './format';
+import { age, compactCount, duration, operationName, percent, usd } from './format';
 
 // The runner's locale picks the words and the decimal separator, so the checks look at the numbers only
 describe('duration', () => {
@@ -48,5 +48,15 @@ describe('figures', () => {
 
   it('rounds a ratio to a whole percentage', () => {
     expect(percent(0.924)).toMatch(/^92\D|\D92\D/);
+  });
+});
+
+describe('operationName', () => {
+  it('turns the underscores into spaces and capitalizes the first word', () => {
+    expect(operationName('extract_acceptance_criteria')).toBe('Extract acceptance criteria');
+  });
+
+  it('keeps the lead marker', () => {
+    expect(operationName('design_test_cases (lead)')).toBe('Design test cases (lead)');
   });
 });

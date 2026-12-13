@@ -28,7 +28,7 @@ let pageHeld: Promise<void> | null = null;
 function write(count: number, { task = 'task-1', level = 'INFO' } = {}) {
   const lines = Array.from({ length: count }, () => {
     written += 1;
-    return { id: `${task}:${written}`, timestamp: '', level, logger: 'agent.ui', message: `line ${written}`, task_id: task, agent_id: 'ui' };
+    return { id: `${task}:${written}`, timestamp: '', level, logger: 'agent.ui', message: `line ${written}`, taskId: task, agentId: 'ui' };
   });
   server = [...lines.toReversed(), ...server];
   return lines;
@@ -59,9 +59,9 @@ describe('useLogTail', () => {
       }
       const offset = Number(params.get('offset'));
       beforePage?.(offset);
-      const taskId = params.get('task_id');
+      const taskId = params.get('taskId');
       const level = params.get('level');
-      const lines = server.filter((line) => (taskId === null || line.task_id === taskId) && (level === null || line.level === level));
+      const lines = server.filter((line) => (taskId === null || line.taskId === taskId) && (level === null || line.level === level));
       const page = lines.slice(offset, offset + Number(params.get('limit')));
       await pageHeld;
       return page;
@@ -93,12 +93,12 @@ describe('useLogTail', () => {
     await settle();
     expect(ids(result.current.items)).toEqual(newest(5));
 
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-1', entries: write(2) }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-1', entries: write(2) }));
     act(() => FakeEventSource.latest().fail());
     write(3);
     await act(() => vi.advanceTimersByTimeAsync(1_000));
     const streamed = write(1);
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-1', entries: streamed }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-1', entries: streamed }));
     act(() => FakeEventSource.latest().open());
     await settle();
 
@@ -123,9 +123,9 @@ describe('useLogTail', () => {
     act(() => FakeEventSource.latest().open());
     await settle();
 
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-2', entries: write(1, { task: 'task-2', level: 'ERROR' }) }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-2', entries: write(1, { task: 'task-2', level: 'ERROR' }) }));
     const errors = write(1, { level: 'ERROR' });
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-1', entries: [...write(1), ...errors] }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-1', entries: [...write(1), ...errors] }));
 
     expect(ids(result.current.items)).toEqual(errors.map(({ id }) => id));
   });
@@ -137,7 +137,7 @@ describe('useLogTail', () => {
     act(() => FakeEventSource.latest().open());
     await settle();
 
-    act(() => FakeEventSource.latest().emit('gap', { reason: 'queue_overflow', since: 4, until: 4 }));
+    act(() => FakeEventSource.latest().emit('gap', { reason: 'queueOverflow', since: 4, until: 4 }));
     expect(ids(result.current.items)).toEqual(['<missed>', ...newest(3)]);
 
     const loaded = ids(result.current.items);
@@ -192,7 +192,7 @@ describe('useLogTail', () => {
     act(() => FakeEventSource.latest().open());
     await settle();
 
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-1', entries: write(1) }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-1', entries: write(1) }));
     await act(async () => release());
     await settle();
 
@@ -212,7 +212,7 @@ describe('useLogTail', () => {
     act(() => FakeEventSource.latest().open());
     await settle();
 
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-1', entries: streamed }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-1', entries: streamed }));
     await act(async () => release());
     await settle();
 
@@ -235,7 +235,7 @@ describe('useLogTail', () => {
     act(() => FakeEventSource.latest().open());
     await settle();
 
-    act(() => FakeEventSource.latest().emit('log_batch', { task_id: 'task-1', entries: lines.slice(-1) }));
+    act(() => FakeEventSource.latest().emit('logBatch', { taskId: 'task-1', entries: lines.slice(-1) }));
     await act(async () => release());
     await settle();
 
@@ -303,7 +303,7 @@ describe('useLogTail', () => {
     expect(result.current.items).toEqual([]);
 
     write(4);
-    act(() => stream.emit('task_done', { task_id: 'task-1', agent_id: 'ui', status: 'COMPLETED' }));
+    act(() => stream.emit('taskDone', { taskId: 'task-1', agentId: 'ui', status: 'COMPLETED' }));
     await settle();
 
     expect(result.current.taskDone).toBe(true);

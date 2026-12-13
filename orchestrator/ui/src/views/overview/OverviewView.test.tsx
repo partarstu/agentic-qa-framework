@@ -20,27 +20,27 @@ let tasks: TaskInfo[] = [];
 let syncs: RagSyncOutcome[] = [];
 
 const SYNC: RagSyncOutcome = {
-  sync_type: 'jira', scope: 'QA', status: 'completed_with_errors', processed_count: 42, message: '2 issues skipped',
-  updated_at: '2026-10-16T09:00:00Z', stale: true,
+  syncType: 'jira', scope: 'QA', status: 'completed_with_errors', processedCount: 42, message: '2 issues skipped',
+  updatedAt: '2026-10-16T09:00:00Z', stale: true,
 };
 
 const LIVE = {
   ...INITIAL_LIVE_STATE,
-  running: { 'task-5': { task_id: 'task-5', agent_id: 'ui', current_activity: 'Clicking Save' } },
+  running: { 'task-5': { taskId: 'task-5', agentId: 'ui', currentActivity: 'Clicking Save' } },
   activity: [
-    { key: 1, task_id: 'task-5', agent_id: 'ui', text: 'Opening the page', receivedAt: Date.parse('2026-10-16T12:00:00Z') },
-    { key: 2, task_id: 'task-5', agent_id: 'ui', text: 'Clicking Save', receivedAt: Date.parse('2026-10-16T12:00:05Z') },
+    { key: 1, taskId: 'task-5', agentId: 'ui', text: 'Opening the page', receivedAt: Date.parse('2026-10-16T12:00:00Z') },
+    { key: 2, taskId: 'task-5', agentId: 'ui', text: 'Clicking Save', receivedAt: Date.parse('2026-10-16T12:00:05Z') },
   ],
 };
 
 const statuses = (completed: number, failed: number) => [
-  ...Array.from({ length: completed }, (_, index) => task({ task_id: `ok-${index}`, status: 'COMPLETED', start_time: `2026-10-16T10:${String(index).padStart(2, '0')}:00Z` })),
-  ...Array.from({ length: failed }, (_, index) => task({ task_id: `ko-${index}`, status: 'FAILED', start_time: `2026-10-16T11:${String(index).padStart(2, '0')}:00Z` })),
+  ...Array.from({ length: completed }, (_, index) => task({ taskId: `ok-${index}`, status: 'COMPLETED', startTime: `2026-10-16T10:${String(index).padStart(2, '0')}:00Z` })),
+  ...Array.from({ length: failed }, (_, index) => task({ taskId: `ko-${index}`, status: 'FAILED', startTime: `2026-10-16T11:${String(index).padStart(2, '0')}:00Z` })),
 ];
 
 describe('successTrend', () => {
   it('rates the finished tasks oldest first in groups of ten, leaving out the running ones', () => {
-    const tasksInOrder = [...statuses(10, 5), task({ task_id: 'running', status: 'RUNNING', start_time: '2026-10-16T12:00:00Z' })];
+    const tasksInOrder = [...statuses(10, 5), task({ taskId: 'running', status: 'RUNNING', startTime: '2026-10-16T12:00:00Z' })];
 
     expect(successTrend(tasksInOrder)).toEqual([100, 0]);
   });
@@ -87,8 +87,8 @@ describe('OverviewView', () => {
 
   it('shows the key figures, the topology, the live activity, the latest failures and the knowledge sync', async () => {
     tasks = [
-      task({ task_id: 'task-1', status: 'FAILED', description: 'Review story QA-7', error_message: 'Jira did not answer', start_time: '2026-10-16T10:00:00Z' }),
-      task({ task_id: 'task-2', status: 'COMPLETED', start_time: '2026-10-16T09:00:00Z' }),
+      task({ taskId: 'task-1', status: 'FAILED', description: 'Review story QA-7', errorMessage: 'Jira did not answer', startTime: '2026-10-16T10:00:00Z' }),
+      task({ taskId: 'task-2', status: 'COMPLETED', startTime: '2026-10-16T09:00:00Z' }),
     ];
     syncs = [SYNC];
     const { navigation } = renderView(<OverviewView />, { live: LIVE });
@@ -119,7 +119,7 @@ describe('OverviewView', () => {
   });
 
   it('says what is still empty: no finished task, no price, no activity, no failure and no sync', async () => {
-    summaryAnswer = summary({ tasks_completed: 0, tasks_failed: 0, tasks_total: 0, tokens_total: 0, cost_usd_total: null });
+    summaryAnswer = summary({ tasksCompleted: 0, tasksFailed: 0, tasksTotal: 0, tokensTotal: 0, costUsdTotal: null });
     renderView(<OverviewView />);
 
     expect(await screen.findByText('No finished task yet')).toBeTruthy();

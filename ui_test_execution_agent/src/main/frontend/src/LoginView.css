@@ -1,0 +1,79 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* The entry screens: the splash while the session is probed, the unreachable agent and the login */
+@layer components {
+  .splash,
+  .login {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--space-4);
+    min-block-size: 100dvh;
+    padding: var(--space-4);
+    background:
+      radial-gradient(60rem 30rem at 50% -10%, var(--accent-soft), transparent 70%),
+      var(--surface);
+  }
+
+  .login .notice {
+    inline-size: min(26rem, 100%);
+    margin: 0;
+  }
+
+  .splash-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-lg);
+  }
+
+  .login-form {
+    display: grid;
+    gap: var(--space-2);
+    inline-size: min(26rem, 100%);
+    padding: var(--space-6) var(--space-5) var(--space-5);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-3);
+
+    & > label {
+      margin-block-start: var(--space-2);
+      font-weight: 600;
+    }
+
+    & > button[type="submit"] {
+      margin-block-start: var(--space-3);
+      min-block-size: 2.5rem;
+    }
+  }
+
+  .login-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    & .signal-mark {
+      inline-size: 24px;
+      block-size: 36px;
+    }
+  }
+
+  /* The reveal button sits inside the field's end, which keeps its text clear of it */
+  .password-field {
+    position: relative;
+
+    & input {
+      min-block-size: 2.75rem;
+      padding-inline-end: 2.75rem;
+    }
+
+    & button {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--space-1);
+      margin-block: auto;
+    }
+  }
+}

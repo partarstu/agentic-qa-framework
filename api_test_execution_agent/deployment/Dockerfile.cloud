@@ -1,0 +1,65 @@
+#
+# api-test-execution-agent - Agent specializing in execution of API tests.
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+# Use Amazon Corretto JDK as base image
+FROM amazoncorretto:27.0.1-al2023-headless@sha256:50eb062ff2ecbaad147774908765c75bf33480dd80b6955b7b70b13a9457eff2
+
+ARG APP_DIR=/app
+ARG APP_LOG_DIR=${APP_DIR}/log
+ARG SOURCE_JAR_PATH=api_test_execution_agent/target/api-test-execution-agent-*.jar
+ARG DESTINATION_JAR_PATH=${APP_DIR}/app.jar
+
+# Install the user tools and ca-certificates for HTTPS
+RUN dnf install -y shadow-utils ca-certificates && dnf clean all
+
+# Create application directory and log directory
+RUN mkdir -p ${APP_DIR} ${APP_LOG_DIR}
+
+# Create a non-root user for running the application
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+
+# Copy the application JAR
+COPY ${SOURCE_JAR_PATH} ${DESTINATION_JAR_PATH}
+
+# Set permissions
+RUN chown -R appuser:appgroup ${APP_DIR}
+
+# Switch to non-root user
+USER appuser
+
+# Set working directory
+WORKDIR ${APP_DIR}
+
+# Environment variables
+ENV APP_JAR_PATH=${DESTINATION_JAR_PATH}
+ENV LOG_DIR=${APP_LOG_DIR}
+ENV DEPLOYMENT_ENV="cloud"
+ENV TZ="Europe/Vienna"
+
+# Cloud Run expects the application to listen on the specified port
+# The agent uses AGENT_HOST and PORT environment variables from AgentConfig
+ENV AGENT_HOST="0.0.0.0"
+ENV PORT="8005"
+
+# Expose the port
+EXPOSE 8005
+
+# Run the application with cloud logging configuration
+# Using exec form to ensure proper signal handling for graceful shutdown
+# Dependencies still call the deprecated sun.misc.Unsafe memory-access methods, which JDK 27 otherwise warns about (JEP 498), and
+# the native libraries (ONNX Runtime, tokenizers) load through restricted methods, which a later JDK blocks without native access (JEP 472).
+ENTRYPOINT ["java", "--sun-misc-unsafe-memory-access=allow", "--enable-native-access=ALL-UNNAMED", "-jar", "/app/app.jar"]

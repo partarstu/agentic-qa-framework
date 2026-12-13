@@ -1,0 +1,4 @@
+<configuration>
+    <property name="SERVICE_NAME" value="prompt_guard_service"/>
+    <include resource="logback-structured.xml"/>
+</configuration>

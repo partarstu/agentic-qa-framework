@@ -26,7 +26,6 @@ const RECENT_TASKS = 5;
 const CAPABILITY_LABELS: Record<keyof AgentCapabilities, string> = {
   streaming: 'Streaming',
   pushNotifications: 'Push notifications',
-  stateTransitionHistory: 'State transition history',
 };
 
 /** The agent sheet: running and recent tasks, stats over the last {@link TASK_LIMIT} tasks, capabilities and the log tail of all its tasks. */
@@ -51,30 +50,30 @@ function AgentDetails({ agent }: { agent: AgentInfo }) {
   const { openTask, openLogs } = useNavigation();
   const now = useNow(1_000);
   const [{ running }] = agentNodes([agent], live.running);
-  // Following while idle too, since a short task can start and end between two polls and only its task_done reloads the tail
+  // Following while idle too, since a short task can start and end between two polls and only its taskDone reloads the tail
   const tail = useLogTail({ kind: 'agent', agentId: agent.id }, { follow: true, level: null });
-  const own = newestFirst((tasks.data ?? []).filter(({ agent_id }) => agent_id === agent.id));
+  const own = newestFirst((tasks.data ?? []).filter(({ agentId }) => agentId === agent.id));
   const stats = taskStats(own);
-  const descriptions = new Map((tasks.data ?? []).map(({ task_id, description }) => [task_id, description]));
+  const descriptions = new Map((tasks.data ?? []).map(({ taskId, description }) => [taskId, description]));
   const capabilities = (Object.keys(CAPABILITY_LABELS) as (keyof AgentCapabilities)[]).filter((name) => agent.capabilities?.[name]);
 
   return (
     <>
       <p className="sheet-status">
         <Aspect tone={AGENT_STATUS_TONES[agent.status]}>{AGENT_STATUS_LABELS[agent.status]}</Aspect>
-        <span className="muted">{running} of {agent.task_capacity} {agent.task_capacity === 1 ? 'slot' : 'slots'} busy</span>
+        <span className="muted">{running} of {agent.taskCapacity} {agent.taskCapacity === 1 ? 'slot' : 'slots'} busy</span>
       </p>
       <BrokenReason agent={agent} />
       <section className="sheet-section">
         <h3>Running tasks</h3>
-        {agent.running_tasks.length === 0
+        {agent.runningTasks.length === 0
           ? <p className="empty">None.</p>
           : (
             <ul className="plain-list">
-              {agent.running_tasks.map(({ task_id, description, start_time }) => (
-                <li key={task_id}>
-                  <button type="button" className="link" onClick={() => openTask(task_id)}>{description}</button>{' '}
-                  <span className="muted">running for {duration(now - Date.parse(start_time))}</span>
+              {agent.runningTasks.map(({ taskId, description, startTime }) => (
+                <li key={taskId}>
+                  <button type="button" className="link" onClick={() => openTask(taskId)}>{description}</button>{' '}
+                  <span className="muted">running for {duration(now - Date.parse(startTime))}</span>
                 </li>
               ))}
             </ul>
@@ -103,10 +102,10 @@ function AgentDetails({ agent }: { agent: AgentInfo }) {
               : (
                 <ul className="choice-list">
                   {own.slice(0, RECENT_TASKS).map((task) => (
-                    <li key={task.task_id} className="choice">
-                      <button type="button" className="link choice-title" onClick={() => openTask(task.task_id)}>{task.description}</button>
+                    <li key={task.taskId} className="choice">
+                      <button type="button" className="link choice-title" onClick={() => openTask(task.taskId)}>{task.description}</button>
                       <Aspect tone={TASK_STATUS_TONES[task.status]} quiet>{TASK_STATUS_LABELS[task.status]}</Aspect>
-                      <span className="muted">{localDateTime(task.start_time)}</span>
+                      <span className="muted">{localDateTime(task.startTime)}</span>
                     </li>
                   ))}
                 </ul>

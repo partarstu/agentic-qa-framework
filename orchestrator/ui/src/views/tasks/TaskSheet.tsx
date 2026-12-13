@@ -6,7 +6,7 @@ import { Activity, ScrollText } from 'lucide-react';
 import { StackedBar } from '../../charts/StackedBar';
 import { TASK_LIMIT } from '../../data/dashboardApi';
 import { useTasks } from '../../data/queries';
-import { count, localDateTime, usd } from '../../format';
+import { count, localDateTime, operationName, usd } from '../../format';
 import { Aspect } from '../../kit/Aspect';
 import { ClampedError } from '../../kit/ClampedError';
 import { TASK_STATUS_LABELS, TASK_STATUS_TONES } from '../../labels';
@@ -22,14 +22,14 @@ import { isTaskActive } from '../taskStats';
 import { taskCost, taskDuration, TaskTitleMorph } from './TasksView';
 
 const operationTokens = (operation: OperationUsage) =>
-  operation.uncached_input_tokens + operation.cache_read_tokens + operation.cache_write_tokens + operation.output_tokens;
+  operation.uncachedInputTokens + operation.cacheReadTokens + operation.cacheWriteTokens + operation.outputTokens;
 
 /** The task sheet: timing, error, token usage per operation and the task's log tail; a task outside the last {@link TASK_LIMIT} says so. */
 export function TaskSheet({ taskId, onClose }: { taskId: string | null; onClose: () => void }) {
   const tasks = useTasks(taskId !== null);
-  const task = tasks.data?.find(({ task_id }) => task_id === taskId);
+  const task = tasks.data?.find((candidate) => candidate.taskId === taskId);
   return (
-    <Sheet open={taskId !== null} title={task ? <TaskTitleMorph taskId={task.task_id}>{task.description}</TaskTitleMorph> : 'Task'} onClose={onClose}>
+    <Sheet open={taskId !== null} title={task ? <TaskTitleMorph taskId={task.taskId}>{task.description}</TaskTitleMorph> : 'Task'} onClose={onClose}>
       {taskId !== null && (task ? <TaskDetails task={task} /> : (
         <>
           <QueryStatus query={tasks} what="the task" />
@@ -44,11 +44,11 @@ function TaskDetails({ task }: { task: TaskInfo }) {
   const live = useLive();
   const { openAgent, openLogs } = useNavigation();
   const now = useNow(1_000);
-  const liveTask = live.running[task.task_id];
-  const running = isTaskActive(live.running, task.task_id, task.status);
-  const source = { kind: 'task', taskId: task.task_id, agentId: task.agent_id } as const;
+  const liveTask = live.running[task.taskId];
+  const running = isTaskActive(live.running, task.taskId, task.status);
+  const source = { kind: 'task', taskId: task.taskId, agentId: task.agentId } as const;
   const tail = useLogTail(source, { follow: running, level: null });
-  const activity = liveTask?.current_activity ?? task.current_activity;
+  const activity = liveTask?.currentActivity ?? task.currentActivity;
 
   return (
     <>
@@ -58,25 +58,25 @@ function TaskDetails({ task }: { task: TaskInfo }) {
       {running && activity && <p className="activity-line"><Activity size={16} aria-hidden="true" /><span className="visually-hidden">Now: </span>{activity}</p>}
       <dl className="facts">
         <dt>Agent</dt>
-        <dd><button type="button" className="link" onClick={() => openAgent(task.agent_id)}>{task.agent_name}</button></dd>
+        <dd><button type="button" className="link" onClick={() => openAgent(task.agentId)}>{task.agentName}</button></dd>
         <dt>Task ID</dt>
-        <dd>{task.task_id}</dd>
+        <dd>{task.taskId}</dd>
         <dt>Started</dt>
-        <dd>{localDateTime(task.start_time)}</dd>
+        <dd>{localDateTime(task.startTime)}</dd>
         <dt>Ended</dt>
-        <dd>{task.end_time ? localDateTime(task.end_time) : '—'}</dd>
+        <dd>{task.endTime ? localDateTime(task.endTime) : '—'}</dd>
         <dt>Duration</dt>
         <dd>{taskDuration(task, now)}</dd>
       </dl>
-      {task.error_message && (
+      {task.errorMessage && (
         <section className="sheet-section">
           <h3>Error</h3>
-          <ClampedError text={task.error_message} />
+          <ClampedError text={task.errorMessage} />
         </section>
       )}
       <section className="sheet-section">
         <h3>Token usage</h3>
-        {task.token_usage ? <TokenUsageDetails usage={task.token_usage} cost={taskCost(task)} /> : <p className="empty">None recorded.</p>}
+        {task.tokenUsage ? <TokenUsageDetails usage={task.tokenUsage} cost={taskCost(task)} /> : <p className="empty">None recorded.</p>}
       </section>
       <LogTail title="Task logs" tail={tail} />
       <div className="sheet-actions">
@@ -92,18 +92,18 @@ function TokenUsageDetails({ usage, cost }: { usage: TokenUsage; cost: string })
     <>
       <dl className="facts">
         <dt>Model</dt>
-        <dd>{usage.model_name}</dd>
+        <dd>{usage.modelName}</dd>
         <dt>Tokens</dt>
-        <dd>{count(usage.total_tokens)} ({count(usage.input_tokens)} in, {count(usage.output_tokens)} out, {count(usage.cache_read_tokens)} from cache)</dd>
+        <dd>{count(usage.totalTokens)} ({count(usage.inputTokens)} in, {count(usage.outputTokens)} out, {count(usage.cacheReadTokens)} from cache)</dd>
         <dt>Requests</dt>
-        <dd>{count(usage.requests)}, {count(usage.tool_calls)} tool calls</dd>
+        <dd>{count(usage.requests)}, {count(usage.toolCalls)} tool calls</dd>
         <dt>Cost</dt>
         <dd>{cost}</dd>
       </dl>
       {operations.length > 0 && (
         <>
           <StackedBar label="Tokens by operation" format={(value) => `${count(value)} tokens`}
-            parts={operations.map((operation) => ({ label: operation.operation, value: operationTokens(operation) }))} />
+            parts={operations.map((operation) => ({ label: operationName(operation.operation), value: operationTokens(operation) }))} />
           <div className="table-scroll" role="region" aria-label="Usage by operation" tabIndex={0}>
             <table className="data-table">
               <caption className="visually-hidden">Usage by operation</caption>
@@ -122,14 +122,14 @@ function TokenUsageDetails({ usage, cost }: { usage: TokenUsage; cost: string })
               <tbody>
                 {operations.map((operation) => (
                   <tr key={operation.operation}>
-                    <th scope="row">{operation.operation}</th>
-                    <td>{operation.model_name}</td>
+                    <th scope="row">{operationName(operation.operation)}</th>
+                    <td>{operation.modelName}</td>
                     <td className="numeric">{count(operation.requests)}</td>
-                    <td className="numeric">{count(operation.uncached_input_tokens + operation.cache_write_tokens)}</td>
-                    <td className="numeric">{count(operation.cache_read_tokens)}</td>
-                    <td className="numeric">{count(operation.output_tokens)}</td>
-                    <td className="numeric">{count(operation.tool_calls)}</td>
-                    <td className="numeric">{operation.cost_usd === null ? 'Not priced' : usd(operation.cost_usd)}</td>
+                    <td className="numeric">{count(operation.uncachedInputTokens + operation.cacheWriteTokens)}</td>
+                    <td className="numeric">{count(operation.cacheReadTokens)}</td>
+                    <td className="numeric">{count(operation.outputTokens)}</td>
+                    <td className="numeric">{count(operation.toolCalls)}</td>
+                    <td className="numeric">{operation.costUsd === null ? 'Not priced' : usd(operation.costUsd)}</td>
                   </tr>
                 ))}
               </tbody>

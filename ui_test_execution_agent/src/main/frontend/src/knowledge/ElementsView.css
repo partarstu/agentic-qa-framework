@@ -1,0 +1,128 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Elements: screenshots first, the numbers that judge them under each */
+@layer components {
+  .elements {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+    gap: var(--space-4);
+    align-items: start;
+
+    @container (width < 48rem) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .elements-main {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+
+    & > button {
+      justify-self: start;
+    }
+  }
+
+  .element-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button.element-tile {
+    display: grid;
+    align-content: start;
+    justify-items: stretch;
+    gap: var(--space-2);
+    inline-size: 100%;
+    block-size: 100%;
+    padding: var(--space-2);
+    text-align: start;
+    font-weight: 400;
+    border-color: var(--rule);
+    border-radius: var(--radius);
+
+    &:hover:not(:disabled) {
+      background: var(--panel);
+      border-color: var(--field-border);
+      box-shadow: var(--shadow-1);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    & img,
+    & .element-no-image {
+      inline-size: 100%;
+      block-size: 6.5rem;
+      object-fit: contain;
+      background: var(--raised);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .element-no-image {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  .element-name {
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .element-stats {
+    display: grid;
+    gap: 0.1rem;
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+
+  .element-stability {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-end: var(--space-1);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .filmstrip {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: grid;
+      gap: var(--space-1);
+      font-size: var(--text-sm);
+    }
+
+    & img {
+      justify-self: start;
+      max-inline-size: 100%;
+      max-block-size: 8rem;
+      object-fit: contain;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  .filmstrip-text {
+    color: var(--muted);
+    font-size: var(--text-xs);
+  }
+}

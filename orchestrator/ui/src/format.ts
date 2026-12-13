@@ -25,6 +25,12 @@ export function usd(value: number): string {
   return dollars.format(value);
 }
 
+/** An operation's identifier as words, as in "Review requirements (lead)" for "review_requirements (lead)". */
+export function operationName(operation: string): string {
+  const words = operation.replaceAll('_', ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /** A ratio from 0 to 1 as a whole percentage. */
 export function percent(ratio: number): string {
   return wholePercent.format(ratio);

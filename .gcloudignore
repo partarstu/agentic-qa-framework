@@ -1,28 +1,50 @@
-.git
-.gitignore
-
-# Python
-__pycache__/
-.venv/
-.pytest_cache/
-
-# IDEs and editors
-.idea/
-.vscode/
-*.sublime-workspace
-
-# OS-specific
-.DS_Store
-Thumbs.db
-
-# Logs and artifacts
 *.log
-dist/
-coverage/
-allure-report/
-allure-results/
-test_main.py
+*.ctxt
+.mtj.tmp/
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+target/
+# The rendered configuration stays local, apart from the deployment plan the provider's build applies.
+deploy/rendered/*
+!deploy/rendered/plan.json
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.mvn/
+mvnw
+mvnw.cmd
+secrets/
+# The credentials configuration google-github-actions/auth writes into the checkout.
+gha-creds-*.json
+application-secret.yml
+.github
 
-# Secrets
-credentials.json
-.env
+# General
+test.jpg
+test.json
+temp.png
+/screens
+temp*.png
+/log
+.run
+dependency-reduced-pom.xml
+**/ManualTest.java
+GEMINI.md
+config.properties.example
+Dockerfile_local
+.gitignore
+CONTRIBUTING.md
+README.md
+flow_diagram.puml
+
+# Frontend toolchain, installed by the Maven build
+node_modules/
+/ui_test_execution_agent/src/main/frontend/node/

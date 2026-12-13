@@ -1,0 +1,88 @@
+STEP	auto	Set the 'Pick-up Date'	Set the 'Pick-up Date'.
+STEP	auto	Set the 'Drop-off Date'.	Set the 'Drop-off Date'
+STEP	auto	Activate wrapping the header text on the dashboard.	Activate wrapping the header text on the dashboard
+STEP	auto	The main page of Grafana UI is opened in a browser	The main page of Grafana UI is opened in a browser.
+STEP	auto	The main page of Grafana is opened in a browser.	The main page of Grafana UI is opened in a browser.
+STEP	auto	The main page of Grafana UI (https://play.grafana.org) is opened in a browser.	The main page of Grafana UI is opened in a browser.
+STEP	auto	The main page of the application is opened in a browser and visible.	The main page of the application is opened in a browser.
+STEP	auto	Show the first temperature reading for the specified room	Show the first temperature reading for the specified room.
+STEP	auto	Trigger rental cars search.	Trigger rental cars search
+STEP	candidate	Discard the changes made to the panel and return back to the dashboard.	Discard the changes made to the panel
+STEP	candidate	Set the cell height of the table to the value specified in the test data using the 'Cell height' control in the panel options pane.	Set the cell height of the table to the specified value in the panel options pane.
+STEP	candidate	Open the dashboard with the given name via the search field.	Open the dashboard with specified name using the search field
+STEP	candidate	Open the panel editor of the specified panel.	Open the edit view of the specified panel.
+STEP	candidate	Search for the rental cars.	Trigger rental cars search
+STEP	candidate	Enable header text wrapping on the dashboard	Activate wrapping the header text on the dashboard
+STEP	candidate	Die Hauptseite von Grafana UI wird in einem Browser geöffnet.	The main page of Grafana UI is opened in a browser.
+STEP	candidate	Das Abholdatum festlegen.	Set the 'Pick-up Date'.
+STEP	candidate	Die Bearbeitungsansicht des angegebenen Panels öffnen.	Open the edit view of the specified panel.
+STEP	candidate	Das Dashboard mit dem angegebenen Namen über das Suchfeld öffnen.	Open the dashboard with specified name using the search field
+STEP	candidate	Die Änderungen am Panel verwerfen.	Discard the changes made to the panel
+STEP	candidate	Den Zeitbereich von jetzt bis zum angegebenen Datum festlegen.	Set the time range from now to the specified date
+STEP	candidate	Die Hauptseite von Grafana UI wird in einem Browser geöffnet.	Die Hauptseite von Grafana UI ist im Browser geöffnet.
+STEP	candidate	Die Bearbeitungsansicht des angegebenen Panels öffnen.	Den Bearbeitungsmodus des angegebenen Panels öffnen.
+STEP	distinct	Set the 'Pick-up Date'.	Set the 'Drop-off Date'.
+STEP	distinct	Set the 'Pick-up Time'.	Set the 'Pick-up Date'.
+STEP	distinct	Set the 'Pick-up Time' hour.	Set the 'Pick-up Time' minutes.
+STEP	distinct	Click on the 'Pick-up Time' hour dropdown.	Click on the 'Pick-up Time' minute dropdown.
+STEP	distinct	Click on the 'Pick-up Date' input field.	Click on the 'Drop-off Date' input field.
+STEP	distinct	Select the specified hour from the dropdown list.	Select the specified minutes from the dropdown list.
+STEP	distinct	The main page of Grafana UI is opened in a browser.	The main page of the application is opened in a browser.
+STEP	distinct	Select Germany in the country dropdown.	Select France in the country dropdown.
+STEP	distinct	Das Abholdatum festlegen.	Das Rückgabedatum festlegen.
+STEP	distinct	Den Abholdatum-Kalender öffnen.	Set the 'Drop-off Date'.
+STEP	distinct	Click on the specified variable picker dropdown	Select the specified option from the filtered results
+STEP	unrelated	Open the edit view of the specified panel.	Discard the changes made to the panel
+STEP	unrelated	Trigger rental cars search	Open the dashboard with specified name using the search field
+STEP	unrelated	Zoom the map of the specified panel out by two steps using the zoom out button of that map.	Show the raw data of the panel in the table view.
+STEP	unrelated	Set the 'Pick-up Date'.	Hover the mouse over the temperature reading cell
+STEP	unrelated	The main page of the application is opened in a browser.	Set the cell height of the table to the specified value in the panel options pane.
+STEP	unrelated	Activate wrapping the header text on the dashboard	Select the specified value in the variable picker using filter.
+STEP	unrelated	Show the first temperature reading for the specified room.	Click the Edit button in the panel menu
+STEP	unrelated	Die Änderungen am Panel verwerfen.	Trigger rental cars search
+STEP	unrelated	Das Abholdatum festlegen.	Open the edit view of the specified panel.
+STEP	distinct	Auf die Schaltfläche Speichern klicken.	Auf die Schaltfläche Abbrechen klicken.
+STEP	distinct	Click the Save button.	Click the Cancel button.
+SATISFIES	satisfied	the main page of the application is opened in a browser	The main page of the application is opened.
+SATISFIES	satisfied	the main page of the application is opened in a browser	main page of the application is opened
+SATISFIES	satisfied	the calendar grid is visible	The calendar grid is opened
+SATISFIES	satisfied	the calendar grid is visible	calendar grid is visible
+SATISFIES	satisfied	Main page of Grafana is opened in browser	Grafana main page is loaded in browser
+SATISFIES	satisfied	Main page of Grafana is opened in browser	Grafana main page is open in browser
+SATISFIES	satisfied	Specified Dashboard page is opened	Dashboard page is opened
+SATISFIES	satisfied	Dashboard enters edit mode	Dashboard is in edit mode
+SATISFIES	satisfied	Panel edit view is opened	Panel edit mode is active
+SATISFIES	satisfied	Search results are displayed in the options panel	Search results are displayed in the options panel
+SATISFIES	satisfied	the 'Pick-up Time' hour dropdown list is opened	the hour dropdown list is opened
+SATISFIES	satisfied	Die Hauptseite der Anwendung ist im Browser geöffnet	Die Hauptseite der Anwendung wird im Browser angezeigt
+SATISFIES	unsatisfied	the main page of the application is opened in a browser	The dashboard page is opened in the browser
+SATISFIES	unsatisfied	the main page of the application is opened in a browser	Grafana dashboard page is opened
+SATISFIES	unsatisfied	the 'Pick-up Time' hour dropdown list is opened	the minute dropdown list is opened
+SATISFIES	unsatisfied	the 'Pick-up Time' minute dropdown list is opened	the hour dropdown list is opened
+SATISFIES	unsatisfied	the pick-up date is set	the drop-off date is set
+SATISFIES	unsatisfied	the calendar grid is visible	Panel edit view is opened
+SATISFIES	unsatisfied	Search input field within the right panel is opened	Specified Dashboard page is opened
+SATISFIES	unsatisfied	Dashboard page is opened	Panel menu is visible
+SATISFIES	unsatisfied	The user is logged in	The order confirmation page is displayed
+SATISFIES	unsatisfied	Der Benutzer ist angemeldet	Der Warenkorb enthält zwei Artikel
+SATISFIES	unsatisfied	Der Kalender ist geöffnet	Panel edit view is opened
+ELEMENT	target	The 'Pick-up Date' input field	Pick-up Date
+ELEMENT	target	the search button for rental cars	Rental cars search button
+ELEMENT	target	the Apply time range button	Apply time range button
+ELEMENT	target	the Discard button of the panel editor	Discard button
+ELEMENT	target	Edit button of the panel menu	Edit button in the panel menu
+ELEMENT	target	the zoom out button of the map	Zoom out button
+ELEMENT	target	Time range picker in the dashboard toolbar	time range picker
+ELEMENT	target	the 'Pick-up Time' hour dropdown	'Pick-up Time' hour dropdown
+ELEMENT	target	the toggle switch of the 'Wrap header text' option	toggle switch under 'Wrap header text' label
+ELEMENT	general	calendar day cell	day icon in the calendar gird
+ELEMENT	general	search box	Search field
+ELEMENT	general	options panel on the right side	Right options panel
+ELEMENT	general	Schaltfläche Verwerfen	Discard button
+ELEMENT	general	Zeitbereichsauswahl	time range picker
+ELEMENT	general	the cell height dropdown	Cell height selection element
+ELEMENT	unrelated	Zoom out button	Table view
+ELEMENT	unrelated	Discard button	Temperature reading cell
+ELEMENT	unrelated	Rental cars search button	Panel name label
+ELEMENT	unrelated	the Apply time range button	toggle switch under 'Wrap header text' label
+ELEMENT	unrelated	Edit button in the panel menu	filter field of the pod variable picker

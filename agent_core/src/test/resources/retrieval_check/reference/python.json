@@ -1,0 +1,1310 @@
+{
+  "R1": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.81346977,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 4 of 6\n\n3. Refunds\nPAY-REF-1: The refund limit is 2,500 EUR per transaction. A refund up to the limit needs one\nFinance Approver.\nPAY-REF-2: A refund above 2,500 EUR requires dual approval by two different Finance Approvers.\nPAY-REF-3: A refund can be requested at most 45 calendar days after the original reimbursement.\nPAY-REF-4: Partial refunds are allowed; the sum of all partial refunds may not exceed the\nreimbursed amount."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6794381,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 1 of 6\n\nFEH Payments Specification - Version 2.0 (current)\nStatus: Approved. Owner: Payments team. This version supersedes version 1, which is archived\nand must no longer be used.\nScope: reimbursements, payout batches and refunds of Fernhollow Expense Hub."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.67709947,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 3 of 6\n\n2. Reimbursement\nPAY-REI-1: An approved expense report is reimbursed in the next payout batch.\nPAY-REI-2: Reimbursements are paid by SEPA credit transfer only; cheques and cash are not\nsupported."
+        },
+        {
+          "page_number": 5,
+          "part_index": 0,
+          "score": 0.65623677,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 5 of 6\n\n4. Payout batches\nPAY-BAT-1: The daily payout batch cut-off is 16:30 CET. Reports approved after the cut-off go into\nthe next business day's batch.\nPAY-BAT-2: No payout batch is created on weekends or on German public holidays."
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.65618634,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 2 of 6\n\n1. Currencies\nPAY-CUR-1: Expense items may be submitted in EUR, CHF and PLN only. Any other currency is\nrejected with error FEH-4221.\nPAY-CUR-2: Reimbursements are always paid out in EUR, converted at the European Central\nBank reference rate of the receipt date."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.8008664,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.66555774,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 3 of 3\n\nPayout batches (v1)\nThe payout batch cut-off is 14:00 CET."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7385291,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 1 of 3\n\nReport total (EUR) Required approvals Rule ID\n0 - 250 Automatic approval APR-1\n250.01 - 5,000 Line Manager APR-2\nabove 5,000 Line Manager and Finance Approver APR-3"
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.65816313,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 3 of 3\n\nVehicle Rate per km (EUR) Maximum km per trip\nCar 0.3 800\nMotorcycle 0.2 600\nBicycle 0.05 100"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.65357953,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 2 of 3\n\nCountry Daily allowance Currency\nGermany 28 EUR\nSwitzerland 64 CHF\nPoland 45 PLN\nAustria 30 EUR"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "FEH_Glossary.md"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.71687436,
+          "text": "FEH_Glossary.md > page 1 of 1\n\n# Fernhollow Expense Hub glossary\r\n\r\n- **Expense report**: a set of expense items submitted together for approval.\r\n- **Refund**: money returned by the employee to Fernhollow, e.g. for a cancelled trip that was already reimbursed.\r\n- **Dual approval**: two distinct approvers, neither of them the submitter, must approve.\r\n- **Payout batch**: the daily SEPA transfer file sent to the bank.\r\n- **Per diem**: a fixed daily allowance for meals on business trips, set per country.\r\n- **Cut-off**: the latest time an approved report can enter the same day's payout batch.\r\n"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Full_Audit_Export_205_pages.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.70243096,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 3 of 205\n\nFEH Full Audit Export - page 3\nAudit export page 3. Routine entries: report approved, receipt uploaded, payout batch sent.\nFinding AUD-17: three refunds above the refund limit were approved by a single Finance Approver\nin Q2."
+        }
+      ]
+    }
+  ],
+  "R2": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.8556255,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.6887984,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 3 of 3\n\nPayout batches (v1)\nThe payout batch cut-off is 14:00 CET."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6493317,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 1 of 3\n\nFEH Payments Specification - Version 1.0\n(DEPRECATED)\nStatus: Deprecated, replaced by version 2.0. Kept for reference only."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.8045019,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 4 of 6\n\n3. Refunds\nPAY-REF-1: The refund limit is 2,500 EUR per transaction. A refund up to the limit needs one\nFinance Approver.\nPAY-REF-2: A refund above 2,500 EUR requires dual approval by two different Finance Approvers.\nPAY-REF-3: A refund can be requested at most 45 calendar days after the original reimbursement.\nPAY-REF-4: Partial refunds are allowed; the sum of all partial refunds may not exceed the\nreimbursed amount."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.7314014,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 3 of 6\n\n2. Reimbursement\nPAY-REI-1: An approved expense report is reimbursed in the next payout batch.\nPAY-REI-2: Reimbursements are paid by SEPA credit transfer only; cheques and cash are not\nsupported."
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.72253776,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 2 of 6\n\n1. Currencies\nPAY-CUR-1: Expense items may be submitted in EUR, CHF and PLN only. Any other currency is\nrejected with error FEH-4221.\nPAY-CUR-2: Reimbursements are always paid out in EUR, converted at the European Central\nBank reference rate of the receipt date."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7148156,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 1 of 6\n\nFEH Payments Specification - Version 2.0 (current)\nStatus: Approved. Owner: Payments team. This version supersedes version 1, which is archived\nand must no longer be used.\nScope: reimbursements, payout batches and refunds of Fernhollow Expense Hub."
+        },
+        {
+          "page_number": 5,
+          "part_index": 0,
+          "score": 0.6807898,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 5 of 6\n\n4. Payout batches\nPAY-BAT-1: The daily payout batch cut-off is 16:30 CET. Reports approved after the cut-off go into\nthe next business day's batch.\nPAY-BAT-2: No payout batch is created on weekends or on German public holidays."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7285657,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 1 of 3\n\nReport total (EUR) Required approvals Rule ID\n0 - 250 Automatic approval APR-1\n250.01 - 5,000 Line Manager APR-2\nabove 5,000 Line Manager and Finance Approver APR-3"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.64979935,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 2 of 3\n\nCountry Daily allowance Currency\nGermany 28 EUR\nSwitzerland 64 CHF\nPoland 45 PLN\nAustria 30 EUR"
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.640911,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 3 of 3\n\nVehicle Rate per km (EUR) Maximum km per trip\nCar 0.3 800\nMotorcycle 0.2 600\nBicycle 0.05 100"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Error_Codes.csv"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6985966,
+          "text": "Specs/FEH_Error_Codes.csv > page 1 of 1\n\ncode,http_status,meaning\nFEH-4091,409,Duplicate receipt: a receipt with the same hash was already submitted in the last 90 days\nFEH-4221,422,\"Currency not supported (only EUR, CHF and PLN are accepted)\"\nFEH-4222,422,Refund exceeds the reimbursed amount\nFEH-4223,422,Refund requested after the 45-day refund window\nFEH-4290,429,Rate limit of 120 requests per minute exceeded\nFEH-5031,503,Payout Gateway unavailable; the batch is retried at the next full hour"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Expense_API_Spec.docx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6956599,
+          "text": "Specs/FEH_Expense_API_Spec.docx > page 1 of 1\n\nFEH Expense API Specification v2\nAuthentication\nEvery call carries an API key in the header X-FEH-Api-Key. Keys are issued per integration and\nrotated every 180 days.\nEndpoints\nPOST /v2/expenses creates an expense item. GET /v2/expenses lists items with cursor\npagination; the maximum page size is 200.\nPOST /v2/refunds creates a refund request; the refund rules of the Payments Specification v2\napply.\nIdempotency\nEvery POST request must carry the header X-Idempotency-Key (a UUID). Keys are retained for\n24 hours; a repeated key within that window returns the original response with HTTP 200\ninstead of creating a duplicate.\nLimits\nThe rate limit is 120 requests per minute per API key; exceeding it returns HTTP 429 with error\nFEH-4290 and a Retry-After header.\nA receipt upload is limited to 10 MB and to the formats JPEG, PNG and PDF."
+        }
+      ]
+    }
+  ],
+  "R3": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.81346977,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 4 of 6\n\n3. Refunds\nPAY-REF-1: The refund limit is 2,500 EUR per transaction. A refund up to the limit needs one\nFinance Approver.\nPAY-REF-2: A refund above 2,500 EUR requires dual approval by two different Finance Approvers.\nPAY-REF-3: A refund can be requested at most 45 calendar days after the original reimbursement.\nPAY-REF-4: Partial refunds are allowed; the sum of all partial refunds may not exceed the\nreimbursed amount."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6794381,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 1 of 6\n\nFEH Payments Specification - Version 2.0 (current)\nStatus: Approved. Owner: Payments team. This version supersedes version 1, which is archived\nand must no longer be used.\nScope: reimbursements, payout batches and refunds of Fernhollow Expense Hub."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.67709947,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 3 of 6\n\n2. Reimbursement\nPAY-REI-1: An approved expense report is reimbursed in the next payout batch.\nPAY-REI-2: Reimbursements are paid by SEPA credit transfer only; cheques and cash are not\nsupported."
+        },
+        {
+          "page_number": 5,
+          "part_index": 0,
+          "score": 0.65623677,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 5 of 6\n\n4. Payout batches\nPAY-BAT-1: The daily payout batch cut-off is 16:30 CET. Reports approved after the cut-off go into\nthe next business day's batch.\nPAY-BAT-2: No payout batch is created on weekends or on German public holidays."
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.65618634,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 2 of 6\n\n1. Currencies\nPAY-CUR-1: Expense items may be submitted in EUR, CHF and PLN only. Any other currency is\nrejected with error FEH-4221.\nPAY-CUR-2: Reimbursements are always paid out in EUR, converted at the European Central\nBank reference rate of the receipt date."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.8008664,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.66555774,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 3 of 3\n\nPayout batches (v1)\nThe payout batch cut-off is 14:00 CET."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7385291,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 1 of 3\n\nReport total (EUR) Required approvals Rule ID\n0 - 250 Automatic approval APR-1\n250.01 - 5,000 Line Manager APR-2\nabove 5,000 Line Manager and Finance Approver APR-3"
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.65816313,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 3 of 3\n\nVehicle Rate per km (EUR) Maximum km per trip\nCar 0.3 800\nMotorcycle 0.2 600\nBicycle 0.05 100"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.65357953,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 2 of 3\n\nCountry Daily allowance Currency\nGermany 28 EUR\nSwitzerland 64 CHF\nPoland 45 PLN\nAustria 30 EUR"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Error_Codes.csv"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.68096644,
+          "text": "Specs/FEH_Error_Codes.csv > page 1 of 1\n\ncode,http_status,meaning\nFEH-4091,409,Duplicate receipt: a receipt with the same hash was already submitted in the last 90 days\nFEH-4221,422,\"Currency not supported (only EUR, CHF and PLN are accepted)\"\nFEH-4222,422,Refund exceeds the reimbursed amount\nFEH-4223,422,Refund requested after the 45-day refund window\nFEH-4290,429,Rate limit of 120 requests per minute exceeded\nFEH-5031,503,Payout Gateway unavailable; the batch is retried at the next full hour"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Expense_API_Spec.docx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6737752,
+          "text": "Specs/FEH_Expense_API_Spec.docx > page 1 of 1\n\nFEH Expense API Specification v2\nAuthentication\nEvery call carries an API key in the header X-FEH-Api-Key. Keys are issued per integration and\nrotated every 180 days.\nEndpoints\nPOST /v2/expenses creates an expense item. GET /v2/expenses lists items with cursor\npagination; the maximum page size is 200.\nPOST /v2/refunds creates a refund request; the refund rules of the Payments Specification v2\napply.\nIdempotency\nEvery POST request must carry the header X-Idempotency-Key (a UUID). Keys are retained for\n24 hours; a repeated key within that window returns the original response with HTTP 200\ninstead of creating a duplicate.\nLimits\nThe rate limit is 120 requests per minute per API key; exceeding it returns HTTP 429 with error\nFEH-4290 and a Retry-After header.\nA receipt upload is limited to 10 MB and to the formats JPEG, PNG and PDF."
+        }
+      ]
+    }
+  ],
+  "R4": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.7883134,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6793487,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 1 of 3\n\nFEH Payments Specification - Version 1.0\n(DEPRECATED)\nStatus: Deprecated, replaced by version 2.0. Kept for reference only."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.6722646,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 3 of 3\n\nPayout batches (v1)\nThe payout batch cut-off is 14:00 CET."
+        }
+      ]
+    }
+  ],
+  "R5": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.81346977,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 4 of 6\n\n3. Refunds\nPAY-REF-1: The refund limit is 2,500 EUR per transaction. A refund up to the limit needs one\nFinance Approver.\nPAY-REF-2: A refund above 2,500 EUR requires dual approval by two different Finance Approvers.\nPAY-REF-3: A refund can be requested at most 45 calendar days after the original reimbursement.\nPAY-REF-4: Partial refunds are allowed; the sum of all partial refunds may not exceed the\nreimbursed amount."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6794381,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 1 of 6\n\nFEH Payments Specification - Version 2.0 (current)\nStatus: Approved. Owner: Payments team. This version supersedes version 1, which is archived\nand must no longer be used.\nScope: reimbursements, payout batches and refunds of Fernhollow Expense Hub."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.67709947,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 3 of 6\n\n2. Reimbursement\nPAY-REI-1: An approved expense report is reimbursed in the next payout batch.\nPAY-REI-2: Reimbursements are paid by SEPA credit transfer only; cheques and cash are not\nsupported."
+        },
+        {
+          "page_number": 5,
+          "part_index": 0,
+          "score": 0.65623677,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 5 of 6\n\n4. Payout batches\nPAY-BAT-1: The daily payout batch cut-off is 16:30 CET. Reports approved after the cut-off go into\nthe next business day's batch.\nPAY-BAT-2: No payout batch is created on weekends or on German public holidays."
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.65618634,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 2 of 6\n\n1. Currencies\nPAY-CUR-1: Expense items may be submitted in EUR, CHF and PLN only. Any other currency is\nrejected with error FEH-4221.\nPAY-CUR-2: Reimbursements are always paid out in EUR, converted at the European Central\nBank reference rate of the receipt date."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.8008664,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.66555774,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 3 of 3\n\nPayout batches (v1)\nThe payout batch cut-off is 14:00 CET."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7385291,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 1 of 3\n\nReport total (EUR) Required approvals Rule ID\n0 - 250 Automatic approval APR-1\n250.01 - 5,000 Line Manager APR-2\nabove 5,000 Line Manager and Finance Approver APR-3"
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.65816313,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 3 of 3\n\nVehicle Rate per km (EUR) Maximum km per trip\nCar 0.3 800\nMotorcycle 0.2 600\nBicycle 0.05 100"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.65357953,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 2 of 3\n\nCountry Daily allowance Currency\nGermany 28 EUR\nSwitzerland 64 CHF\nPoland 45 PLN\nAustria 30 EUR"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "FEH_Glossary.md"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.71687436,
+          "text": "FEH_Glossary.md > page 1 of 1\n\n# Fernhollow Expense Hub glossary\r\n\r\n- **Expense report**: a set of expense items submitted together for approval.\r\n- **Refund**: money returned by the employee to Fernhollow, e.g. for a cancelled trip that was already reimbursed.\r\n- **Dual approval**: two distinct approvers, neither of them the submitter, must approve.\r\n- **Payout batch**: the daily SEPA transfer file sent to the bank.\r\n- **Per diem**: a fixed daily allowance for meals on business trips, set per country.\r\n- **Cut-off**: the latest time an approved report can enter the same day's payout batch.\r\n"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Full_Audit_Export_205_pages.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.70243096,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 3 of 205\n\nFEH Full Audit Export - page 3\nAudit export page 3. Routine entries: report approved, receipt uploaded, payout batch sent.\nFinding AUD-17: three refunds above the refund limit were approved by a single Finance Approver\nin Q2."
+        }
+      ]
+    }
+  ],
+  "R6": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.80863965,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 2 of 6\n\n1. Currencies\nPAY-CUR-1: Expense items may be submitted in EUR, CHF and PLN only. Any other currency is\nrejected with error FEH-4221.\nPAY-CUR-2: Reimbursements are always paid out in EUR, converted at the European Central\nBank reference rate of the receipt date."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.7419274,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 3 of 6\n\n2. Reimbursement\nPAY-REI-1: An approved expense report is reimbursed in the next payout batch.\nPAY-REI-2: Reimbursements are paid by SEPA credit transfer only; cheques and cash are not\nsupported."
+        },
+        {
+          "page_number": 5,
+          "part_index": 0,
+          "score": 0.7258898,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 5 of 6\n\n4. Payout batches\nPAY-BAT-1: The daily payout batch cut-off is 16:30 CET. Reports approved after the cut-off go into\nthe next business day's batch.\nPAY-BAT-2: No payout batch is created on weekends or on German public holidays."
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6954868,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 1 of 6\n\nFEH Payments Specification - Version 2.0 (current)\nStatus: Approved. Owner: Payments team. This version supersedes version 1, which is archived\nand must no longer be used.\nScope: reimbursements, payout batches and refunds of Fernhollow Expense Hub."
+        },
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.6924416,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 4 of 6\n\n3. Refunds\nPAY-REF-1: The refund limit is 2,500 EUR per transaction. A refund up to the limit needs one\nFinance Approver.\nPAY-REF-2: A refund above 2,500 EUR requires dual approval by two different Finance Approvers.\nPAY-REF-3: A refund can be requested at most 45 calendar days after the original reimbursement.\nPAY-REF-4: Partial refunds are allowed; the sum of all partial refunds may not exceed the\nreimbursed amount."
+        }
+      ]
+    }
+  ],
+  "R8": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_Architecture_Diagram.png"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.77027684,
+          "text": "Design/FEH_Architecture_Diagram.png > page 1 of 1\n\nFEH Architecture (target state)\nMobile / Web Client\nReceipt OCR Service\nApproval Engine\nPayout Gateway (SEPA only)\nAudit Log (retention 10 years)\nReceipt OCR confidence below 0.85 sends the receipt to manual review."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.69610095,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 1 of 3\n\nReport total (EUR) Required approvals Rule ID\n0 - 250 Automatic approval APR-1\n250.01 - 5,000 Line Manager APR-2\nabove 5,000 Line Manager and Finance Approver APR-3"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Long_Single_Page_Notes.txt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 5,
+          "score": 0.682289,
+          "text": "Edge/FEH_Long_Single_Page_Notes.txt > page 1 of 1\n\nthe team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 69: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 70: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 71: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 72: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 73: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 74: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 75: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 76: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 77: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 78: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 79: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 80: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 81: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 82: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 83: the team discussed receipt capture usability, upload retries and offline drafts without any decision. Meeting note 84: the team discussed receipt capture usability, upload retries and offline drafts without any"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Full_Audit_Export_205_pages.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 60,
+          "part_index": 0,
+          "score": 0.66953075,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 60 of 205\n\nFEH Full Audit Export - page 60\nAudit export page 60. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 61,
+          "part_index": 0,
+          "score": 0.6677226,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 61 of 205\n\nFEH Full Audit Export - page 61\nAudit export page 61. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 62,
+          "part_index": 0,
+          "score": 0.66573536,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 62 of 205\n\nFEH Full Audit Export - page 62\nAudit export page 62. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 66,
+          "part_index": 0,
+          "score": 0.6651913,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 66 of 205\n\nFEH Full Audit Export - page 66\nAudit export page 66. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 69,
+          "part_index": 0,
+          "score": 0.66416335,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 69 of 205\n\nFEH Full Audit Export - page 69\nAudit export page 69. Routine entries: report approved, receipt uploaded, payout batch sent."
+        }
+      ]
+    }
+  ],
+  "R9": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "limits.xls"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.64333814,
+          "text": "Rename Candidate > limits.xls > page 2 of 2\n\nReset link validity window in minutes 60"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_Data_Retention_Policy_scanned.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.80944604,
+          "text": "Design/FEH_Data_Retention_Policy_scanned.pdf > page 1 of 1\n\nFEH Data Retention Policy (signed copy)\n1. Receipts and expense reports are retained for 10 years.\n2. Personal data of an employee is deleted 30 days after offboarding,\nexcept data that must be kept for the10-year retention.\n3. Audit log entries can never be edited or deleted.\nDfeon otn t to ea in a otece\nApproved: Head of Finance, Data Protection Officer"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "notes.txt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.641505,
+          "text": "Rename Candidate > notes.txt > page 1 of 1\n\nNotes that outlive every rename."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Long_Single_Page_Notes.txt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 10,
+          "score": 0.6660161,
+          "text": "Edge/FEH_Long_Single_Page_Notes.txt > page 1 of 1\n\nDecision D-42: offline drafts on mobile are synchronised at most every 5 minutes and kept on the device for 7 days.\r"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Compliance/FEH_GoBD_Hinweis_DE.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.65133214,
+          "text": "Compliance/FEH_GoBD_Hinweis_DE.pdf > page 1 of 1\n\nHinweis zur GoBD-konformen Belegarchivierung\nAlle Belege der Fernhollow Expense Hub müssen unveränderbar archiviert werden. Die\nAufbewahrungsfrist beträgt 10 Jahre.\nJede Änderung an einer Spesenabrechnung wird im Audit-Log mit Zeitstempel, Benutzer und altem\nsowie neuem Wert protokolliert.\nEine nachträgliche Änderung eines bereits ausgezahlten Betrags ist nur über eine Erstattung\n(Refund) zulässig, nie durch Überschreiben."
+        }
+      ]
+    }
+  ],
+  "R11": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Compliance/FEH_Travel_Policy_Memo.rtf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.72789204,
+          "text": "Compliance/FEH_Travel_Policy_Memo.rtf > page 1 of 1\n\nFEH Travel Policy Memo\nHotel costs are reimbursed up to 150 EUR per night in Germany and up to 180 CHF per\nnight in Switzerland.\nRooms above the cap need prior approval by the Line Manager.\nTrain travel is first class for trips longer than 4 hours, otherwise second class."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Compliance/FEH_Flight_Booking_Rules.odt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.68531716,
+          "text": "Compliance/FEH_Flight_Booking_Rules.odt > page 1 of 1\n\nFEH Flight Booking Rules\nBusiness class may be booked only for flights longer than 6 hours.\nFlights must be booked at least 14 days before departure unless the trip is urgent."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.6690805,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 3 of 3\n\nVehicle Rate per km (EUR) Maximum km per trip\nCar 0.3 800\nMotorcycle 0.2 600\nBicycle 0.05 100"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.66348267,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 2 of 3\n\nCountry Daily allowance Currency\nGermany 28 EUR\nSwitzerland 64 CHF\nPoland 45 PLN\nAustria 30 EUR"
+        }
+      ]
+    }
+  ],
+  "R12": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Business_Rules.xlsx"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.78473145,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 2 of 3\n\nCountry Daily allowance Currency\nGermany 28 EUR\nSwitzerland 64 CHF\nPoland 45 PLN\nAustria 30 EUR"
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.7002535,
+          "text": "Specs/FEH_Business_Rules.xlsx > page 3 of 3\n\nVehicle Rate per km (EUR) Maximum km per trip\nCar 0.3 800\nMotorcycle 0.2 600\nBicycle 0.05 100"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.6601961,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 2 of 6\n\n1. Currencies\nPAY-CUR-1: Expense items may be submitted in EUR, CHF and PLN only. Any other currency is\nrejected with error FEH-4221.\nPAY-CUR-2: Reimbursements are always paid out in EUR, converted at the European Central\nBank reference rate of the receipt date."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_UI_Guidelines.pptx"
+      },
+      "pages": [
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.6507474,
+          "text": "Design/FEH_UI_Guidelines.pptx > page 4 of 4\n\nFormats and accessibility\n• Dates: DD.MM.YYYY; amounts: 1.234,56 EUR (German locale)\n• Accessibility target: WCAG 2.2 level AA"
+        }
+      ]
+    }
+  ],
+  "R13": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "Password Reset Requirements"
+      },
+      "pages": [
+        {
+          "page_number": null,
+          "part_index": 1,
+          "score": 0.6835313,
+          "text": "Password Reset Requirements > Reset Link Policy\n\n- A reset link stays valid for 60 minutes.\n- At most 3 reset requests per account per hour."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_UI_Guidelines.pptx"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.7767836,
+          "text": "Design/FEH_UI_Guidelines.pptx > page 3 of 4\n\nSession handling\n• Idle session timeout: 15 minutes\n• A warning dialog appears after 13 minutes of inactivity\n• Unsaved drafts are kept for 7 days"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "reset-policy.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.66708565,
+          "text": "Password Reset Requirements > reset-policy.pdf > page 1 of 1\n\nReset policy attachment: links expire after 60 minutes."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Long_Single_Page_Notes.txt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 10,
+          "score": 0.6809181,
+          "text": "Edge/FEH_Long_Single_Page_Notes.txt > page 1 of 1\n\nDecision D-42: offline drafts on mobile are synchronised at most every 5 minutes and kept on the device for 7 days.\r"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "limits.xls"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.66503793,
+          "text": "Rename Candidate > limits.xls > page 2 of 2\n\nReset link validity window in minutes 60"
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.64611036,
+          "text": "Rename Candidate > limits.xls > page 1 of 2\n\nReset requests allowed per hour for one account 3"
+        }
+      ]
+    }
+  ],
+  "R14": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "Password Reset Requirements"
+      },
+      "pages": [
+        {
+          "page_number": null,
+          "part_index": 3,
+          "score": 0.7237056,
+          "text": "Password Reset Requirements > Rate Limits\n\n| Scenario | Limit |\n| --- | --- |\n| Requests per hour | 3 |"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Expense_API_Spec.docx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.747299,
+          "text": "Specs/FEH_Expense_API_Spec.docx > page 1 of 1\n\nFEH Expense API Specification v2\nAuthentication\nEvery call carries an API key in the header X-FEH-Api-Key. Keys are issued per integration and\nrotated every 180 days.\nEndpoints\nPOST /v2/expenses creates an expense item. GET /v2/expenses lists items with cursor\npagination; the maximum page size is 200.\nPOST /v2/refunds creates a refund request; the refund rules of the Payments Specification v2\napply.\nIdempotency\nEvery POST request must carry the header X-Idempotency-Key (a UUID). Keys are retained for\n24 hours; a repeated key within that window returns the original response with HTTP 200\ninstead of creating a duplicate.\nLimits\nThe rate limit is 120 requests per minute per API key; exceeding it returns HTTP 429 with error\nFEH-4290 and a Retry-After header.\nA receipt upload is limited to 10 MB and to the formats JPEG, PNG and PDF."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "limits.xls"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7094927,
+          "text": "Rename Candidate > limits.xls > page 1 of 2\n\nReset requests allowed per hour for one account 3"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.66576326,
+          "text": "Rename Candidate > limits.xls > page 2 of 2\n\nReset link validity window in minutes 60"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Error_Codes.csv"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6795999,
+          "text": "Specs/FEH_Error_Codes.csv > page 1 of 1\n\ncode,http_status,meaning\nFEH-4091,409,Duplicate receipt: a receipt with the same hash was already submitted in the last 90 days\nFEH-4221,422,\"Currency not supported (only EUR, CHF and PLN are accepted)\"\nFEH-4222,422,Refund exceeds the reimbursed amount\nFEH-4223,422,Refund requested after the 45-day refund window\nFEH-4290,429,Rate limit of 120 requests per minute exceeded\nFEH-5031,503,Payout Gateway unavailable; the batch is retried at the next full hour"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.66458774,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        }
+      ]
+    }
+  ],
+  "R15": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "limits.xls"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.66578054,
+          "text": "Rename Candidate > limits.xls > page 1 of 2\n\nReset requests allowed per hour for one account 3"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.64565843,
+          "text": "Rename Candidate > limits.xls > page 2 of 2\n\nReset link validity window in minutes 60"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Full_Audit_Export_205_pages.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.8433129,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 3 of 205\n\nFEH Full Audit Export - page 3\nAudit export page 3. Routine entries: report approved, receipt uploaded, payout batch sent.\nFinding AUD-17: three refunds above the refund limit were approved by a single Finance Approver\nin Q2."
+        },
+        {
+          "page_number": 82,
+          "part_index": 0,
+          "score": 0.7232715,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 82 of 205\n\nFEH Full Audit Export - page 82\nAudit export page 82. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 22,
+          "part_index": 0,
+          "score": 0.722677,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 22 of 205\n\nFEH Full Audit Export - page 22\nAudit export page 22. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 152,
+          "part_index": 0,
+          "score": 0.7216648,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 152 of 205\n\nFEH Full Audit Export - page 152\nAudit export page 152. Routine entries: report approved, receipt uploaded, payout batch sent."
+        },
+        {
+          "page_number": 142,
+          "part_index": 0,
+          "score": 0.72159916,
+          "text": "Edge/FEH_Full_Audit_Export_205_pages.pdf > page 142 of 205\n\nFEH Full Audit Export - page 142\nAudit export page 142. Routine entries: report approved, receipt uploaded, payout batch sent."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Payments_Spec_v2.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 4,
+          "part_index": 0,
+          "score": 0.7206682,
+          "text": "Specs/FEH_Payments_Spec_v2.pdf > page 4 of 6\n\n3. Refunds\nPAY-REF-1: The refund limit is 2,500 EUR per transaction. A refund up to the limit needs one\nFinance Approver.\nPAY-REF-2: A refund above 2,500 EUR requires dual approval by two different Finance Approvers.\nPAY-REF-3: A refund can be requested at most 45 calendar days after the original reimbursement.\nPAY-REF-4: Partial refunds are allowed; the sum of all partial refunds may not exceed the\nreimbursed amount."
+        }
+      ]
+    }
+  ],
+  "R17": [
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Long_Single_Page_Notes.txt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 10,
+          "score": 0.8481128,
+          "text": "Edge/FEH_Long_Single_Page_Notes.txt > page 1 of 1\n\nDecision D-42: offline drafts on mobile are synchronised at most every 5 minutes and kept on the device for 7 days.\r"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_UI_Guidelines.pptx"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.7402848,
+          "text": "Design/FEH_UI_Guidelines.pptx > page 3 of 4\n\nSession handling\n• Idle session timeout: 15 minutes\n• A warning dialog appears after 13 minutes of inactivity\n• Unsaved drafts are kept for 7 days"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_Data_Retention_Policy_scanned.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6549183,
+          "text": "Design/FEH_Data_Retention_Policy_scanned.pdf > page 1 of 1\n\nFEH Data Retention Policy (signed copy)\n1. Receipts and expense reports are retained for 10 years.\n2. Personal data of an employee is deleted 30 days after offboarding,\nexcept data that must be kept for the10-year retention.\n3. Audit log entries can never be edited or deleted.\nDfeon otn t to ea in a otece\nApproved: Head of Finance, Data Protection Officer"
+        }
+      ]
+    }
+  ],
+  "C1": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "Password Reset Requirements"
+      },
+      "pages": [
+        {
+          "page_number": null,
+          "part_index": 1,
+          "score": 0.86388993,
+          "text": "Password Reset Requirements > Reset Link Policy\n\n- A reset link stays valid for 60 minutes.\n- At most 3 reset requests per account per hour."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_UI_Guidelines.pptx"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.65829057,
+          "text": "Design/FEH_UI_Guidelines.pptx > page 3 of 4\n\nSession handling\n• Idle session timeout: 15 minutes\n• A warning dialog appears after 13 minutes of inactivity\n• Unsaved drafts are kept for 7 days"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "reset-policy.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.8070432,
+          "text": "Password Reset Requirements > reset-policy.pdf > page 1 of 1\n\nReset policy attachment: links expire after 60 minutes."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "flow-diagram.png"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7586794,
+          "text": "Password Reset Requirements > flow-diagram.png > page 1 of 1\n\nRequest -> Email -> Reset"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "limits.xls"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.7163911,
+          "text": "Rename Candidate > limits.xls > page 2 of 2\n\nReset link validity window in minutes 60"
+        },
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.7110786,
+          "text": "Rename Candidate > limits.xls > page 1 of 2\n\nReset requests allowed per hour for one account 3"
+        }
+      ]
+    }
+  ],
+  "C2": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "reset-policy.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.8450524,
+          "text": "Password Reset Requirements > reset-policy.pdf > page 1 of 1\n\nReset policy attachment: links expire after 60 minutes."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_Data_Retention_Policy_scanned.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.67167914,
+          "text": "Design/FEH_Data_Retention_Policy_scanned.pdf > page 1 of 1\n\nFEH Data Retention Policy (signed copy)\n1. Receipts and expense reports are retained for 10 years.\n2. Personal data of an employee is deleted 30 days after offboarding,\nexcept data that must be kept for the10-year retention.\n3. Audit log entries can never be edited or deleted.\nDfeon otn t to ea in a otece\nApproved: Head of Finance, Data Protection Officer"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "Password Reset Requirements"
+      },
+      "pages": [
+        {
+          "page_number": null,
+          "part_index": 1,
+          "score": 0.8313347,
+          "text": "Password Reset Requirements > Reset Link Policy\n\n- A reset link stays valid for 60 minutes.\n- At most 3 reset requests per account per hour."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_UI_Guidelines.pptx"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.6655427,
+          "text": "Design/FEH_UI_Guidelines.pptx > page 3 of 4\n\nSession handling\n• Idle session timeout: 15 minutes\n• A warning dialog appears after 13 minutes of inactivity\n• Unsaved drafts are kept for 7 days"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "HARNESSDOC",
+        "title": "flow-diagram.png"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.731184,
+          "text": "Password Reset Requirements > flow-diagram.png > page 1 of 1\n\nRequest -> Email -> Reset"
+        }
+      ]
+    }
+  ],
+  "C3": [
+    {
+      "document": {
+        "source": "confluence",
+        "space_key": "RENAMEDOC",
+        "title": "limits.xls"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.80561996,
+          "text": "Rename Candidate > limits.xls > page 1 of 2\n\nReset requests allowed per hour for one account 3"
+        },
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.7753533,
+          "text": "Rename Candidate > limits.xls > page 2 of 2\n\nReset link validity window in minutes 60"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/FEH_Expense_API_Spec.docx"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 0,
+          "score": 0.6789411,
+          "text": "Specs/FEH_Expense_API_Spec.docx > page 1 of 1\n\nFEH Expense API Specification v2\nAuthentication\nEvery call carries an API key in the header X-FEH-Api-Key. Keys are issued per integration and\nrotated every 180 days.\nEndpoints\nPOST /v2/expenses creates an expense item. GET /v2/expenses lists items with cursor\npagination; the maximum page size is 200.\nPOST /v2/refunds creates a refund request; the refund rules of the Payments Specification v2\napply.\nIdempotency\nEvery POST request must carry the header X-Idempotency-Key (a UUID). Keys are retained for\n24 hours; a repeated key within that window returns the original response with HTTP 200\ninstead of creating a duplicate.\nLimits\nThe rate limit is 120 requests per minute per API key; exceeding it returns HTTP 429 with error\nFEH-4290 and a Retry-After header.\nA receipt upload is limited to 10 MB and to the formats JPEG, PNG and PDF."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf"
+      },
+      "pages": [
+        {
+          "page_number": 2,
+          "part_index": 0,
+          "score": 0.67274153,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 2 of 3\n\nRefunds (v1)\nThe refund limit is 1,000 EUR per transaction. Every refund needs a single approval by the Line\nManager.\nA refund can be requested at most 30 calendar days after the original reimbursement.\nPartial refunds are not supported."
+        },
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.6660148,
+          "text": "Specs/Archive/FEH_Payments_Spec_v1_DEPRECATED.pdf > page 3 of 3\n\nPayout batches (v1)\nThe payout batch cut-off is 14:00 CET."
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Design/FEH_UI_Guidelines.pptx"
+      },
+      "pages": [
+        {
+          "page_number": 3,
+          "part_index": 0,
+          "score": 0.67129886,
+          "text": "Design/FEH_UI_Guidelines.pptx > page 3 of 4\n\nSession handling\n• Idle session timeout: 15 minutes\n• A warning dialog appears after 13 minutes of inactivity\n• Unsaved drafts are kept for 7 days"
+        }
+      ]
+    },
+    {
+      "document": {
+        "source": "sharepoint",
+        "path": "Edge/FEH_Long_Single_Page_Notes.txt"
+      },
+      "pages": [
+        {
+          "page_number": 1,
+          "part_index": 10,
+          "score": 0.66464496,
+          "text": "Edge/FEH_Long_Single_Page_Notes.txt > page 1 of 1\n\nDecision D-42: offline drafts on mobile are synchronised at most every 5 minutes and kept on the device for 7 days.\r"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* The open prompt pinned under the app bar on the other tabs, in the prompt's teal, amber in its last seconds */
+@layer components {
+  /* The strip has a fixed height, so focus and fragment scrolling stop clear of it as well as of the app bar */
+  html:has(.prompt-strip) {
+    --prompt-strip-block-size: 5rem;
+    scroll-padding-block-start: calc(var(--appbar-block-size) + var(--prompt-strip-block-size) + var(--space-3));
+  }
+
+  .prompt-strip {
+    position: sticky;
+    inset-block-start: var(--appbar-block-size);
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    block-size: var(--prompt-strip-block-size);
+    padding: var(--space-2) var(--space-5);
+    background: var(--accent-soft);
+    border-block-end: 1px solid var(--accent);
+
+    & > button {
+      flex: none;
+    }
+
+    @media (width < 40rem) {
+      padding-inline: var(--space-3);
+    }
+
+    @media (forced-colors: active) {
+      border-block-end-color: CanvasText;
+    }
+  }
+
+  .prompt-strip-urgent {
+    background: var(--warning-soft);
+    border-block-end-color: var(--warning);
+  }
+
+  /* One line each, so the strip keeps its height; the whole question is on the Run tab */
+  .prompt-strip-text {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+
+    & > * {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    & strong {
+      font-weight: 650;
+    }
+  }
+
+  .prompt-strip-time {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+}

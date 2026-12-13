@@ -5,8 +5,8 @@
 import { ApiError, clearSession, request, storedSession, storeSession } from './client';
 
 interface TokenResponse {
-  access_token: string;
-  expires_at: string;
+  accessToken: string;
+  expiresAt: string;
 }
 
 export type LoginResult =
@@ -18,7 +18,7 @@ export type LoginResult =
 export async function login(username: string, password: string): Promise<LoginResult> {
   try {
     const token = await request<TokenResponse>('/api/auth/login', { method: 'POST', body: { username, password }, authenticated: false });
-    storeSession(token.access_token, token.expires_at, username);
+    storeSession(token.accessToken, token.expiresAt, username);
     return { kind: 'ok', username };
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {

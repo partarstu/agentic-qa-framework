@@ -63,10 +63,10 @@ export function OverviewView() {
             : (
               <div className="activity-feed" role="region" aria-labelledby="overview-activity" tabIndex={0}>
                 <ol>
-                  {live.activity.toReversed().map(({ key, agent_id, text, receivedAt }) => (
+                  {live.activity.toReversed().map(({ key, agentId, text, receivedAt }) => (
                     <li key={key}>
                       <time dateTime={new Date(receivedAt).toISOString()}>{clockTime(new Date(receivedAt))}</time>
-                      <span className="activity-agent">{names.get(agent_id) ?? agent_id}</span>
+                      <span className="activity-agent">{names.get(agentId) ?? agentId}</span>
                       <span className="activity-text">{text}</span>
                     </li>
                   ))}
@@ -83,7 +83,7 @@ export function OverviewView() {
 
 function KeyFigures({ agents, summary, tasks }: { agents?: AgentInfo[]; summary?: DashboardSummary; tasks?: TaskInfo[] }) {
   const byStatus = (status: AgentInfo['status']) => agents?.filter((agent) => agent.status === status).length ?? 0;
-  const rate = summary ? successRate(summary.tasks_completed, summary.tasks_failed) : null;
+  const rate = summary ? successRate(summary.tasksCompleted, summary.tasksFailed) : null;
   return (
     <ul className="kpi-strip">
       <li className="card kpi">
@@ -99,7 +99,7 @@ function KeyFigures({ agents, summary, tasks }: { agents?: AgentInfo[]; summary?
         <span className="kpi-label">Succeeded</span>
         <KpiValue>{summary ? (rate === null ? '—' : percent(rate)) : '…'}</KpiValue>
         <span className="kpi-note">
-          {summary && (rate === null ? 'No finished task yet' : `${count(summary.tasks_completed)} of ${count(summary.tasks_completed + summary.tasks_failed)} finished tasks`)}
+          {summary && (rate === null ? 'No finished task yet' : `${count(summary.tasksCompleted)} of ${count(summary.tasksCompleted + summary.tasksFailed)} finished tasks`)}
         </span>
         <Sparkline label={`Success rate of the last ${TASK_LIMIT} tasks, in groups of ten`} values={tasks ? successTrend(tasks) : []} max={100}
           format={(value) => percent(value / 100)} />
@@ -107,13 +107,13 @@ function KeyFigures({ agents, summary, tasks }: { agents?: AgentInfo[]; summary?
       </li>
       <li className="card kpi">
         <span className="kpi-label">Cost</span>
-        <KpiValue>{summary ? (summary.cost_usd_total === null ? 'Not priced' : usd(summary.cost_usd_total)) : '…'}</KpiValue>
-        <span className="kpi-note">{summary && `${compactCount(summary.tokens_total)} tokens over ${count(summary.tasks_total)} retained tasks`}</span>
+        <KpiValue>{summary ? (summary.costUsdTotal === null ? 'Not priced' : usd(summary.costUsdTotal)) : '…'}</KpiValue>
+        <span className="kpi-note">{summary && `${compactCount(summary.tokensTotal)} tokens over ${count(summary.tasksTotal)} retained tasks`}</span>
       </li>
       <li className="card kpi">
         <span className="kpi-label">Up for</span>
-        <span className="kpi-value">{summary ? duration(summary.uptime_seconds * 1_000) : '…'}</span>
-        <span className="kpi-note">{summary && `Version ${summary.orchestrator_version}, model ${summary.orchestrator_model}`}</span>
+        <span className="kpi-value">{summary ? duration(summary.uptimeSeconds * 1_000) : '…'}</span>
+        <span className="kpi-note">{summary && `Version ${summary.orchestratorVersion}, model ${summary.orchestratorModel}`}</span>
       </li>
     </ul>
   );
@@ -135,11 +135,11 @@ function LatestFailures({ tasks }: { tasks: UseQueryResult<TaskInfo[]> }) {
       {failures.length > 0 && (
         <ul className="choice-list">
           {failures.map((task) => (
-            <li key={task.task_id} className="choice failure">
+            <li key={task.taskId} className="choice failure">
               <div className="choice-text">
-                <button type="button" className="link choice-title" onClick={() => openTask(task.task_id)}>{task.description}</button>
-                <span className="muted">{task.agent_name} · {localDateTime(task.start_time)}</span>
-                {task.error_message && <span className="failure-message">{task.error_message}</span>}
+                <button type="button" className="link choice-title" onClick={() => openTask(task.taskId)}>{task.description}</button>
+                <span className="muted">{task.agentName} · {localDateTime(task.startTime)}</span>
+                {task.errorMessage && <span className="failure-message">{task.errorMessage}</span>}
               </div>
             </li>
           ))}
@@ -162,11 +162,11 @@ function KnowledgeSync() {
           {syncs.data.map((sync) => {
             const status = syncStatusAspect(sync.status);
             return (
-              <li key={`${sync.sync_type}:${sync.scope}`} className="choice">
+              <li key={`${sync.syncType}:${sync.scope}`} className="choice">
                 <div className="choice-text">
-                  <span className="choice-title">{sync.scope} <span className="muted">· {sync.sync_type}</span></span>
+                  <span className="choice-title">{sync.scope} <span className="muted">· {sync.syncType}</span></span>
                   <span className="muted">{sync.message}</span>
-                  <span className="muted">{count(sync.processed_count)} processed · updated {age(sync.updated_at, now)}</span>
+                  <span className="muted">{count(sync.processedCount)} processed · updated {age(sync.updatedAt, now)}</span>
                 </div>
                 <Aspect tone={status.tone}>{status.label}</Aspect>
                 {sync.stale && <Aspect tone="warning">Stale</Aspect>}

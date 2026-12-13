@@ -1,0 +1,90 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Native dialogs for questions that must block; they rise into place when opened, unless motion is reduced */
+@layer components {
+  .modal {
+    inline-size: min(34rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    padding: var(--space-5);
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-3);
+
+    & > * + * {
+      margin-block-start: var(--space-4);
+    }
+
+    &::backdrop {
+      background: var(--backdrop);
+      backdrop-filter: blur(2px);
+    }
+
+    /*
+     * A modal prompt is the dialog's whole content, so the dialog is its frame; the prompt keeps the padding, so the pointer anywhere
+     * on the dialog is on the prompt, and its fuse runs along the dialog's top edge
+     */
+    &:has(> .prompt) {
+      padding: 0;
+    }
+
+    & .prompt {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+      animation: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 160ms, translate 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
+
+      &::backdrop {
+        transition: opacity 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
+      }
+
+      @starting-style {
+        &[open] {
+          opacity: 0;
+          translate: 0 8px;
+        }
+
+        &[open]::backdrop {
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  .modal-wide {
+    inline-size: min(48rem, calc(100vw - 2rem));
+  }
+
+  /*
+   * The agent's screen behind a question about the step stays readable, and on a wide window in sight above the docked dialog;
+   * an accent edge and halo set the dialog apart from the page it floats over, which is dimmed only lightly
+   */
+  .modal-see-through {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-3), 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+
+    @media (width >= 48rem) {
+      margin-block: auto var(--space-4);
+      max-block-size: min(60dvh, calc(100dvh - 2rem));
+    }
+
+    &::backdrop {
+      background: color-mix(in srgb, var(--backdrop) 60%, transparent);
+      backdrop-filter: none;
+    }
+  }
+
+  .modal-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+}

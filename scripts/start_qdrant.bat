@@ -1,8 +1,14 @@
+@REM
+@REM Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+@REM SPDX-License-Identifier: AGPL-3.0-only
+@REM Full license text and warranty disclaimer: LICENSE in the repository root.
+@REM
+
 @echo off
 setlocal
 
 REM Starts the local Qdrant used by every local run (QDRANT_URL=http://localhost:6333, no API key).
-REM The image tag matches the deployed Qdrant (_QDRANT_IMAGE_TAG in cloudbuild.yaml); QDRANT_IMAGE_TAG overrides it.
+REM The image tag matches the deployed Qdrant (the version of qdrant-vector-db in deploy/manifest.yaml); QDRANT_IMAGE_TAG overrides it.
 REM The ports are published on 127.0.0.1 only, because the local instance runs without an API key.
 
 echo Checking Docker availability...

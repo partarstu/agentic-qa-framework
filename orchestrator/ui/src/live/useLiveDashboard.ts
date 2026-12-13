@@ -47,28 +47,28 @@ function createLiveController(queryClient: QueryClient, onState: (state: LiveSta
 
   return {
     onAgents(agents: AgentInfo[]) {
-      apply({ type: 'poll', tasks: agents.flatMap(({ id, running_tasks }) => running_tasks.map(({ task_id }) => ({ task_id, agent_id: id }))) }, ['tasks', 'summary']);
+      apply({ type: 'poll', tasks: agents.flatMap(({ id, runningTasks }) => runningTasks.map(({ taskId }) => ({ taskId, agentId: id }))) }, ['tasks', 'summary']);
     },
     onTasks(tasks: TaskInfo[]) {
-      apply({ type: 'reconcile', terminalTaskIds: tasks.filter(({ status }) => TERMINAL_STATUSES.has(status)).map(({ task_id }) => task_id) }, []);
+      apply({ type: 'reconcile', terminalTaskIds: tasks.filter(({ status }) => TERMINAL_STATUSES.has(status)).map(({ taskId }) => taskId) }, []);
     },
     onStreamEvent(name: StreamEventName, data: unknown) {
       switch (name) {
         case 'snapshot':
           snapshots += 1;
-          apply({ type: 'snapshot', tasks: (data as SnapshotPayload).running_tasks }, []);
+          apply({ type: 'snapshot', tasks: (data as SnapshotPayload).runningTasks }, []);
           if (snapshots > 1) {
             invalidator.invalidate('all');
           }
           break;
-        case 'agent_activity': {
-          const { task_id, agent_id, text } = data as AgentActivityPayload;
-          apply({ type: 'activity', task_id, agent_id, text, receivedAt: Date.now() }, ['tasks', 'summary', 'agents']);
+        case 'agentActivity': {
+          const { taskId, agentId, text } = data as AgentActivityPayload;
+          apply({ type: 'activity', taskId, agentId, text, receivedAt: Date.now() }, ['tasks', 'summary', 'agents']);
           break;
         }
-        case 'task_done': {
-          const { task_id, status } = data as TaskDonePayload;
-          apply({ type: 'done', task_id, status }, []);
+        case 'taskDone': {
+          const { taskId, status } = data as TaskDonePayload;
+          apply({ type: 'done', taskId, status }, []);
           break;
         }
         case 'gap':
@@ -99,7 +99,7 @@ export function useLiveDashboard(agents: AgentInfo[] | undefined) {
     }
   }, [controller, agents]);
 
-  // Polled terminal tasks end what a lost task_done left running
+  // Polled terminal tasks end what a lost taskDone left running
   useEffect(() => queryClient.getQueryCache().subscribe((event) => {
     if (event.type === 'updated' && event.action.type === 'success' && event.query.queryKey[0] === QUERY_KEYS.tasks[0]) {
       controller.onTasks(event.query.state.data as TaskInfo[]);

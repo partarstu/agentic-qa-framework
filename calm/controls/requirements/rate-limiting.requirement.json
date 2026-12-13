@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quaia.finos.calm/controls/rate-limiting.requirement.json",
+  "title": "Rate Limiting Requirement",
+  "description": "Requires that an endpoint bounds the requests of one client in a time window.",
+  "allOf": [
+    { "$ref": "https://calm.finos.org/release/1.2/meta/control-requirement.json" }
+  ],
+  "properties": {
+    "rate-limit": {
+      "type": "string",
+      "description": "The bound and its window, e.g. 5/minute per client IP."
+    },
+    "enforced": {
+      "type": "boolean",
+      "description": "Whether requests beyond the bound are refused."
+    }
+  },
+  "required": ["rate-limit", "enforced"]
+}

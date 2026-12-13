@@ -32,7 +32,7 @@ describe('LogsView', () => {
   beforeEach(() => {
     FakeEventSource.install();
     clearStreamToken();
-    logs = [logEntry({ id: 'orchestrator-1', task_id: null, logger: 'orchestrator.main', message: 'Started', timestamp: '2026-10-16T10:00:00' })];
+    logs = [logEntry({ id: 'orchestrator-1', taskId: null, logger: 'orchestrator.main', message: 'Started', timestamp: '2026-10-16T10:00:00' })];
     tasks = [task()];
     network = stubRoutes(({ path }) => {
       switch (path) {
@@ -79,12 +79,12 @@ describe('LogsView', () => {
     const { rerender } = renderView(<LogsView source={AGENT} onSource={vi.fn()} />);
     await waitFor(() => expect(FakeEventSource.instances).toHaveLength(1));
     const stream = FakeEventSource.latest();
-    expect(stream.url).toBe('/api/dashboard/agents/requirements/stream?stream_token=token');
+    expect(stream.url).toBe('/api/dashboard/agents/requirements/stream?streamToken=token');
 
     act(() => stream.open());
-    const newestPage = { limit: '100', offset: '0', agent_id: 'requirements' };
+    const newestPage = { limit: '100', offset: '0', agentId: 'requirements' };
     await waitFor(() => expect(logRequests()).toEqual([newestPage, newestPage]));
-    act(() => stream.emit('log_batch', { task_id: 'task-1', entries: [logEntry({ message: 'Reading the story' })] }));
+    act(() => stream.emit('logBatch', { taskId: 'task-1', entries: [logEntry({ message: 'Reading the story' })] }));
     expect(shownLines()).toEqual(['Reading the story']);
     expect(await screen.findByText('[Review story QA-7]')).toBeTruthy();
 
@@ -111,14 +111,14 @@ describe('LogsView', () => {
     renderView(<LogsView source={{ kind: 'task', taskId: 'task-7', agentId: 'requirements' }} onSource={vi.fn()} />);
 
     expect(await screen.findByText(/Started/)).toBeTruthy();
-    expect(logRequests()).toEqual([{ limit: '100', offset: '0', task_id: 'task-7' }]);
+    expect(logRequests()).toEqual([{ limit: '100', offset: '0', taskId: 'task-7' }]);
     expect(FakeEventSource.instances).toHaveLength(0);
     expect(screen.getByText('The task has ended, so its log is complete.')).toBeTruthy();
   });
 
   it('follows a running task source over its agent stream', async () => {
     renderView(<LogsView source={{ kind: 'task', taskId: 'task-7', agentId: 'requirements' }} onSource={vi.fn()} />, {
-      live: { ...INITIAL_LIVE_STATE, running: { 'task-7': { task_id: 'task-7', agent_id: 'requirements', current_activity: null } } },
+      live: { ...INITIAL_LIVE_STATE, running: { 'task-7': { taskId: 'task-7', agentId: 'requirements', currentActivity: null } } },
     });
 
     await waitFor(() => expect(FakeEventSource.instances).toHaveLength(1));
@@ -126,7 +126,7 @@ describe('LogsView', () => {
   });
 
   it('names a task source after the task and keeps it among the choices', async () => {
-    tasks = [task({ task_id: 'task-7', description: 'Run TC-7' })];
+    tasks = [task({ taskId: 'task-7', description: 'Run TC-7' })];
     renderView(<LogsView source={{ kind: 'task', taskId: 'task-7', agentId: 'requirements' }} onSource={vi.fn()} />);
 
     const select = await screen.findByRole<HTMLSelectElement>('combobox', { name: 'Source' });

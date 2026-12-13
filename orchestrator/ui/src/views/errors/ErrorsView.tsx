@@ -13,26 +13,24 @@ import './errors.css';
 
 interface ErrorGroup {
   key: string;
-  module: string;
   agent: string;
   errors: ErrorInfo[];
 }
 
-/** The errors grouped by module and agent, the group of the newest error first, keeping the order of the list within a group. */
+/** The errors grouped by agent, the group of the newest error first, keeping the order of the list within a group. */
 export function groupErrors(errors: ErrorInfo[], agentName: (agentId: string) => string): ErrorGroup[] {
   const groups = new Map<string, ErrorGroup>();
   for (const error of errors.toSorted((first, second) => second.timestamp.localeCompare(first.timestamp))) {
-    const module = error.module ?? 'Unknown module';
-    const agent = error.agent_id === null ? 'Orchestrator' : agentName(error.agent_id);
-    const key = JSON.stringify([module, error.agent_id]);
-    const group = groups.get(key) ?? { key, module, agent, errors: [] };
+    const agent = error.agentId === null ? 'Orchestrator' : agentName(error.agentId);
+    const key = JSON.stringify(error.agentId);
+    const group = groups.get(key) ?? { key, agent, errors: [] };
     group.errors.push(error);
     groups.set(key, group);
   }
   return [...groups.values()];
 }
 
-/** The latest errors, the buffer's size, grouped by module and agent, each with its traceback and its task where that is loaded. */
+/** The latest errors, the buffer's size, grouped by agent, each with its traceback and its task where that is loaded. */
 export function ErrorsView() {
   const errors = useErrors();
   const tasks = useTasks();
@@ -51,12 +49,12 @@ export function ErrorsView() {
       {groups.map((group) => (
         <section key={group.key} className="card error-group">
           <h3>
-            {group.module} <span className="muted">· {group.agent}</span>
+            {group.agent}
             <span className="tag">{group.errors.length === 1 ? '1 error' : `${group.errors.length} errors`}</span>
           </h3>
           <ul className="error-list">
             {group.errors.map((error) => (
-              <ErrorItem key={error.error_id} error={error} taskLoaded={tasks.data ? tasks.data.some(({ task_id }) => task_id === error.task_id) : null} />
+              <ErrorItem key={error.errorId} error={error} taskLoaded={tasks.data ? tasks.data.some(({ taskId }) => taskId === error.taskId) : null} />
             ))}
           </ul>
         </section>
@@ -68,7 +66,7 @@ export function ErrorsView() {
 /** `taskLoaded` is null while the task list loads. */
 function ErrorItem({ error, taskLoaded }: { error: ErrorInfo; taskLoaded: boolean | null }) {
   const { openTask } = useNavigation();
-  const taskId = error.task_id;
+  const taskId = error.taskId;
   return (
     <li className="error-item">
       <p className="error-meta">
@@ -77,10 +75,10 @@ function ErrorItem({ error, taskLoaded }: { error: ErrorInfo; taskLoaded: boolea
         {taskId !== null && taskLoaded === false && <span>Not among the last {TASK_LIMIT} tasks</span>}
       </p>
       <p className="error-message">{error.message}</p>
-      {error.traceback_snippet && (
+      {error.tracebackSnippet && (
         <details>
           <summary><ChevronRight size={16} className="disclosure" />Traceback</summary>
-          <pre className="error-traceback">{error.traceback_snippet}</pre>
+          <pre className="error-traceback">{error.tracebackSnippet}</pre>
         </details>
       )}
     </li>

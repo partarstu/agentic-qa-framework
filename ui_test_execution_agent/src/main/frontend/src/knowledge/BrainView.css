@@ -1,0 +1,29 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+/* Brain: the one place the panel glows, on a dark backdrop in either theme so only the running chain blooms */
+@layer components {
+  .brain {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .brain-running {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .brain-canvas {
+    position: relative;
+    /* As tall as the window leaves below the view's head and toolbar, so the whole graph is in sight without scrolling */
+    block-size: clamp(20rem, calc(100dvh - 28.5rem), 46rem);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: #0E131B;
+    cursor: grab;
+  }
+}

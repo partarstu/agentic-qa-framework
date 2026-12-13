@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- False positives of the OWASP dependency check (the dependency-check job of .github/workflows/build.yml); each entry says why it does not apply. -->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
+    <suppress>
+        <notes><![CDATA[
+        The bytedeco wrapper's own version (1.5.13) is matched as an OpenCV version; the wrapper bundles OpenCV 4.13.0, which none of the
+        matched CVEs (OpenCV 3.x and older) affects.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/org\.bytedeco/opencv@.*$</packageUrl>
+        <cpe>cpe:/a:opencv:opencv</cpe>
+    </suppress>
+    <suppress>
+        <notes><![CDATA[
+        CVE-2026-33166 and the other allure_report CVEs affect the Allure Report generator (allure2), not the allure-java-commons and
+        allure-model libraries that write the results; the orchestrator image ships the generator at a fixed version.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:maven/io\.qameta\.allure/allure-(java-commons|model)@.*$</packageUrl>
+        <cpe>cpe:/a:qameta:allure_report</cpe>
+    </suppress>
+</suppressions>

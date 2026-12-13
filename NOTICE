@@ -1,7 +1,10 @@
-QuAIA - an open-source framework for intelligent automation of the software testing life cycle
+AI-Powered Test Execution Agents
 Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+A copyright year range in this project's notices (e.g. 2025-2026) means that every year in the range, inclusive, is a copyrightable year.
 
-This product is licensed under the GNU Affero General Public License, Version 3.0 only (AGPL-3.0-only). See the LICENSE file for the full license text, or visit <https://www.gnu.org/licenses/agpl-3.0.html>.
+This product is licensed under the GNU Affero General Public License,
+Version 3.0 only (AGPL-3.0-only). See the LICENSE file for the full license text,
+or visit <https://www.gnu.org/licenses/agpl-3.0.html>.
 
 Source code for this work is available at:
     https://github.com/partarstu/agentic-qa-framework
@@ -10,203 +13,235 @@ Source code for this work is available at:
 THIRD-PARTY ATTRIBUTIONS
 ================================================================================
 
-This project depends on, bundles, or redistributes the following third-party components. Each component is provided under its own license; the canonical license texts and upstream NOTICE files are obtainable from each component's project page listed below.
+This project depends on, bundles, or redistributes the following third-party
+components. Each component is provided under its own license; the canonical
+license texts and upstream NOTICE files are obtainable from each component's
+project page listed below.
 
-Direct runtime dependencies (pyproject.toml, including the service-specific extras) and the packages bundled into the orchestrator UI are listed in full. Transitive Python dependencies under permissive licenses (Apache-2.0, MIT, BSD, ISC, PSF) ship their own license files inside their distributions and are not listed individually; every transitive dependency under any other license, and every weak-copyleft library bundled inside a dependency, is listed.
+Direct runtime dependencies and the packages bundled into the UI agent's operator panel are listed in full. Transitive Java dependencies under permissive licenses (Apache-2.0, MIT, BSD, ISC) ship their own license and notice files inside their artifacts and are not listed individually; every transitive dependency under any other license is listed.
 
 --------------------------------------------------------------------------------
 Apache License, Version 2.0  -  <https://www.apache.org/licenses/LICENSE-2.0>
 --------------------------------------------------------------------------------
 
-  * A2A Python SDK
-    a2a-sdk
-    https://github.com/a2aproject/a2a-python
+  * Avaje Inject
+    io.avaje:avaje-inject, avaje-inject-generator
+    https://avaje.io/inject/
 
-  * Allure Python Commons
-    allure-python-commons
-    https://github.com/allure-framework/allure-python
+  * LangChain4j family
+    dev.langchain4j:langchain4j, langchain4j-core, langchain4j-open-ai,
+    langchain4j-vertex-ai-gemini, langchain4j-vertex-ai-anthropic,
+    langchain4j-google-ai-gemini, langchain4j-anthropic, langchain4j-http-client-jdk
+    https://github.com/langchain4j/langchain4j
 
-  * Google Cloud client libraries
-    google-cloud-logging, google-cloud-run
-    https://github.com/googleapis/google-cloud-python
+  * Neo4j Java Driver
+    org.neo4j.driver:neo4j-java-driver
+    https://github.com/neo4j/neo4j-java-driver
 
-  * Requests
-    requests
-    https://github.com/psf/requests
+  * A2A Java SDK
+    org.a2aproject.sdk:a2a-java-sdk-server-common, a2a-java-sdk-transport-jsonrpc, a2a-java-sdk-jsonrpc-common, a2a-java-sdk-spec-grpc
+    https://github.com/a2aproject/a2a-java
 
-  * Qdrant Python client
-    qdrant-client
-    https://github.com/qdrant/qdrant-client
+  * Javalin and its SSL plugin
+    io.javalin:javalin, io.javalin.community.ssl:javalin-ssl
+    https://javalin.io/
 
-  * bcrypt
-    bcrypt
-    https://github.com/pyca/bcrypt
+  * Eclipse Jetty (dual-licensed EPL-2.0 OR Apache-2.0, used under Apache-2.0)
+    org.eclipse.jetty.websocket:jetty-websocket-jetty-api, org.eclipse.jetty.ee10.websocket:jetty-ee10-websocket-jetty-server, org.eclipse.jetty.http2:jetty-http2-server, org.eclipse.jetty:jetty-alpn-java-server, and the Jetty modules they depend on
+    https://jetty.org/
 
-  * OpenTelemetry Python
-    opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http
-    https://github.com/open-telemetry/opentelemetry-python
+  * Ayza (TLS configuration used by the Javalin SSL plugin)
+    io.github.hakky54:ayza, ayza-for-pem, ayza-for-jetty, sude, laleler, desidero
+    https://github.com/Hakky54/ayza
 
-  * Tenacity
-    tenacity
-    https://github.com/jd/tenacity
+  * Jackson (databind, JSR-310 datatype)
+    com.fasterxml.jackson.core:jackson-databind,
+    com.fasterxml.jackson.datatype:jackson-datatype-jsr310
+    https://github.com/FasterXML/jackson
 
-  * python-dateutil (Apache-2.0 AND BSD-3-Clause: all of its code is under the BSD 3-Clause License, and contributions since 2017-12-01 also under Apache-2.0)
-    python-dateutil
-    https://github.com/dateutil/dateutil
+  * Google Guava
+    com.google.guava:guava
+    https://github.com/google/guava
 
-  * Hugging Face libraries (embedding and prompt-guard services)
-    huggingface-hub, transformers
-    https://github.com/huggingface
+  * Apache Commons (Math3, Text)
+    org.apache.commons:commons-math3, commons-text
+    https://commons.apache.org/
 
-  * Sentence Transformers (embedding service)
-    sentence-transformers
-    https://www.sbert.net/
+  * Apache HttpComponents
+    org.apache.httpcomponents:httpclient, httpcore
+    https://hc.apache.org/
 
-  * RapidOCR, with its packaged PP-OCR models (RAG sync)
-    rapidocr
-    https://github.com/RapidAI/RapidOCR
+  * OpenTelemetry Java
+    io.opentelemetry:opentelemetry-api, opentelemetry-sdk, opentelemetry-sdk-metrics, opentelemetry-sdk-extension-autoconfigure, opentelemetry-exporter-otlp
+    https://github.com/open-telemetry/opentelemetry-java
 
-  * pypdfium2 and PDFium (dual-licensed Apache-2.0 OR BSD-3-Clause, used under Apache-2.0; RAG sync). The wheel bundles PDFium's third-party libraries (FreeType, ICU, Little CMS, libjpeg-turbo, OpenJPEG, libpng, libtiff, Abseil, AGG, fast_float, LLVM libc) under their own permissive licenses, whose texts ship in the wheel's BUILD_LICENSES directory
-    pypdfium2
-    https://github.com/pypdfium2-team/pypdfium2
+  * Logstash Logback Encoder (dual-licensed Apache-2.0 OR MIT, used under Apache-2.0)
+    net.logstash.logback:logstash-logback-encoder
+    https://github.com/logfellow/logstash-logback-encoder
 
-  * DOMPurify (dual-licensed MPL-2.0 OR Apache-2.0, used under Apache-2.0; bundled unmodified into the orchestrator UI)
-    npm: dompurify
-    https://github.com/cure53/DOMPurify
+  * JetBrains Java Annotations
+    org.jetbrains:annotations
+    https://github.com/JetBrains/java-annotations
+
+  * REST Assured
+    io.rest-assured:rest-assured, json-schema-validator
+    https://rest-assured.io/
+
+  * java-json-tools (dual-licensed Apache-2.0 OR LGPL-3.0-or-later, used under Apache-2.0; transitive through REST Assured's json-schema-validator)
+    com.github.java-json-tools:json-schema-validator, json-schema-core, json-patch, jackson-coreutils, jackson-coreutils-equivalence, msg-simple, btf, uri-template
+    https://github.com/java-json-tools
+
+  * Swagger Parser
+    io.swagger.parser.v3:swagger-parser-core
+    https://github.com/swagger-api/swagger-parser
+
+  * OpenCSV
+    com.opencsv:opencsv
+    https://opencsv.sourceforge.net/
+
+  * Atlassian OpenAPI Request Validator
+    com.atlassian.oai:openapi-request-validator-core
+    https://bitbucket.org/atlassian/swagger-request-validator/
+
+  * Bytedeco JavaCPP, JavaCV and the JavaCPP Presets (dual-licensed Apache-2.0 OR GPL-2.0-or-later with the Classpath Exception, used under Apache-2.0)
+    org.bytedeco:javacpp, javacv, opencv, openblas, ffmpeg, and the Java-only presets javacv depends on (artoolkitplus, flycapture, leptonica, libdc1394, libfreenect, libfreenect2, librealsense, librealsense2, tesseract, videoinput); native binaries are included only for OpenCV, OpenBLAS and FFmpeg
+    https://github.com/bytedeco/javacv
+
+  * Java Native Access (dual-licensed Apache-2.0 OR LGPL-2.1-or-later, used under Apache-2.0)
+    net.java.dev.jna:jna
+    https://github.com/java-native-access/jna
+
+  * AssertJ Core
+    org.assertj:assertj-core
+    https://assertj.github.io/doc/
 
 --------------------------------------------------------------------------------
 MIT License  -  <https://opensource.org/licenses/MIT>
 --------------------------------------------------------------------------------
 
-  * Pydantic AI
-    pydantic-ai-slim, pydantic-ai-harness
-    https://github.com/pydantic/pydantic-ai, https://github.com/pydantic/pydantic-ai-harness
+  * SLF4J API
+    org.slf4j:slf4j-api
+    https://www.slf4j.org/
 
-  * FastAPI
-    fastapi
-    https://github.com/fastapi/fastapi
+  * React and React DOM (bundled into the UI agent's operator panel)
+    npm: react, react-dom
+    https://react.dev/
 
-  * Gunicorn
-    gunicorn
-    https://github.com/benoitc/gunicorn
+  * Bouncy Castle (Bouncy Castle Licence, an MIT-style licence)
+    org.bouncycastle:bcpkix-jdk18on, bcutil-jdk18on, bcprov-jdk18on
+    https://www.bouncycastle.org/licence.html
 
-  * PyJWT
-    PyJWT
-    https://github.com/jpadilla/pyjwt
+  * three.js and three-forcegraph (bundled into the UI agent's operator panel)
+    npm: three, three-forcegraph
+    https://threejs.org/
 
-  * PyYAML
-    PyYAML
-    https://github.com/yaml/pyyaml
-
-  * einops (embedding service)
-    einops
-    https://github.com/arogozhnikov/einops
-
-  * ONNX Runtime (RAG sync)
-    onnxruntime
-    https://github.com/microsoft/onnxruntime
-
-  * python-docx, python-pptx and openpyxl (RAG sync)
-    python-docx, python-pptx, openpyxl
-    https://github.com/python-openxml/python-docx, https://github.com/scanny/python-pptx, https://foss.heptapod.net/openpyxl/openpyxl
-
-  * Pillow (MIT-CMU licence, RAG sync)
-    pillow
-    https://github.com/python-pillow/Pillow
-
-  * React, React DOM and TanStack Query (bundled into the orchestrator UI)
-    npm: react, react-dom, scheduler, @tanstack/react-query, @tanstack/query-core
-    https://react.dev/, https://github.com/TanStack/query
-
-  * Axios and its dependencies (bundled into the orchestrator UI)
-    npm: axios, follow-redirects, form-data, proxy-from-env, https-proxy-agent, agent-base, debug, ms, asynckit, combined-stream, delayed-stream, mime-types, mime-db, call-bind-apply-helpers, dunder-proto, es-define-property, es-errors, es-object-atoms, es-set-tostringtag, function-bind, get-intrinsic, get-proto, gopd, has-symbols, has-tostringtag, hasown, math-intrinsics, @types/trusted-types
-    https://github.com/axios/axios
-
-  * Tailwind CSS (its generated stylesheet is bundled into the orchestrator UI)
-    npm: tailwindcss
-    https://github.com/tailwindlabs/tailwindcss
+  * Other packages bundled into the UI agent's operator panel as dependencies of the ones above
+    npm: scheduler, d3-binarytree, d3-force-3d, d3-octree, accessor-fn, data-bind-mapper, kapsule, tinycolor2, ngraph.merge, lodash-es
+    https://www.npmjs.com/ (each package's page links its source repository)
 
 --------------------------------------------------------------------------------
 BSD 3-Clause License  -  <https://opensource.org/licenses/BSD-3-Clause>
 --------------------------------------------------------------------------------
 
-  * HTTPX and httpx2
-    httpx, httpx2
-    https://github.com/encode/httpx, https://github.com/pydantic/httpx2
+  * Google Auth Library for Java
+    com.google.auth:google-auth-library-oauth2-http
+    https://github.com/googleapis/google-auth-library-java
 
-  * python-dotenv
-    python-dotenv
-    https://github.com/theskumar/python-dotenv
-
-  * uvicorn-worker
-    uvicorn-worker
-    https://github.com/Kludex/uvicorn-worker
-
-  * sse-starlette
-    sse-starlette
-    https://github.com/sysid/sse-starlette
-
-  * PyTorch (BSD-3-Clause, with bundled components under Apache-2.0, BSD-2-Clause, BSL-1.0 and MIT; prompt-guard service)
-    torch
-    https://github.com/pytorch/pytorch
-
---------------------------------------------------------------------------------
-BSD 2-Clause License  -  <https://opensource.org/licenses/BSD-2-Clause>
---------------------------------------------------------------------------------
-
-  * Jira Python library
-    jira
-    https://github.com/pycontribs/jira
+  * ngraph (bundled into the UI agent's operator panel as a dependency of three-forcegraph)
+    npm: ngraph.graph, ngraph.forcelayout, ngraph.events, ngraph.random
+    https://github.com/anvaka/ngraph
 
 --------------------------------------------------------------------------------
 ISC License  -  <https://opensource.org/licenses/ISC>
 --------------------------------------------------------------------------------
 
-  * Lucide React (bundled into the orchestrator UI)
+  * D3 modules (bundled into the UI agent's operator panel as dependencies of three-forcegraph)
+    npm: d3-array, d3-color, d3-dispatch, d3-format, d3-interpolate, d3-quadtree, d3-scale, d3-scale-chromatic, d3-time, d3-time-format, d3-timer, internmap
+    https://d3js.org/
+
+  * Lucide icons (bundled into the UI agent's operator panel; the icons derived from Feather are under the MIT License, Copyright (c) 2013-present Cole Bemis)
     npm: lucide-react
-    https://github.com/lucide-icons/lucide
+    https://lucide.dev/
+
+--------------------------------------------------------------------------------
+SIL Open Font License, Version 1.1  -  <https://openfontlicense.org/>
+--------------------------------------------------------------------------------
+
+  * Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (fonts bundled unmodified into the UI agent's operator panel)
+    npm: @fontsource-variable/atkinson-hyperlegible-next, @fontsource-variable/atkinson-hyperlegible-mono
+    https://github.com/googlefonts/atkinson-hyperlegible-next
 
 --------------------------------------------------------------------------------
 Mozilla Public License, Version 2.0  -  <https://www.mozilla.org/MPL/2.0/>
 --------------------------------------------------------------------------------
 
-  * certifi (used unmodified, transitive through Requests and HTTPX)
-    certifi
-    Source code: https://github.com/certifi/python-certifi
+  * noVNC 1.7.0 (bundled unmodified into the UI agent's operator panel)
+    npm: @novnc/novnc
+    Source code: https://github.com/novnc/noVNC/tree/v1.7.0
+
+  * Mozilla Rhino 1.7.7.2 (used unmodified, transitive through REST Assured's json-schema-validator)
+    org.mozilla:rhino
+    Source code: https://github.com/mozilla/rhino
 
 --------------------------------------------------------------------------------
-GNU Lesser General Public License (libraries bundled inside a dependency)
+Eclipse Public License 2.0 OR GNU General Public License 2.0 with the Classpath Exception, used here under EPL-2.0  -  <https://www.eclipse.org/legal/epl-2.0/>
 --------------------------------------------------------------------------------
 
-  * opencv-python (Apache-2.0; transitive through RapidOCR in the RAG sync service) ships shared libraries under the LGPL inside its wheel: FFmpeg (LGPL-2.1) in all packages and Qt 5 (LGPL-3.0) in its Linux and macOS packages. They are loaded dynamically, used unmodified and replaceable; their license texts ship in the wheel's LICENSE-3RD-PARTY.txt
-    https://github.com/opencv/opencv-python
+  * Jakarta EE APIs (used unmodified, transitive through Jetty and the A2A Java SDK)
+    jakarta.annotation:jakarta.annotation-api, jakarta.el:jakarta.el-api, jakarta.interceptor:jakarta.interceptor-api, jakarta.servlet:jakarta.servlet-api, jakarta.transaction:jakarta.transaction-api
+    https://jakarta.ee/
 
 --------------------------------------------------------------------------------
-Software installed into the Docker images at build time
+Common Development and Distribution License 1.1 OR GNU General Public License 2.0 with the Classpath Exception, used here under CDDL-1.1  -  <https://spdx.org/licenses/CDDL-1.1.html>
 --------------------------------------------------------------------------------
 
-The Dockerfiles install the following software from its publishers while an image is built. It runs as separate programs, and whoever builds an image obtains it directly from its publisher under the publisher's terms.
-
-  * Python 3.14 slim base image (Debian trixie)  -  Python Software Foundation License; Debian packages under their own licenses
-    https://hub.docker.com/_/python
-  * uv (mounted only while the base image installs its dependencies, not part of any image)  -  dual-licensed Apache-2.0 OR MIT
-    https://github.com/astral-sh/uv
-  * Eclipse Temurin 25 (orchestrator image: a Java runtime reduced with jlink to the modules Allure needs)  -  GNU GPL 2.0 with the Classpath Exception
-    https://openjdk.org/legal/gplv2+ce.html
-  * Allure Commandline 2.34.1 (orchestrator image)  -  Apache License 2.0
-    https://github.com/allure-framework/allure2
-  * LibreOffice Writer, Impress and Calc (RAG sync image, used for office-to-PDF conversion)  -  Mozilla Public License 2.0
-    https://www.libreoffice.org/about-us/licenses/
-  * Fonts in the RAG sync image  -  Carlito, Liberation and Noto under the SIL Open Font License 1.1, Caladea under the Apache License 2.0
-    https://openfontlicense.org/
-  * Node.js (build stage of the orchestrator image only, not part of the final image)  -  MIT License
-    https://nodejs.org/
+  * Java EE APIs (used unmodified; javax.annotation-api is transitive through LangChain4j's Vertex AI Gemini client, mailapi through REST Assured's json-schema-validator)
+    javax.annotation:javax.annotation-api, com.sun.mail:mailapi
+    https://javaee.github.io/
 
 --------------------------------------------------------------------------------
-AI models (downloaded at runtime, not redistributed by this project)
+Eclipse Public License 2.0 OR GNU Lesser General Public License 2.1, used here under EPL-2.0
+  <https://www.eclipse.org/legal/epl-2.0/>
+  <https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html>
 --------------------------------------------------------------------------------
 
-  * google/embeddinggemma-2 (embedding service)  -  Apache License 2.0  -  https://huggingface.co/google/embeddinggemma-2
-  * ProtectAI/deberta-v3-base-prompt-injection-v2 (prompt-guard service)  -  Apache License 2.0  -  https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2
+  * Logback (used unmodified)
+    ch.qos.logback:logback-classic, logback-core
+    https://logback.qos.ch/
+
+--------------------------------------------------------------------------------
+Bundled native libraries (distributed via Bytedeco artifacts)
+--------------------------------------------------------------------------------
+
+The Bytedeco artifacts above ship pre-built native binaries of the following
+upstream projects. Their compiled binaries remain subject to the licenses of
+the original projects:
+
+  * OpenCV  -  Apache License 2.0  -  https://opencv.org/
+  * OpenBLAS  -  BSD 3-Clause License  -  https://www.openblas.net/
+  * FFmpeg  -  GNU LGPL v3: Bytedeco's default build, loaded dynamically and replaceable; the GPL-enabled "-gpl" builds are not used
+    https://ffmpeg.org/legal.html
+
+--------------------------------------------------------------------------------
+Software installed into the Docker images at build time (not redistributed by this project)
+--------------------------------------------------------------------------------
+
+The Dockerfiles download the following software from its publishers while an image is built. Whoever builds an image obtains this software directly from its publisher under the publisher's terms.
+
+  * Google Chrome (UI agent base image)  -  proprietary freeware under the Google Terms of Service and the Google Chrome Additional Terms of Service; the license is personal and forbids copying or distributing Chrome, so images that contain it must not be distributed to others, each user builds their own
+    https://www.google.com/chrome/terms/
+  * Ubuntu 26.04 packages (UI agent base image: Xfce, TigerVNC and the other packages it installs)  -  their own licenses, mostly GPL and LGPL, installed from the Ubuntu archive and run as separate programs
+    https://ubuntu.com/legal/open-source-licences
+  * Amazon Corretto  -  GNU GPL 2.0 with the Classpath Exception
+    https://aws.amazon.com/corretto/
+  * vLLM (Holo model-serving image)  -  Apache License 2.0
+    https://github.com/vllm-project/vllm
+
+--------------------------------------------------------------------------------
+AI models (downloaded by the deployer, not redistributed by this project)
+--------------------------------------------------------------------------------
+
+  * Hcompany/Holo-3.1 models  -  Apache License 2.0  -  https://huggingface.co/Hcompany
+  * ibm-granite/granite-embedding-97m-multilingual-r2 (fetched by the build into the images of the agents that read the knowledge graph)  -  Apache License 2.0  -  https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2
 
 ================================================================================

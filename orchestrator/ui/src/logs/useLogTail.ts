@@ -129,8 +129,8 @@ class Tail {
     }
   }
 
-  applyBatch({ task_id, entries }: LogBatchPayload) {
-    if (this.source.kind === 'task' && task_id !== this.source.taskId) {
+  applyBatch({ taskId, entries }: LogBatchPayload) {
+    if (this.source.kind === 'task' && taskId !== this.source.taskId) {
       return;
     }
     // The same exact match the server applies to a page
@@ -148,9 +148,9 @@ class Tail {
   }
 
   /** A finished task ends the tail of a task source; an agent's tail reloads, as an agent that streams no logs hands them over only when the task ends. */
-  onTaskDone({ task_id }: TaskDonePayload) {
+  onTaskDone({ taskId }: TaskDonePayload) {
     if (this.source.kind === 'task') {
-      if (task_id === this.source.taskId) {
+      if (taskId === this.source.taskId) {
         this.update({ taskDone: true });
       }
     } else {
@@ -206,11 +206,11 @@ export function useLogTail(source: LogSource, { follow, level }: Options) {
     // On every open, the first and each reconnect, so no line falls between the stream and the page
     onOpen: () => void tail.loadNewest(0),
     onEvent: (name, data) => {
-      if (name === 'log_batch') {
+      if (name === 'logBatch') {
         tail.applyBatch(data as LogBatchPayload);
       } else if (name === 'gap') {
         tail.markMissed();
-      } else if (name === 'task_done') {
+      } else if (name === 'taskDone') {
         tail.onTaskDone(data as TaskDonePayload);
       }
     },

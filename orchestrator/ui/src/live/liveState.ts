@@ -8,16 +8,16 @@ export const ACTIVITY_LIMIT = 200;
 export const SEEN_LIMIT = 1_000;
 
 export interface LiveTask {
-  task_id: string;
-  agent_id: string;
-  current_activity: string | null;
+  taskId: string;
+  agentId: string;
+  currentActivity: string | null;
 }
 
-/** An `agent_activity` event as received; events carry no time of their own, so `receivedAt` is when this page got it. */
+/** An `agentActivity` event as received; events carry no time of their own, so `receivedAt` is when this page got it. */
 export interface ActivityEntry {
   key: number;
-  task_id: string;
-  agent_id: string;
+  taskId: string;
+  agentId: string;
   text: string;
   receivedAt: number;
 }
@@ -36,9 +36,9 @@ export const INITIAL_LIVE_STATE: LiveState = { running: {}, activity: [], seen: 
 
 export type LiveEvent =
   | { type: 'snapshot'; tasks: RunningTaskSnapshot[] }
-  | { type: 'activity'; task_id: string; agent_id: string; text: string; receivedAt: number }
-  | { type: 'done'; task_id: string; status: TaskInfo['status'] }
-  | { type: 'poll'; tasks: Array<{ task_id: string; agent_id: string }> }
+  | { type: 'activity'; taskId: string; agentId: string; text: string; receivedAt: number }
+  | { type: 'done'; taskId: string; status: TaskInfo['status'] }
+  | { type: 'poll'; tasks: Array<{ taskId: string; agentId: string }> }
   | { type: 'reconcile'; terminalTaskIds: string[] };
 
 export interface LiveOutcome {
@@ -55,40 +55,40 @@ export function applyLiveEvent(state: LiveState, event: LiveEvent): LiveOutcome 
       return {
         state: {
           ...state,
-          running: Object.fromEntries(event.tasks.map(({ task_id, agent_id, current_activity }) => [task_id, { task_id, agent_id, current_activity }])),
-          seen: remember(state.seen, event.tasks.map(({ task_id }) => task_id)),
+          running: Object.fromEntries(event.tasks.map(({ taskId, agentId, currentActivity }) => [taskId, { taskId, agentId, currentActivity }])),
+          seen: remember(state.seen, event.tasks.map(({ taskId }) => taskId)),
           synced: true,
         },
         started: [],
         ended: [],
       };
     case 'activity': {
-      const { task_id, agent_id, text, receivedAt } = event;
-      const isNew = !state.seen.includes(task_id);
+      const { taskId, agentId, text, receivedAt } = event;
+      const isNew = !state.seen.includes(taskId);
       const previousKey = state.activity.at(-1)?.key ?? 0;
-      const activity = [...state.activity, { key: previousKey + 1, task_id, agent_id, text, receivedAt }].slice(-ACTIVITY_LIMIT);
+      const activity = [...state.activity, { key: previousKey + 1, taskId, agentId, text, receivedAt }].slice(-ACTIVITY_LIMIT);
       // A late event of a task that already finished never makes it run again
-      const running = isNew || task_id in state.running ? { ...state.running, [task_id]: { task_id, agent_id, current_activity: text } } : state.running;
-      return { state: { ...state, running, activity, seen: remember(state.seen, [task_id]) }, started: isNew ? [task_id] : [], ended: [] };
+      const running = isNew || taskId in state.running ? { ...state.running, [taskId]: { taskId, agentId, currentActivity: text } } : state.running;
+      return { state: { ...state, running, activity, seen: remember(state.seen, [taskId]) }, started: isNew ? [taskId] : [], ended: [] };
     }
     case 'done': {
-      const { [event.task_id]: _done, ...running } = state.running;
-      return { state: { ...state, running, seen: remember(state.seen, [event.task_id]) }, started: [], ended: [event.status] };
+      const { [event.taskId]: _done, ...running } = state.running;
+      return { state: { ...state, running, seen: remember(state.seen, [event.taskId]) }, started: [], ended: [event.status] };
     }
     case 'poll': {
-      const fresh = event.tasks.filter(({ task_id }) => !state.seen.includes(task_id));
+      const fresh = event.tasks.filter(({ taskId }) => !state.seen.includes(taskId));
       if (fresh.length === 0) {
         return unchanged;
       }
-      const seen = remember(state.seen, fresh.map(({ task_id }) => task_id));
+      const seen = remember(state.seen, fresh.map(({ taskId }) => taskId));
       if (!state.synced) {
         return { state: { ...state, seen }, started: [], ended: [] };
       }
       const running = { ...state.running };
-      for (const { task_id, agent_id } of fresh) {
-        running[task_id] = { task_id, agent_id, current_activity: null };
+      for (const { taskId, agentId } of fresh) {
+        running[taskId] = { taskId, agentId, currentActivity: null };
       }
-      return { state: { ...state, running, seen }, started: fresh.map(({ task_id }) => task_id), ended: [] };
+      return { state: { ...state, running, seen }, started: fresh.map(({ taskId }) => taskId), ended: [] };
     }
     case 'reconcile': {
       const finished = event.terminalTaskIds.filter((taskId) => taskId in state.running);

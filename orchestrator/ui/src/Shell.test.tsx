@@ -20,12 +20,12 @@ installDom();
 
 const AGENT: AgentInfo = {
   id: 'requirements', name: 'Requirements review', version: '1.2.0', description: '', url: 'http://requirements', status: 'AVAILABLE',
-  capabilities: null, running_tasks: [], task_capacity: 1, broken_reason: null, stuck_task_id: null,
+  capabilities: null, runningTasks: [], taskCapacity: 1, brokenReason: null, stuckTaskId: null,
 };
 
 const TASK: TaskInfo = {
-  task_id: 'task-1', agent_id: 'requirements', agent_name: 'Requirements review', description: 'Review story QA-7', status: 'COMPLETED',
-  start_time: '2026-10-16T10:00:00Z', end_time: '2026-10-16T10:01:00Z', duration_ms: 60_000, error_message: null, current_activity: null, token_usage: null,
+  taskId: 'task-1', agentId: 'requirements', agentName: 'Requirements review', description: 'Review story QA-7', status: 'COMPLETED',
+  startTime: '2026-10-16T10:00:00Z', endTime: '2026-10-16T10:01:00Z', durationMs: 60_000, errorMessage: null, currentActivity: null, tokenUsage: null,
 };
 
 const PATHS = {
@@ -56,7 +56,7 @@ describe('Shell', () => {
         case PATHS.agents:
           return [AGENT];
         case PATHS.summary:
-          return summary({ tasks_total: 12 });
+          return summary({ tasksTotal: 12 });
         case PATHS.tasks:
           return [TASK];
         case PATHS.discovery:

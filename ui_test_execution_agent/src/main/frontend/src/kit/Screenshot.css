@@ -1,0 +1,53 @@
+/**
+ * Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * Full license text and warranty disclaimer: LICENSE in the repository root.
+ */
+@layer components {
+  button.screenshot {
+    display: block;
+    justify-self: start;
+    min-block-size: 0;
+    max-inline-size: 100%;
+    padding: 0;
+    overflow: auto;
+    line-height: 0;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    cursor: zoom-in;
+
+    &:hover:not(:disabled) {
+      background: var(--raised);
+      border-color: var(--field-border);
+    }
+
+    & img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: 24rem;
+      object-fit: contain;
+    }
+  }
+
+  .screenshot-thumb img {
+    inline-size: 5rem;
+    block-size: 3.2rem;
+  }
+
+  .screenshot-card img {
+    max-inline-size: 14rem;
+    max-block-size: 8rem;
+  }
+
+  button.screenshot-zoomed {
+    cursor: zoom-out;
+
+    & img {
+      inline-size: auto;
+      block-size: auto;
+      max-inline-size: none;
+      max-block-size: none;
+    }
+  }
+}

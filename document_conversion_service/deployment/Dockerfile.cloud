@@ -1,0 +1,53 @@
+#
+# Copyright © 2025-2026 Taras Paruta (partarstu@gmail.com)
+# SPDX-License-Identifier: AGPL-3.0-only
+# Full license text and warranty disclaimer: LICENSE in the repository root.
+#
+
+# Ubuntu, unlike Amazon Linux, packages LibreOffice, which converts the office documents.
+FROM eclipse-temurin:27.0.1.1_4-jre-resolute
+
+ARG APP_DIR=/app
+ARG APP_LOG_DIR=${APP_DIR}/log
+ARG SOURCE_JAR_PATH=document_conversion_service/target/document-conversion-service-*.jar
+ARG DESTINATION_JAR_PATH=${APP_DIR}/app.jar
+
+# LibreOffice converts the office documents; the metric-compatible substitutes of the Microsoft fonts and Noto keep the page layout and
+# broad-Unicode text stable. curl serves the container health check.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    libreoffice-writer \
+    libreoffice-impress \
+    libreoffice-calc \
+    fonts-crosextra-carlito \
+    fonts-crosextra-caladea \
+    fonts-liberation \
+    fonts-noto-core \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p ${APP_DIR} ${APP_LOG_DIR}
+
+RUN groupadd -r appgroup && useradd -r -m -g appgroup appuser
+
+COPY ${SOURCE_JAR_PATH} ${DESTINATION_JAR_PATH}
+
+RUN chown -R appuser:appgroup ${APP_DIR}
+
+USER appuser
+
+WORKDIR ${APP_DIR}
+
+ENV APP_JAR_PATH=${DESTINATION_JAR_PATH}
+ENV LOG_DIR=${APP_LOG_DIR}
+ENV DEPLOYMENT_ENV="cloud"
+ENV TZ="Europe/Vienna"
+
+# The service reads AGENT_HOST and PORT through AgentConfig.
+ENV AGENT_HOST="0.0.0.0"
+ENV PORT="8080"
+
+EXPOSE 8080
+
+# Dependencies still call the deprecated sun.misc.Unsafe memory-access methods, which JDK 27 otherwise warns about (JEP 498).
+ENTRYPOINT ["java", "--sun-misc-unsafe-memory-access=allow", "-jar", "/app/app.jar"]

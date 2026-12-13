@@ -1,0 +1,212 @@
+{
+  "recorded_from": "agentic_qa_framework-rag_sync_local (sha256:5a7505673be6) of the baseline checkout",
+  "stack": "the Python smoke stack's mocks, as seeded",
+  "cases": [
+    {
+      "name": "usage error: no source",
+      "before": null,
+      "arguments": [],
+      "exit_code": 2,
+      "stderr_first_line": "usage: python -m rag_sync.cli [-h] {jira,sharepoint,test_cases,confluence} ...",
+      "outcome": null
+    },
+    {
+      "name": "usage error: a required option is missing",
+      "before": null,
+      "arguments": [
+        "jira"
+      ],
+      "exit_code": 2,
+      "stderr_first_line": "usage: python -m rag_sync.cli jira [-h] --project-key PROJECT_KEY",
+      "outcome": null
+    },
+    {
+      "name": "usage error: an unknown option",
+      "before": null,
+      "arguments": [
+        "jira",
+        "--project-key",
+        "HARNESS",
+        "--unknown"
+      ],
+      "exit_code": 2,
+      "stderr_first_line": "usage: python -m rag_sync.cli [-h] {jira,sharepoint,test_cases,confluence} ...",
+      "outcome": null
+    },
+    {
+      "name": "jira completed",
+      "before": null,
+      "arguments": [
+        "jira",
+        "--project-key",
+        "HARNESS"
+      ],
+      "exit_code": 0,
+      "stderr_first_line": "",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "jira:HARNESS",
+        "syncType": "jira",
+        "status": "completed",
+        "message": "Sync completed.",
+        "processedCount": 2
+      }
+    },
+    {
+      "name": "test cases completed",
+      "before": null,
+      "arguments": [
+        "test_cases",
+        "--project-key",
+        "HARNESS"
+      ],
+      "exit_code": 0,
+      "stderr_first_line": "",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "test_cases:HARNESS",
+        "syncType": "test_cases",
+        "status": "completed",
+        "message": "Sync completed.",
+        "processedCount": 2
+      }
+    },
+    {
+      "name": "confluence completed",
+      "before": null,
+      "arguments": [
+        "confluence",
+        "--space-key",
+        "HARNESSDOC"
+      ],
+      "exit_code": 0,
+      "stderr_first_line": "",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "confluence:HARNESSDOC",
+        "syncType": "confluence",
+        "status": "completed",
+        "message": "Sync completed.",
+        "processedCount": 3
+      }
+    },
+    {
+      "name": "confluence unchanged",
+      "before": null,
+      "arguments": [
+        "confluence",
+        "--space-key",
+        "HARNESSDOC"
+      ],
+      "exit_code": 0,
+      "stderr_first_line": "",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "confluence:HARNESSDOC",
+        "syncType": "confluence",
+        "status": "completed",
+        "message": "Sync completed.",
+        "processedCount": 0
+      }
+    },
+    {
+      "name": "confluence completed with errors: a page of another space",
+      "before": null,
+      "arguments": [
+        "confluence",
+        "--space-key",
+        "HARNESSDOC",
+        "--page-id",
+        "7707"
+      ],
+      "exit_code": 2,
+      "stderr_first_line": "",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "confluence:HARNESSDOC",
+        "syncType": "confluence",
+        "status": "completed_with_errors",
+        "message": "Sync completed_with_errors.",
+        "processedCount": 0
+      }
+    },
+    {
+      "name": "confluence failed: an unknown space",
+      "before": null,
+      "arguments": [
+        "confluence",
+        "--space-key",
+        "NOSUCHSPACE"
+      ],
+      "exit_code": 1,
+      "stderr_first_line": "Traceback (most recent call last):",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "confluence:NOSUCHSPACE",
+        "syncType": "confluence",
+        "status": "failed",
+        "message": "No Confluence space found for key 'NOSUCHSPACE'.",
+        "processedCount": 0
+      }
+    },
+    {
+      "name": "sharepoint completed",
+      "before": null,
+      "arguments": [
+        "sharepoint",
+        "--drive-id",
+        "drive-harness"
+      ],
+      "exit_code": 0,
+      "stderr_first_line": "",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "sharepoint:drive-harness",
+        "syncType": "sharepoint",
+        "status": "completed",
+        "message": "Sync completed.",
+        "processedCount": 1
+      }
+    },
+    {
+      "name": "lock lost: a token that holds no lock",
+      "before": null,
+      "arguments": [
+        "jira",
+        "--project-key",
+        "HARNESS",
+        "--lock-token",
+        "stale-token"
+      ],
+      "exit_code": 3,
+      "stderr_first_line": "Lock lost: Lock for scope jira:HARNESS was taken over before the run started.",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "jira:HARNESS",
+        "syncType": "jira",
+        "status": "failed",
+        "message": "Lock for scope jira:HARNESS was taken over before the run started.",
+        "processedCount": 0
+      }
+    },
+    {
+      "name": "lock held: another run holds the scope",
+      "before": "hold the scope's lock",
+      "arguments": [
+        "jira",
+        "--project-key",
+        "HARNESS"
+      ],
+      "exit_code": 1,
+      "stderr_first_line": "Sync not started: Another sync already holds the lock for jira:HARNESS.",
+      "outcome": {
+        "kind": "sync-outcome",
+        "scope": "jira:HARNESS",
+        "syncType": "jira",
+        "status": "failed",
+        "message": "Another sync already holds the lock for jira:HARNESS.",
+        "processedCount": 0
+      }
+    }
+  ]
+}

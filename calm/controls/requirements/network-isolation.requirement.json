@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quaia.finos.calm/controls/network-isolation.requirement.json",
+  "title": "Network Isolation Requirement",
+  "description": "Requires that a component accepts connections only from the listed private sources and never from the public internet.",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.2/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "mechanism": {
+      "type": "string",
+      "description": "The platform setting that enforces the isolation, e.g. a VPC firewall rule or a Cloud Run ingress setting."
+    },
+    "allowed-sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "The only sources that may connect, e.g. the VPC's internal ranges or Identity-Aware Proxy TCP forwarding."
+    },
+    "public-access": {
+      "const": false,
+      "description": "Whether a caller on the public internet can connect; always false."
+    },
+    "enforced": {
+      "type": "boolean",
+      "description": "Whether the isolation is required for the deployment to be compliant."
+    }
+  },
+  "required": [
+    "mechanism",
+    "allowed-sources",
+    "public-access",
+    "enforced"
+  ]
+}

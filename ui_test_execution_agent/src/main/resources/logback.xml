@@ -1,0 +1,4 @@
+<configuration>
+    <property name="SERVICE_NAME" value="ui_test_execution_agent"/>
+    <include resource="logback-structured.xml"/>
+</configuration>

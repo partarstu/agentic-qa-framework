@@ -13,7 +13,7 @@ import { useNavigation } from '../../navigation';
 import { isTaskActive } from '../taskStats';
 import './logs.css';
 
-const LOG_LEVELS = ['DEBUG', 'INFO', 'WARNING', 'ERROR', 'CRITICAL'];
+const LOG_LEVELS = ['DEBUG', 'INFO', 'WARNING', 'ERROR'];
 
 const ORCHESTRATOR = 'orchestrator';
 
@@ -43,11 +43,11 @@ export function LogsView({ source, onSource }: Props) {
   const [level, setLevel] = useState<string | null>(null);
   const [follow, setFollow] = useState(true);
   // A finished task's log is complete, and a stream for it would hold the tab's one per-agent connection for nothing
-  const taskStatus = source.kind === 'task' ? tasks.data?.find(({ task_id }) => task_id === source.taskId)?.status : undefined;
+  const taskStatus = source.kind === 'task' ? tasks.data?.find(({ taskId }) => taskId === source.taskId)?.status : undefined;
   const ended = source.kind === 'task' && !isTaskActive(live.running, source.taskId, taskStatus);
   // An open sheet owns the one per-agent stream a tab may hold
   const tail = useLogTail(source, { follow: follow && !sheetOpen && !ended, level });
-  const descriptions = new Map((tasks.data ?? []).map(({ task_id, description }) => [task_id, description]));
+  const descriptions = new Map((tasks.data ?? []).map(({ taskId, description }) => [taskId, description]));
 
   const choose = (value: string) => {
     if (value === ORCHESTRATOR) {

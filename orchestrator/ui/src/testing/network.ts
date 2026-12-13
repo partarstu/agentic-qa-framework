@@ -31,7 +31,7 @@ export function json(body: unknown, init: ResponseInit = {}): Response {
 export const STREAM_TOKEN_PATH = '/api/dashboard/stream-token';
 
 export function streamToken(token: string) {
-  return { stream_token: token, expires_at: new Date(Date.now() + 300_000).toISOString() };
+  return { streamToken: token, expiresAt: new Date(Date.now() + 300_000).toISOString() };
 }
 
 /** An EventSource the test opens, fails and feeds by hand. */

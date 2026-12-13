@@ -2,22 +2,32 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-only
 
-# Deployment manifest: the source of truth for what every deployed workload is configured with.
-# scripts/render_deployment_config.py resolves it per service and environment into an env-vars file, a
-# secret-name list and a redeploy marker; cloudbuild.yaml consumes those. Resource sizing, image tags,
-# request timeouts and container ports stay in cloudbuild.yaml.
+# Deployment manifest: the one provider-neutral configuration of every QuAIA workload. deploy/deploy.py resolves it per workload and
+# environment and hands the result to the provider definition the environment names (providers below); README.md (*Cloud Deployment*)
+# describes the fields.
 #
-# Precedence (later wins): shared_defaults and the service's env -> the deployment target's identity
-# (GOOGLE_CLOUD_PROJECT, GOOGLE_CLOUD_REGION) -> the environment's overrides -> runtime overrides
-# (QUAIA_DEPLOY_OVERRIDE_<KEY> variables). Overrides may only set declared keys; an empty value never
-# beats a default, and a key left empty is not deployed at all. Values may use the placeholders
-# {project}, {region} and {version}. A service's version is part of its redeploy marker: bump it to
-# redeploy a code change whose configuration is unchanged.
+# Precedence (later wins): shared_defaults and the workload's env -> the target's identity settings, named by the provider -> the
+# environment's overrides -> the run's values (QUAIA_DEPLOY_OVERRIDE_<KEY>, or QUAIA_DEPLOY_OVERRIDE_<WORKLOAD>__<KEY> for one
+# workload) -> the CI system's variables by their setting names (--variables). Overrides may only set declared keys, and a value for one
+# workload must name a declared workload; an empty value never beats a default, and a key left empty is not deployed at all.
+# Values may use the placeholders {project}, {region} and {version}.
+#
+# Per workload: kind (service, job or vm), selection (always: considered on every run; optional: requested one by one or with
+# all-optional; single: requested one by one only), image (commit: built from the run's commit; otherwise deployment.image names a
+# third-party image), agent (the orchestrator discovers it), required (settings that must have a value), and deployment, the sizing,
+# timeout, ports, ingress, egress and volumes that the provider turns into its own options. The deployment marker hashes the version,
+# the commit, the settings, the secret references and the deployment block, so any change redeploys the workload.
 
-# Every secret name a service may reference; only names travel through the pipeline.
+providers:
+  gcp: providers/gcp
+
+# Every secret name a workload may reference; only names travel through the deployment.
 secrets:
   - AGENT_AUTH_TOKEN
+  - AGENT_TLS_CERT
+  - AGENT_TLS_KEY
   - ANTHROPIC_API_KEY
+  - ANTHROPIC_ENDPOINT
   - ATLASSIAN_MCP_SERVER_URL
   - CONFLUENCE_API_TOKEN
   - CONFLUENCE_URL
@@ -26,32 +36,76 @@ secrets:
   - DASHBOARD_PASSWORD_HASH
   - DASHBOARD_USERNAME
   - GOOGLE_API_KEY
+  - GROQ_API_KEY
+  - GROQ_ENDPOINT
+  - HCOMPANY_API_KEY
+  - HCOMPANY_ENDPOINT
   - INTERNAL_SERVICE_API_KEY
   - JIRA_API_TOKEN
   - JIRA_URL
   - JIRA_USERNAME
+  - NEO4J_USERNAME
+  - OPENAI_API_KEY
+  - OPENAI_ENDPOINT
   - ORCHESTRATOR_API_KEY
+  - PANEL_PASSWORD
+  - PANEL_TLS_CERT
+  - PANEL_TLS_KEY
   - QDRANT_API_KEY
+  - QWEN_API_KEY
+  - QWEN_ENDPOINT
   - SHAREPOINT_CLIENT_ID
   - SHAREPOINT_CLIENT_SECRET
   - SHAREPOINT_TENANT_ID
+  - VECTOR_DB_KEY
+  - VECTOR_DB_URL
+  - XRAY_CLIENT_ID
+  - XRAY_CLIENT_SECRET
   - ZEPHYR_API_TOKEN
   - ZEPHYR_BASE_URL
 
-# The secrets a service deploys only in the environments that list them under their own secrets.
+# The secrets a workload gets only in the environments that list them under their own secrets.
 optional_secrets:
   - ANTHROPIC_API_KEY
+  - ANTHROPIC_ENDPOINT
+  - GOOGLE_API_KEY
+  - GROQ_API_KEY
+  - GROQ_ENDPOINT
+  - HCOMPANY_API_KEY
+  - HCOMPANY_ENDPOINT
+  - OPENAI_API_KEY
+  - OPENAI_ENDPOINT
+  - QWEN_API_KEY
+  - QWEN_ENDPOINT
 
 shared_defaults:
   TZ: Europe/Vienna
 
 services:
-  # Third-party images (atlassian-mcp-server, qdrant-vector-db) declare no version: cloudbuild.yaml
-  # passes their image tag as the version, so a new tag redeploys them.
+  # Third-party image, mirrored into the project's registry by the provider; its version is its image tag.
   atlassian-mcp-server:
+    version: "0.24.7"
+    kind: service
+    selection: optional
+    required: [MCP_ALLOWED_URL_DOMAINS]
+    deployment:
+      image: ghcr.io/sooperset/mcp-atlassian
+      args: ["--transport", "streamable-http", "--stateless", "--port", "9000", "-v"]
+      memory: 1Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 100
+      timeout: 300
+      port: 9000
+      ingress: internal
+      egress: private
+      volumes: []
     env:
       MCP_LOGGING_STDOUT: "true"
       DISABLE_JIRA_MARKUP_TRANSLATION: "true"
+      # The Atlassian site's host (a start-up warning from 0.24.1, required from 0.25).
+      MCP_ALLOWED_URL_DOMAINS: ""
     secrets:
       JIRA_API_TOKEN: JIRA_API_TOKEN
       JIRA_USERNAME: JIRA_USERNAME
@@ -60,47 +114,118 @@ services:
       CONFLUENCE_USERNAME: CONFLUENCE_USERNAME
       CONFLUENCE_API_TOKEN: CONFLUENCE_API_TOKEN
 
+  # /ready answers 503 until the model is loaded, which takes longer than a default startup probe allows.
   embedding-service:
-    version: "2.0"
+    version: "1.0.0"
+    kind: service
+    selection: optional
+    image: commit
+    deployment:
+      memory: 8Gi
+      cpu: "2"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 5
+      timeout: 300
+      port: 8080
+      ingress: internal
+      egress: private
+      startup_probe: {path: /ready, period_seconds: 10, failure_threshold: 24, timeout_seconds: 5}
+      volumes: []
     env:
-      EMBEDDING_BACKENDS: text
       EMBEDDING_TEXT_MODEL: google/embeddinggemma-2
-    # Its callers send X-API-Key; without the key here _require_service_auth would fail open.
+    # Its callers send X-API-Key; without the key here the service would accept every caller.
+    secrets:
+      INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
+
+  # One conversion at a time per instance, as many as LibreOffice runs at once, so that a busy instance scales out.
+  document-conversion-service:
+    version: "1.0.0"
+    kind: service
+    selection: always
+    image: commit
+    deployment:
+      memory: 2Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 3
+      concurrency: 1
+      timeout: 300
+      port: 8080
+      ingress: internal
+      egress: private
+      startup_probe: {path: /ready, period_seconds: 10, failure_threshold: 12, timeout_seconds: 5}
+      volumes: []
+    env: {}
     secrets:
       INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
 
   prompt-guard-service:
-    version: "1.1"
+    version: "1.0.0"
+    kind: service
+    selection: optional
+    image: commit
+    deployment:
+      memory: 2Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 5
+      timeout: 300
+      port: 8080
+      ingress: internal
+      egress: private
+      volumes: []
     env: {}
     secrets:
       INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
 
-  qdrant-vector-db:
-    env: {}
-    secrets:
-      QDRANT__SERVICE__API_KEY: QDRANT_API_KEY
-
+  # Its single instance holds a workflow request open while the agents' delegation requests, the discovery and the dashboard streams
+  # arrive, so a low concurrency would refuse them. The dashboard is public behind its own login.
   orchestrator:
-    version: "5.1.1"
+    version: "1.0.0"
+    kind: service
+    selection: always
+    image: commit
+    required: [ORCHESTRATOR_URL, AGENT_DISCOVERY_HOSTS, AGENT_TLS_PINNED_HOSTS, QDRANT_URL, ALLURE_REPORTS_BUCKET]
+    deployment:
+      memory: 4Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 80
+      timeout: 3500
+      port: 8000
+      ingress: public
+      egress: all
+      # Its own identity holds only what it uses (README, Prerequisites); the default compute identity is a project editor.
+      service_account: quaia-orchestrator
+      volumes:
+        - {name: allure-reports, bucket_setting: ALLURE_REPORTS_BUCKET, mount_path: /app/allure-report}
+        - {name: prompt-overrides, bucket_setting: PROMPT_OVERRIDES_BUCKET, folder_setting: PROMPT_OVERRIDES_FOLDER,
+           mount_path_setting: PROMPT_OVERRIDES_DIR}
     env:
       ORCHESTRATOR_VERSION: "{version}"
-      # Model selection, left empty for the code defaults; a Qwen deployment sets these in its environment overrides.
+      # Model selection, left empty for the code defaults; a Qwen deployment sets these in its environment overrides and enables the secret QWEN_ENDPOINT.
       MODEL_NAME: ""
-      QWEN_ENDPOINT: ""
       QWEN_CONTEXT_WINDOW: ""
       QWEN_NON_THINKING_PRESENCE_PENALTY: ""
       QWEN_THINKING_PRESENCE_PENALTY: ""
       ORCHESTRATOR_THINKING_LEVEL: ""
       GOOGLE_CLOUD_LOGGING_ENABLED: "true"
-      REMOTE_EXECUTION_AGENT_HOSTS: ""
-      # Its own Cloud Run URL, which its A2A card advertises to the agents that delegate tasks through it.
+      AGENT_DISCOVERY_HOSTS: ""
+      # Its own URL, which its A2A card advertises to the agents that delegate tasks through it.
       ORCHESTRATOR_URL: ""
       AGENT_DISCOVERY_PORTS: "443-443"
+      # The UI agent's host, whose task port the orchestrator reaches only with the pinned certificate (AGENT_TLS_PINNED_CERT).
+      AGENT_TLS_PINNED_HOSTS: ""
       QDRANT_URL: ""
+      # The sync locks and outcomes live in the metadata collection; the Python-written collections stay untouched.
+      QDRANT_METADATA_COLLECTION_NAME: rag_metadata_v2
       DASHBOARD_JWT_EXPIRE_HOURS: "24"
       DASHBOARD_PERSISTENCE_ENABLED: "false"
-      # Cloud Run terminates the connection, so the socket peer is its front end and every user
-      # would share one rate-limit bucket. The last X-Forwarded-For entry is the real client.
+      # The platform terminates the connection, so the socket peer is its front end and every user would share one rate-limit
+      # bucket. The last X-Forwarded-For entry is the real client.
       LOGIN_RATE_LIMIT_TRUSTED_PROXY_HOPS: "1"
       RAG_SYNC_JOB_NAME: "projects/{project}/locations/{region}/jobs/rag-sync-job"
       RAG_SYNC_JOB_REGION: "{region}"
@@ -108,10 +233,23 @@ services:
       RAG_SYNC_LOCK_TTL_SECONDS: "3900"
       RAG_SYNC_START_ALLOWANCE_SECONDS: "300"
       PROMPT_OVERRIDES_DIR: ""
+      # Deployment inputs of the volumes above; the orchestrator itself does not read them.
+      ALLURE_REPORTS_BUCKET: ""
+      PROMPT_OVERRIDES_BUCKET: ""
+      PROMPT_OVERRIDES_FOLDER: ""
     secrets:
-      GOOGLE_API_KEY: GOOGLE_API_KEY
-      # Optional: deployed only where the environment lists it under its secrets (MODEL_NAME names a Claude model).
+      # The model providers' keys and endpoints: optional, deployed where the environment enables them, so that a run value can switch the model.
       ANTHROPIC_API_KEY: ANTHROPIC_API_KEY
+      ANTHROPIC_ENDPOINT: ANTHROPIC_ENDPOINT
+      GOOGLE_API_KEY: GOOGLE_API_KEY
+      GROQ_API_KEY: GROQ_API_KEY
+      GROQ_ENDPOINT: GROQ_ENDPOINT
+      HCOMPANY_API_KEY: HCOMPANY_API_KEY
+      HCOMPANY_ENDPOINT: HCOMPANY_ENDPOINT
+      OPENAI_API_KEY: OPENAI_API_KEY
+      OPENAI_ENDPOINT: OPENAI_ENDPOINT
+      QWEN_API_KEY: QWEN_API_KEY
+      QWEN_ENDPOINT: QWEN_ENDPOINT
       JIRA_API_TOKEN: JIRA_API_TOKEN
       JIRA_USERNAME: JIRA_USERNAME
       JIRA_URL: JIRA_URL
@@ -122,20 +260,46 @@ services:
       DASHBOARD_USERNAME: DASHBOARD_USERNAME
       DASHBOARD_PASSWORD_HASH: DASHBOARD_PASSWORD_HASH
       DASHBOARD_JWT_SECRET: DASHBOARD_JWT_SECRET
-      REMOTE_EXECUTION_AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
+      AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
+      # The certificate the UI agent's task port serves, which the orchestrator pins.
+      AGENT_TLS_PINNED_CERT: AGENT_TLS_CERT
       # The A2A delegation endpoint fails closed without it.
       INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
 
   rag-sync-job:
-    version: "1.5"
+    version: "1.0.0"
+    kind: job
+    selection: always
+    image: commit
+    required: [QDRANT_URL, EMBEDDING_SERVICE_URL]
+    deployment:
+      memory: 4Gi
+      cpu: "2"
+      min_instances: null
+      max_instances: null
+      concurrency: null
+      tasks: 1
+      max_retries: 0
+      timeout: 3600
+      port: null
+      ingress: null
+      egress: all
+      volumes: []
     env:
       QDRANT_URL: ""
       EMBEDDING_SERVICE_URL: ""
+      DOCUMENT_CONVERSION_SERVICE_URL: ""
       RAG_SYNC_JOB_TASK_TIMEOUT_SECONDS: "3600"
       RAG_SYNC_LOCK_TTL_SECONDS: "3900"
       RAG_SYNC_START_ALLOWANCE_SECONDS: "300"
-      QDRANT_CONFLUENCE_COLLECTION_NAME: confluence_documents
-      RAG_OFFICE_CONVERSION_ENABLED: "true"
+      QDRANT_TICKETS_COLLECTION_NAME: jira_issues_v2
+      QDRANT_METADATA_COLLECTION_NAME: rag_metadata_v2
+      QDRANT_CONFLUENCE_COLLECTION_NAME: confluence_documents_v2
+      QDRANT_SHAREPOINT_COLLECTION_NAME: sharepoint_documents_v2
+      QDRANT_TEST_CASES_COLLECTION_NAME: test_cases_v2
+      # Every test case status of the Zephyr projects but Deprecated, so that retired test cases, the deployment check's included, never
+      # count as existing ones in the design's duplicate check.
+      TEST_CASE_INDEX_STATUSES: Draft, Approved, Review Complete
       RAG_MAX_ATTACHMENT_BYTES: "104857600"
       RAG_MAX_PAGES_PER_DOCUMENT: "200"
       RAG_RENDER_DPI: "150"
@@ -158,28 +322,67 @@ services:
       SHAREPOINT_CLIENT_SECRET: SHAREPOINT_CLIENT_SECRET
 
   requirements-review-agent:
-    version: "1.8.0"
+    version: "1.0.0"
+    kind: service
+    selection: always
+    image: commit
+    agent: true
+    required: [AGENT_BASE_URL, QDRANT_URL, EMBEDDING_SERVICE_URL, PROMPT_GUARD_SERVICE_URL]
+    deployment:
+      memory: 3Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 2
+      timeout: 300
+      port: 8001
+      ingress: internal
+      egress: all
+      volumes:
+        - {name: prompt-overrides, bucket_setting: PROMPT_OVERRIDES_BUCKET, folder_setting: PROMPT_OVERRIDES_FOLDER,
+           mount_path_setting: PROMPT_OVERRIDES_DIR}
     env:
       REQUIREMENTS_REVIEW_AGENT_VERSION: "{version}"
       MODEL_NAME: ""
-      QWEN_ENDPOINT: ""
       QWEN_CONTEXT_WINDOW: ""
       QWEN_NON_THINKING_PRESENCE_PENALTY: ""
       QWEN_THINKING_PRESENCE_PENALTY: ""
       REQUIREMENTS_REVIEW_THINKING_LEVEL: ""
+      # The merge of the focused reviews of a story with several attachments outgrows the shared 5000-token cap.
+      REQUIREMENTS_REVIEW_MAX_OUTPUT_TOKENS: "16000"
       GOOGLE_CLOUD_LOGGING_ENABLED: "true"
       AGENT_BASE_URL: ""
       EXTERNAL_PORT: "443"
       EMBEDDING_SERVICE_URL: ""
+      # Converts the story's office attachments; unset, they are left out.
+      DOCUMENT_CONVERSION_SERVICE_URL: ""
       PROMPT_GUARD_SERVICE_URL: ""
       QDRANT_URL: ""
-      CONFLUENCE_RETRIEVAL_ENABLED: "false"
+      QDRANT_TICKETS_COLLECTION_NAME: jira_issues_v2
+      QDRANT_METADATA_COLLECTION_NAME: rag_metadata_v2
+      QDRANT_CONFLUENCE_COLLECTION_NAME: confluence_documents_v2
+      QDRANT_SHAREPOINT_COLLECTION_NAME: sharepoint_documents_v2
+      QDRANT_TEST_CASES_COLLECTION_NAME: test_cases_v2
+      CONFLUENCE_RETRIEVAL_ENABLED: "true"
       SHAREPOINT_RETRIEVAL_ENABLED: "false"
       PROMPT_OVERRIDES_DIR: ""
+      PROMPT_OVERRIDES_BUCKET: ""
+      PROMPT_OVERRIDES_FOLDER: ""
+      # The review reads the story with these additional Jira fields as part of its content.
+      JIRA_ADDITIONAL_FIELD_IDS: ""
     secrets:
-      GOOGLE_API_KEY: GOOGLE_API_KEY
-      # Optional: deployed only where the environment lists it under its secrets (MODEL_NAME names a Claude model).
+      # The model providers' keys and endpoints: optional, deployed where the environment enables them, so that a run value can switch the model.
       ANTHROPIC_API_KEY: ANTHROPIC_API_KEY
+      ANTHROPIC_ENDPOINT: ANTHROPIC_ENDPOINT
+      GOOGLE_API_KEY: GOOGLE_API_KEY
+      GROQ_API_KEY: GROQ_API_KEY
+      GROQ_ENDPOINT: GROQ_ENDPOINT
+      HCOMPANY_API_KEY: HCOMPANY_API_KEY
+      HCOMPANY_ENDPOINT: HCOMPANY_ENDPOINT
+      OPENAI_API_KEY: OPENAI_API_KEY
+      OPENAI_ENDPOINT: OPENAI_ENDPOINT
+      QWEN_API_KEY: QWEN_API_KEY
+      QWEN_ENDPOINT: QWEN_ENDPOINT
       JIRA_API_TOKEN: JIRA_API_TOKEN
       JIRA_USERNAME: JIRA_USERNAME
       JIRA_URL: JIRA_URL
@@ -187,14 +390,35 @@ services:
       ZEPHYR_BASE_URL: ZEPHYR_BASE_URL
       ATLASSIAN_MCP_SERVER_URL: ATLASSIAN_MCP_SERVER_URL
       QDRANT_API_KEY: QDRANT_API_KEY
+      # The embedding and prompt guard services refuse a call without it.
+      INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
+      # The orchestrator sends it with every message; the agent's endpoint refuses any other bearer token.
+      AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
 
-  # Runs the test case generation, review and classification agents in-process as its delegates.
+  # Runs the test case generation, review and classification agents in-process; a design runs its whole loop in one request.
   test-case-design-agent:
-    version: "1.6.0"
+    version: "1.0.0"
+    kind: service
+    selection: always
+    image: commit
+    agent: true
+    required: [AGENT_BASE_URL, ORCHESTRATOR_URL, QDRANT_URL, EMBEDDING_SERVICE_URL, PROMPT_GUARD_SERVICE_URL]
+    deployment:
+      memory: 3Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 2
+      timeout: 3600
+      port: 8005
+      ingress: internal
+      egress: all
+      volumes:
+        - {name: prompt-overrides, bucket_setting: PROMPT_OVERRIDES_BUCKET, folder_setting: PROMPT_OVERRIDES_FOLDER,
+           mount_path_setting: PROMPT_OVERRIDES_DIR}
     env:
       TEST_CASE_DESIGN_AGENT_VERSION: "{version}"
       MODEL_NAME: ""
-      QWEN_ENDPOINT: ""
       QWEN_CONTEXT_WINDOW: ""
       QWEN_NON_THINKING_PRESENCE_PENALTY: ""
       QWEN_THINKING_PRESENCE_PENALTY: ""
@@ -202,39 +426,75 @@ services:
       TEST_CASE_GENERATION_THINKING_LEVEL: ""
       TEST_CASE_REVIEW_THINKING_LEVEL: ""
       TEST_CASE_CLASSIFICATION_THINKING_LEVEL: ""
+      # Its sub-agents' answers (the steps of every acceptance criterion) outgrow the shared 5000-token cap.
+      MAX_OUTPUT_TOKENS: "16000"
       GOOGLE_CLOUD_LOGGING_ENABLED: "true"
       AGENT_BASE_URL: ""
       EXTERNAL_PORT: "443"
       # The duplicate check searches the project's saved test cases in the test-case collection.
       EMBEDDING_SERVICE_URL: ""
+      # Converts the story's office attachments; unset, they are left out.
+      DOCUMENT_CONVERSION_SERVICE_URL: ""
       QDRANT_URL: ""
+      QDRANT_TICKETS_COLLECTION_NAME: jira_issues_v2
+      QDRANT_METADATA_COLLECTION_NAME: rag_metadata_v2
+      QDRANT_CONFLUENCE_COLLECTION_NAME: confluence_documents_v2
+      QDRANT_SHAREPOINT_COLLECTION_NAME: sharepoint_documents_v2
+      QDRANT_TEST_CASES_COLLECTION_NAME: test_cases_v2
       PROMPT_GUARD_SERVICE_URL: ""
       PROMPT_OVERRIDES_DIR: ""
-      # The design agent's model fetches the user story with these additional Jira fields.
+      PROMPT_OVERRIDES_BUCKET: ""
+      PROMPT_OVERRIDES_FOLDER: ""
+      # The design agent reads these additional Jira fields with the user story.
       JIRA_ADDITIONAL_FIELD_IDS: ""
-      # The procedure knowledge requests go to the orchestrator's A2A endpoint at this URL.
+      # Delegated requests go to the orchestrator's A2A endpoint at this URL.
       ORCHESTRATOR_URL: ""
-      PROCEDURE_KNOWLEDGE_ENABLED: ""
-      PROCEDURE_KNOWLEDGE_TIMEOUT_SECONDS: ""
     secrets:
-      GOOGLE_API_KEY: GOOGLE_API_KEY
-      # Optional: deployed only where the environment lists it under its secrets (MODEL_NAME names a Claude model).
+      # The model providers' keys and endpoints: optional, deployed where the environment enables them, so that a run value can switch the model.
       ANTHROPIC_API_KEY: ANTHROPIC_API_KEY
+      ANTHROPIC_ENDPOINT: ANTHROPIC_ENDPOINT
+      GOOGLE_API_KEY: GOOGLE_API_KEY
+      GROQ_API_KEY: GROQ_API_KEY
+      GROQ_ENDPOINT: GROQ_ENDPOINT
+      HCOMPANY_API_KEY: HCOMPANY_API_KEY
+      HCOMPANY_ENDPOINT: HCOMPANY_ENDPOINT
+      OPENAI_API_KEY: OPENAI_API_KEY
+      OPENAI_ENDPOINT: OPENAI_ENDPOINT
+      QWEN_API_KEY: QWEN_API_KEY
+      QWEN_ENDPOINT: QWEN_ENDPOINT
       JIRA_API_TOKEN: JIRA_API_TOKEN
       JIRA_USERNAME: JIRA_USERNAME
       JIRA_URL: JIRA_URL
       ZEPHYR_API_TOKEN: ZEPHYR_API_TOKEN
       ZEPHYR_BASE_URL: ZEPHYR_BASE_URL
-      ATLASSIAN_MCP_SERVER_URL: ATLASSIAN_MCP_SERVER_URL
       QDRANT_API_KEY: QDRANT_API_KEY
       INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
+      # The orchestrator sends it with every message; the agent's endpoint refuses any other bearer token.
+      AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
 
   incident-creation-agent:
-    version: "1.6.0"
+    version: "1.0.0"
+    kind: service
+    selection: always
+    image: commit
+    agent: true
+    required: [AGENT_BASE_URL, QDRANT_URL, EMBEDDING_SERVICE_URL, PROMPT_GUARD_SERVICE_URL]
+    deployment:
+      memory: 3Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 2
+      timeout: 300
+      port: 8007
+      ingress: internal
+      egress: all
+      volumes:
+        - {name: prompt-overrides, bucket_setting: PROMPT_OVERRIDES_BUCKET, folder_setting: PROMPT_OVERRIDES_FOLDER,
+           mount_path_setting: PROMPT_OVERRIDES_DIR}
     env:
       INCIDENT_CREATION_AGENT_VERSION: "{version}"
       MODEL_NAME: ""
-      QWEN_ENDPOINT: ""
       QWEN_CONTEXT_WINDOW: ""
       QWEN_NON_THINKING_PRESENCE_PENALTY: ""
       QWEN_THINKING_PRESENCE_PENALTY: ""
@@ -245,13 +505,27 @@ services:
       EMBEDDING_SERVICE_URL: ""
       PROMPT_GUARD_SERVICE_URL: ""
       QDRANT_URL: ""
-      ATTACHMENTS_LOCAL_DESTINATION_FOLDER_PATH: /tmp
-      MCP_SERVER_ATTACHMENTS_FOLDER_PATH: /tmp
+      QDRANT_TICKETS_COLLECTION_NAME: jira_issues_v2
+      QDRANT_METADATA_COLLECTION_NAME: rag_metadata_v2
+      QDRANT_CONFLUENCE_COLLECTION_NAME: confluence_documents_v2
+      QDRANT_SHAREPOINT_COLLECTION_NAME: sharepoint_documents_v2
+      QDRANT_TEST_CASES_COLLECTION_NAME: test_cases_v2
       PROMPT_OVERRIDES_DIR: ""
+      PROMPT_OVERRIDES_BUCKET: ""
+      PROMPT_OVERRIDES_FOLDER: ""
     secrets:
-      GOOGLE_API_KEY: GOOGLE_API_KEY
-      # Optional: deployed only where the environment lists it under its secrets (MODEL_NAME names a Claude model).
+      # The model providers' keys and endpoints: optional, deployed where the environment enables them, so that a run value can switch the model.
       ANTHROPIC_API_KEY: ANTHROPIC_API_KEY
+      ANTHROPIC_ENDPOINT: ANTHROPIC_ENDPOINT
+      GOOGLE_API_KEY: GOOGLE_API_KEY
+      GROQ_API_KEY: GROQ_API_KEY
+      GROQ_ENDPOINT: GROQ_ENDPOINT
+      HCOMPANY_API_KEY: HCOMPANY_API_KEY
+      HCOMPANY_ENDPOINT: HCOMPANY_ENDPOINT
+      OPENAI_API_KEY: OPENAI_API_KEY
+      OPENAI_ENDPOINT: OPENAI_ENDPOINT
+      QWEN_API_KEY: QWEN_API_KEY
+      QWEN_ENDPOINT: QWEN_ENDPOINT
       JIRA_API_TOKEN: JIRA_API_TOKEN
       JIRA_USERNAME: JIRA_USERNAME
       JIRA_URL: JIRA_URL
@@ -259,12 +533,207 @@ services:
       ZEPHYR_BASE_URL: ZEPHYR_BASE_URL
       ATLASSIAN_MCP_SERVER_URL: ATLASSIAN_MCP_SERVER_URL
       QDRANT_API_KEY: QDRANT_API_KEY
+      # The embedding and prompt guard services refuse a call without it.
+      INTERNAL_SERVICE_API_KEY: INTERNAL_SERVICE_API_KEY
+      # The orchestrator sends it with every message; the agent's endpoint refuses any other bearer token.
+      AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
+
+  # Its sub-agents run on Anthropic (api_test_execution_agent/README.md), so it needs no Google or Groq key.
+  api-test-execution-agent:
+    version: "1.0.0"
+    kind: service
+    selection: always
+    image: commit
+    agent: true
+    deployment:
+      memory: 2Gi
+      cpu: "1"
+      min_instances: 0
+      max_instances: 1
+      concurrency: 2
+      timeout: 300
+      port: 8005
+      ingress: internal
+      egress: none
+      volumes: []
+    env:
+      DEPLOYMENT_ENV: cloud
+      AGENT_HOST: 0.0.0.0
+      # The URL its card advertises: QUAIA_DEPLOY_OVERRIDE_API_TEST_EXECUTION_AGENT__EXTERNAL_URL.
+      EXTERNAL_URL: ""
+      OTEL_SERVICE_NAME: api-test-execution-agent
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_METRICS_EXPORTER: none
+      OTEL_METRIC_EXPORT_INTERVAL: "60000"
+    secrets:
+      # The model providers' keys and endpoints: optional, deployed where the environment enables them, so that a run value can switch the model.
+      ANTHROPIC_API_KEY: ANTHROPIC_API_KEY
+      ANTHROPIC_ENDPOINT: ANTHROPIC_ENDPOINT
+      GOOGLE_API_KEY: GOOGLE_API_KEY
+      GROQ_API_KEY: GROQ_API_KEY
+      GROQ_ENDPOINT: GROQ_ENDPOINT
+      HCOMPANY_API_KEY: HCOMPANY_API_KEY
+      HCOMPANY_ENDPOINT: HCOMPANY_ENDPOINT
+      OPENAI_API_KEY: OPENAI_API_KEY
+      OPENAI_ENDPOINT: OPENAI_ENDPOINT
+      QWEN_API_KEY: QWEN_API_KEY
+      QWEN_ENDPOINT: QWEN_ENDPOINT
+      AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
+
+  # A desktop VM: its task port (443) answers the internal network over TLS, its operator panel (8443) the given ranges.
+  # Its sub-agents run on Anthropic (ui_test_execution_agent/README.md), so it needs no Google or Groq key.
+  ui-test-execution-agent:
+    version: "1.0.0"
+    kind: vm
+    selection: always
+    image: commit
+    agent: true
+    required: [PANEL_SOURCE_RANGES]
+    deployment:
+      machine_type: e2-standard-2
+      disk_size: 20GB
+      provisioning_model: standard
+      max_run_hours: 3
+      timeout: null
+      ports: [443, 8443]
+      ingress: internal
+      panel_port: 8443
+      volumes: []
+    env:
+      # Deployment input of the operator panel's firewall rule: the comma-separated CIDR ranges allowed to reach it.
+      PANEL_SOURCE_RANGES: ""
+      PORT: "443"
+      PANEL_PORT: "8443"
+      VNC_RESOLUTION: 1920x1080
+      LOG_LEVEL: INFO
+      EXECUTION_MODE: UNATTENDED
+      # Lets the operator drive the screen through the live view; the operator prompts never need it.
+      PANEL_LIVE_CONTROL_ENABLED: "false"
+      DEBUG_MODE: "true"
+      SCREEN_RECORDING_ENABLED: "false"
+      BBOX_SCREENSHOT_LONGEST_ALLOWED_DIMENSION_PIXELS: "2576"
+      BBOX_SCREENSHOT_MAX_SIZE_MEGAPIXELS: "3.7"
+      BOUNDING_BOX_ALREADY_NORMALIZED: "false"
+      DB_ELEMENT_SELECTION_AGENT_MODEL_NAME: ""
+      DB_ELEMENT_SELECTION_AGENT_MODEL_PROVIDER: ""
+      ELEMENT_CANDIDATE_SELECTION_AGENT_PROMPT_VERSION: ""
+      ELEMENT_BOUNDING_BOX_AGENT_MODEL_NAME: ""
+      ELEMENT_BOUNDING_BOX_AGENT_MODEL_PROVIDER: ""
+      ELEMENT_BOUNDING_BOX_AGENT_PROMPT_VERSION: ""
+      ELEMENT_SELECTION_AGENT_MODEL_NAME: ""
+      ELEMENT_SELECTION_AGENT_MODEL_PROVIDER: ""
+      ELEMENT_SELECTION_AGENT_PROMPT_VERSION: ""
+      KNOWLEDGE_COLLECTION_ELEMENT_RESOLUTION_AGENT_MODEL_NAME: ""
+      KNOWLEDGE_COLLECTION_ELEMENT_RESOLUTION_AGENT_MODEL_PROVIDER: ""
+      KNOWLEDGE_COLLECTION_ELEMENT_RESOLUTION_AGENT_PROMPT_VERSION: ""
+      KNOWLEDGE_SUGGESTION_AGENT_MODEL_NAME: ""
+      KNOWLEDGE_SUGGESTION_AGENT_MODEL_PROVIDER: ""
+      KNOWLEDGE_SUGGESTION_AGENT_PROMPT_VERSION: ""
+      PRECONDITION_AGENT_MODEL_NAME: ""
+      PRECONDITION_AGENT_MODEL_PROVIDER: ""
+      PRECONDITION_AGENT_PROMPT_VERSION: ""
+      PRECONDITION_VERIFICATION_AGENT_MODEL_NAME: ""
+      PRECONDITION_VERIFICATION_AGENT_MODEL_PROVIDER: ""
+      PRECONDITION_VERIFICATION_AGENT_PROMPT_VERSION: ""
+      TEST_STEP_ACTION_AGENT_MODEL_NAME: ""
+      TEST_STEP_ACTION_AGENT_MODEL_PROVIDER: ""
+      TEST_STEP_ACTION_AGENT_PROMPT_VERSION: ""
+      TEST_STEP_VERIFICATION_AGENT_MODEL_NAME: ""
+      TEST_STEP_VERIFICATION_AGENT_MODEL_PROVIDER: ""
+      TEST_STEP_VERIFICATION_AGENT_PROMPT_VERSION: ""
+      UI_ELEMENT_DESCRIPTION_EXTRACTION_AGENT_MODEL_NAME: ""
+      UI_ELEMENT_DESCRIPTION_EXTRACTION_AGENT_MODEL_PROVIDER: ""
+      UI_ELEMENT_DESCRIPTION_EXTRACTION_AGENT_PROMPT_VERSION: ""
+      UI_ELEMENT_DESCRIPTION_MATCHER_AGENT_MODEL_NAME: ""
+      UI_ELEMENT_DESCRIPTION_MATCHER_AGENT_MODEL_PROVIDER: ""
+      UI_ELEMENT_DESCRIPTION_MATCHER_AGENT_PROMPT_VERSION: ""
+      UI_STATE_CHECK_AGENT_MODEL_NAME: ""
+      UI_STATE_CHECK_AGENT_MODEL_PROVIDER: ""
+      UI_STATE_CHECK_AGENT_PROMPT_VERSION: ""
+      OTEL_SERVICE_NAME: ui-test-execution-agent
+      OTEL_EXPORTER_OTLP_ENDPOINT: ""
+      OTEL_METRICS_EXPORTER: none
+      OTEL_METRIC_EXPORT_INTERVAL: "60000"
+    secrets:
+      # The model providers' keys and endpoints: optional, deployed where the environment enables them, so that a run value can switch the model.
+      ANTHROPIC_API_KEY: ANTHROPIC_API_KEY
+      ANTHROPIC_ENDPOINT: ANTHROPIC_ENDPOINT
+      GOOGLE_API_KEY: GOOGLE_API_KEY
+      GROQ_API_KEY: GROQ_API_KEY
+      GROQ_ENDPOINT: GROQ_ENDPOINT
+      HCOMPANY_API_KEY: HCOMPANY_API_KEY
+      HCOMPANY_ENDPOINT: HCOMPANY_ENDPOINT
+      OPENAI_API_KEY: OPENAI_API_KEY
+      OPENAI_ENDPOINT: OPENAI_ENDPOINT
+      QWEN_API_KEY: QWEN_API_KEY
+      QWEN_ENDPOINT: QWEN_ENDPOINT
+      AGENT_AUTH_TOKEN: AGENT_AUTH_TOKEN
+      AGENT_TLS_CERT: AGENT_TLS_CERT
+      AGENT_TLS_KEY: AGENT_TLS_KEY
+      PANEL_PASSWORD: PANEL_PASSWORD
+      PANEL_TLS_CERT: PANEL_TLS_CERT
+      PANEL_TLS_KEY: PANEL_TLS_KEY
+      VECTOR_DB_URL: VECTOR_DB_URL
+      VECTOR_DB_KEY: VECTOR_DB_KEY
+      NEO4J_USERNAME: NEO4J_USERNAME
+
+  # The knowledge database: its data disk outlives the VM; its credentials are created by its first deployment and read
+  # at every boot, so they are no references here. A new image tag counts as a new version.
+  neo4j-vm:
+    version: "1.0.0"
+    kind: vm
+    selection: single
+    deployment:
+      image: neo4j:2026.10.2-community
+      machine_type: e2-medium
+      disk_size: 10GB
+      data_disk_size: 10GB
+      provisioning_model: standard
+      max_run_hours: 3
+      timeout: null
+      ports: [7687, 7474]
+      ingress: internal
+      volumes: [{name: data, disk: neo4j-data-disk-reliable, mount_path: /data}]
+    env:
+      NEO4J_HEAP_SIZE: 512m
+      NEO4J_PAGECACHE_SIZE: 256m
+    secrets: {}
+
+  # Qdrant only ever gets a new image (its version is its image tag): the run never creates, deletes or recreates it, and copies its
+  # storage before a new version. Its sizing describes the deployed service, which the run never changes.
+  qdrant-vector-db:
+    version: v1.19.1
+    kind: service
+    selection: optional
+    update: image-only
+    required: [BUCKET_NAME]
+    deployment:
+      image: qdrant/qdrant
+      memory: null
+      cpu: null
+      min_instances: null
+      max_instances: null
+      concurrency: null
+      timeout: null
+      port: 6333
+      ingress: internal
+      egress: private
+      volumes: [{name: qdrant-storage, bucket_setting: BUCKET_NAME, folder_setting: QDRANT_STORAGE_FOLDER, mount_path: /qdrant/storage}]
+    env:
+      # Deployment inputs of the storage backup before a new version; Qdrant itself does not read them.
+      BUCKET_NAME: ""
+      QDRANT_STORAGE_FOLDER: qdrant
+    secrets: {}
 
 environments:
   production:
     platform: gcp
     project: ${PROJECT_ID}
-    region: us-central1
-    overrides: {}
-    # A Claude environment sets MODEL_NAME in its overrides and lists ANTHROPIC_API_KEY here.
-    secrets: []
+    region: us-east1
+    zone: us-east1-c
+    # The deployment runs on Claude Haiku 5.5.
+    overrides:
+      MODEL_NAME: anthropic:claude-haiku-5-5
+    secrets:
+      - ANTHROPIC_API_KEY
+      - GOOGLE_API_KEY

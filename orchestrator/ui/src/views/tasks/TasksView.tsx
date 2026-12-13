@@ -37,12 +37,12 @@ const STATUSES = Object.keys(TASK_STATUS_LABELS) as TaskInfo['status'][];
 /** A missing figure sorts below every present one, in either direction. */
 const SORT_VALUES: Record<SortKey, (task: TaskInfo, now: number) => string | number | null> = {
   description: (task) => task.description.toLowerCase(),
-  agent: (task) => task.agent_name.toLowerCase(),
+  agent: (task) => task.agentName.toLowerCase(),
   status: (task) => TASK_STATUS_LABELS[task.status],
-  start: (task) => task.start_time,
-  duration: (task, now) => task.duration_ms ?? (task.status === 'RUNNING' ? now - Date.parse(task.start_time) : null),
-  tokens: (task) => task.token_usage?.total_tokens ?? null,
-  cost: (task) => task.token_usage?.cost_usd ?? null,
+  start: (task) => task.startTime,
+  duration: (task, now) => task.durationMs ?? (task.status === 'RUNNING' ? now - Date.parse(task.startTime) : null),
+  tokens: (task) => task.tokenUsage?.totalTokens ?? null,
+  cost: (task) => task.tokenUsage?.costUsd ?? null,
 };
 
 export function sortTasks(tasks: TaskInfo[], { key, descending }: Sort, now: number): TaskInfo[] {
@@ -68,10 +68,10 @@ export function TasksView() {
   const [query, setQuery] = useState('');
 
   const all = tasks.data ?? [];
-  const agents = [...new Map(all.map(({ agent_id, agent_name }) => [agent_id, agent_name])).entries()].toSorted(([, a], [, b]) => a.localeCompare(b));
+  const agents = [...new Map(all.map(({ agentId, agentName }) => [agentId, agentName])).entries()].toSorted(([, a], [, b]) => a.localeCompare(b));
   const needle = query.trim().toLowerCase();
-  const shown = sortTasks(all.filter((task) => (status === '' || task.status === status) && (agent === '' || task.agent_id === agent)
-    && (needle === '' || `${task.description} ${task.task_id} ${task.agent_name}`.toLowerCase().includes(needle))), sort, now);
+  const shown = sortTasks(all.filter((task) => (status === '' || task.status === status) && (agent === '' || task.agentId === agent)
+    && (needle === '' || `${task.description} ${task.taskId} ${task.agentName}`.toLowerCase().includes(needle))), sort, now);
 
   const sortBy = (key: SortKey) => setSort((current) => (current.key === key ? { key, descending: !current.descending } : { key, descending: key === 'start' }));
 
@@ -124,17 +124,17 @@ export function TasksView() {
                   <tr><td colSpan={COLUMNS.length} className="empty">No task matches the filters.</td></tr>
                 )}
                 {shown.map((task) => (
-                  <tr key={task.task_id}>
+                  <tr key={task.taskId}>
                     <th scope="row">
-                      <button type="button" className="link" onClick={() => openTask(task.task_id)}>
-                        {openTaskId === task.task_id ? task.description : <TaskTitleMorph taskId={task.task_id}>{task.description}</TaskTitleMorph>}
+                      <button type="button" className="link" onClick={() => openTask(task.taskId)}>
+                        {openTaskId === task.taskId ? task.description : <TaskTitleMorph taskId={task.taskId}>{task.description}</TaskTitleMorph>}
                       </button>
                     </th>
-                    <td>{task.agent_name}</td>
+                    <td>{task.agentName}</td>
                     <td><Aspect tone={TASK_STATUS_TONES[task.status]} quiet>{TASK_STATUS_LABELS[task.status]}</Aspect></td>
-                    <td>{localDateTime(task.start_time)}</td>
+                    <td>{localDateTime(task.startTime)}</td>
                     <td className="numeric">{taskDuration(task, now)}</td>
-                    <td className="numeric">{task.token_usage ? count(task.token_usage.total_tokens) : '—'}</td>
+                    <td className="numeric">{task.tokenUsage ? count(task.tokenUsage.totalTokens) : '—'}</td>
                     <td className="numeric">{taskCost(task)}</td>
                   </tr>
                 ))}
@@ -156,15 +156,15 @@ export function TaskTitleMorph({ taskId, children }: { taskId: string; children:
 
 /** The duration of a finished task, or the time a running one has been running for. */
 export function taskDuration(task: TaskInfo, now: number): string {
-  if (task.duration_ms !== null) {
-    return duration(task.duration_ms);
+  if (task.durationMs !== null) {
+    return duration(task.durationMs);
   }
-  return task.status === 'RUNNING' ? duration(now - Date.parse(task.start_time)) : '—';
+  return task.status === 'RUNNING' ? duration(now - Date.parse(task.startTime)) : '—';
 }
 
 export function taskCost(task: TaskInfo): string {
-  if (!task.token_usage) {
+  if (!task.tokenUsage) {
     return '—';
   }
-  return task.token_usage.cost_usd === null ? 'Not priced' : usd(task.token_usage.cost_usd);
+  return task.tokenUsage.costUsd === null ? 'Not priced' : usd(task.tokenUsage.costUsd);
 }

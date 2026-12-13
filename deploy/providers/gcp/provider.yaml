@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2025-2026 Taras Paruta (partarstu@gmail.com)
+#
+# SPDX-License-Identifier: AGPL-3.0-only
+
+# The Google Cloud definition of the deployment entry point (deploy/deploy.py): the names of the target's identity settings, the
+# command that reads the deployed markers from Cloud Run and Compute Engine, and the command that applies a plan through Cloud Build;
+# a run that deploys nothing but includes the sync job still applies its empty plan, because that build grants the orchestrator the
+# right to run the sync job.
+identity:
+  project: GOOGLE_CLOUD_PROJECT
+  region: GOOGLE_CLOUD_REGION
+inspect: [python, deployed_state.py]
+deploy: [python, submit.py]
+unchanged: [python, submit.py]

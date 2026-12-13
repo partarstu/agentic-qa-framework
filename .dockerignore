@@ -1,15 +1,25 @@
-.git
-.idea
-__pycache__
-.venv
-allure-report
-allure-results
-*.env
-mcp/jira/.env
-agents/orchestrator/test_main.py
-.run
-GEMINI.md
-/.gemini
-substitutions.yaml
-**/node_modules
+# Every image builds from the repository root, so only what the Dockerfiles copy is sent; the whole tree (every module's target/, its models and .git) would be loaded once per image.
+*
+# One literal exception per module: Docker's classic builder (Cloud Build) walks into an excluded folder only for an exception that
+# starts with its path, so a wildcard such as */target/*.jar never reaches a module's target/.
+!api_test_execution_agent/target/*.jar
+!document_conversion_service/target/*.jar
+!embedding_service/target/*.jar
+!incident_creation_agent/target/*.jar
+!orchestrator/target/*.jar
+!prompt_guard_service/target/*.jar
+!rag_sync/target/*.jar
+!requirements_review_agent/target/*.jar
+!test_case_design_agent/target/*.jar
+!ui_test_execution_agent/target/*.jar
+!agent_core/target/classes
+!agent_core/target/test-classes
+!agent_core/target/smoke-mocks-dependencies
+!embedding_service/target/model
+!prompt_guard_service/target/model
+!knowledge_graph_core/target/model
+!rag_sync/target/tessdata
+!orchestrator/ui
+orchestrator/ui/node_modules
 orchestrator/ui/dist
+!ui_test_execution_agent/deployment/agent_startup.sh

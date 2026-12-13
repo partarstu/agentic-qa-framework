@@ -1,0 +1,2679 @@
+{
+    "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+    "$id": "https://github.com/partarstu/agentic-qa-framework/blob/main/calm/patterns/execution-agents.pattern.json",
+    "title": "Test Execution Agents Architecture Pattern",
+    "description": "Governance pattern requiring the nodes and relationships owned by, or directly integrated with, this repository.",
+    "type": "object",
+    "properties": {
+        "nodes": {
+            "type": "array",
+            "minItems": 23,
+            "maxItems": 23,
+            "prefixItems": [
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "ui-test-execution-agent"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "ui-agent-a2a"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "ui-agent-panel"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "api-test-execution-agent"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "api-agent-a2a"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "neo4j"
+                        },
+                        "node-type": {
+                            "const": "database"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "data-store-network-isolation"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "orchestrator"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "orchestrator-http"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "orchestrator-api-key",
+                                "dashboard-jwt",
+                                "login-rate-limit"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "llm-provider"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "system-under-test"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "gce-vm"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "cloud-run"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "otel-collector"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "operator"
+                        },
+                        "node-type": {
+                            "const": "actor"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "incident-creation-agent"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "incident-agent-a2a"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "prompt-injection-guard"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "atlassian-mcp-server"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "test-management-system"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "qdrant"
+                        },
+                        "node-type": {
+                            "const": "database"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "data-store-network-isolation"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "embedding-service"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "embedding-service-http"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "document-conversion-service"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "document-conversion-service-http"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "prompt-guard-service"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "prompt-guard-service-http"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "requirements-review-agent"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "requirements-review-agent-a2a"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "prompt-injection-guard"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "test-case-design-agent"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "test-case-design-agent-a2a"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "prompt-injection-guard"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "jira"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rag-sync-service"
+                        },
+                        "node-type": {
+                            "const": "service"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "interfaces": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 1,
+                            "prefixItems": [
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "unique-id": {
+                                            "const": "rag-sync-service-http"
+                                        }
+                                    },
+                                    "required": [
+                                        "unique-id"
+                                    ]
+                                }
+                            ]
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "vector-db-api-key"
+                            ]
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description",
+                        "interfaces",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "confluence"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/node",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "sharepoint"
+                        },
+                        "node-type": {
+                            "const": "system"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "name",
+                        "description"
+                    ]
+                }
+            ]
+        },
+        "relationships": {
+            "type": "array",
+            "minItems": 66,
+            "maxItems": 66,
+            "prefixItems": [
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-a2a-agents"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "execution-agent-bearer-token",
+                                "ui-agent-transport-encryption"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "orchestrator",
+                                    "nodes": [
+                                        "ui-test-execution-agent",
+                                        "api-test-execution-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-ui-agent-neo4j"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "ui-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "neo4j"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-ui-agent-llm"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "ui-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "llm-provider"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-api-agent-llm"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "api-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "llm-provider"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-ui-agent-sut"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "ui-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "system-under-test"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-api-agent-sut"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "api-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "system-under-test"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-ui-deployed-gce"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "gce-vm",
+                                    "nodes": [
+                                        "ui-test-execution-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-api-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "api-test-execution-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-ui-agent-otel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "ui-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "otel-collector"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-api-agent-otel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "api-test-execution-agent"
+                                    },
+                                    "destination": {
+                                        "node": "otel-collector"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-operator-panel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "operator",
+                                    "nodes": [
+                                        "ui-test-execution-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-incident-agent"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "orchestrator",
+                                    "nodes": [
+                                        "incident-creation-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-llm"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "llm-provider"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-atlassian-mcp"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "atlassian-mcp-basic-auth"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "atlassian-mcp-server"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-jira"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "jira"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-test-management"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "test-management-system"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-qdrant"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "vector-db-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "qdrant"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-embedding"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "embedding-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-prompt-guard"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "prompt-guard-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "incident-creation-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-incident-agent-otel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "incident-creation-agent"
+                                    },
+                                    "destination": {
+                                        "node": "otel-collector"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-requirements-review-agent"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "orchestrator",
+                                    "nodes": [
+                                        "requirements-review-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-llm"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "llm-provider"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-atlassian-mcp"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "atlassian-mcp-basic-auth"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "atlassian-mcp-server"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-jira"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "jira-credential-origin-scope"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "jira"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-qdrant"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "vector-db-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "qdrant"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-embedding"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "embedding-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-prompt-guard"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "prompt-guard-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "requirements-review-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-otel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "otel-collector"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-test-case-design-agent"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "orchestrator",
+                                    "nodes": [
+                                        "test-case-design-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-llm"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "llm-provider"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-jira"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "jira-credential-origin-scope"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "jira"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-test-management"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "test-management-system"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-qdrant"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "vector-db-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "qdrant"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-embedding"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "embedding-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-prompt-guard"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "prompt-guard-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "test-case-design-agent"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-otel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "otel-collector"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-rag-sync-service"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "job-invocation-iam"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "orchestrator",
+                                    "nodes": [
+                                        "rag-sync-service"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-qdrant"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "vector-db-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "qdrant"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-embedding"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "embedding-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-jira"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "jira"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-test-management"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "test-management-system"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-confluence"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "confluence"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-sharepoint"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "graph-oauth-client-credentials",
+                                "graph-credential-origin-scope"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "sharepoint"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "rag-sync-service"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-prompt-guard-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "prompt-guard-service"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-embedding-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "embedding-service"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-requirements-review-agent-document-conversion"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "requirements-review-agent"
+                                    },
+                                    "destination": {
+                                        "node": "document-conversion-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-test-case-design-agent-document-conversion"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "test-case-design-agent"
+                                    },
+                                    "destination": {
+                                        "node": "document-conversion-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-rag-sync-service-document-conversion"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "internal-service-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "rag-sync-service"
+                                    },
+                                    "destination": {
+                                        "node": "document-conversion-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-document-conversion-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "document-conversion-service"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-jira-webhook-orchestrator"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "jira"
+                                    },
+                                    "destination": {
+                                        "node": "orchestrator"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-operator-dashboard"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "interacts": {
+                                    "actor": "operator",
+                                    "nodes": [
+                                        "orchestrator"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-llm"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "orchestrator"
+                                    },
+                                    "destination": {
+                                        "node": "llm-provider"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-prompt-guard"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "orchestrator"
+                                    },
+                                    "destination": {
+                                        "node": "prompt-guard-service"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-qdrant"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "controls": {
+                            "type": "object",
+                            "required": [
+                                "vector-db-api-key"
+                            ]
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "orchestrator"
+                                    },
+                                    "destination": {
+                                        "node": "qdrant"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description",
+                        "controls"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-test-management"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "orchestrator"
+                                    },
+                                    "destination": {
+                                        "node": "test-management-system"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-otel"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "orchestrator"
+                                    },
+                                    "destination": {
+                                        "node": "otel-collector"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "orchestrator"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-orchestrator-jira"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "orchestrator"
+                                    },
+                                    "destination": {
+                                        "node": "jira"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-atlassian-mcp-jira"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "atlassian-mcp-server"
+                                    },
+                                    "destination": {
+                                        "node": "jira"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-atlassian-mcp-confluence"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "connects": {
+                                    "source": {
+                                        "node": "atlassian-mcp-server"
+                                    },
+                                    "destination": {
+                                        "node": "confluence"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-qdrant-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "qdrant"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                },
+                {
+                    "$ref": "https://calm.finos.org/release/1.2/meta/core.json#/defs/relationship",
+                    "type": "object",
+                    "properties": {
+                        "unique-id": {
+                            "const": "rel-atlassian-mcp-deployed-cloud-run"
+                        },
+                        "description": {
+                            "type": "string"
+                        },
+                        "relationship-type": {
+                            "const": {
+                                "deployed-in": {
+                                    "container": "cloud-run",
+                                    "nodes": [
+                                        "atlassian-mcp-server"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "required": [
+                        "description"
+                    ]
+                }
+            ]
+        }
+    },
+    "required": [
+        "nodes",
+        "relationships"
+    ]
+}

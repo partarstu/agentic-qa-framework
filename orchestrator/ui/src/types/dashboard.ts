@@ -7,46 +7,46 @@
  */
 
 export interface DashboardSummary {
-  agents_total: number;
-  agents_available: number;
-  agents_busy: number;
-  agents_broken: number;
-  tasks_running: number;
-  tasks_completed: number;
-  tasks_failed: number;
-  tasks_total: number;
-  errors_total: number;
-  tokens_total: number;
-  cost_usd_total: number | null;
-  orchestrator_start_time: string;
-  uptime_seconds: number;
-  current_time: string;
-  orchestrator_model: string;
-  orchestrator_version: string;
+  agentsTotal: number;
+  agentsAvailable: number;
+  agentsBusy: number;
+  agentsBroken: number;
+  tasksRunning: number;
+  tasksCompleted: number;
+  tasksFailed: number;
+  tasksTotal: number;
+  errorsTotal: number;
+  tokensTotal: number;
+  costUsdTotal: number | null;
+  orchestratorStartTime: string;
+  uptimeSeconds: number;
+  currentTime: string;
+  orchestratorModel: string;
+  orchestratorVersion: string;
 }
 
 /** Usage of one operation (the main agent or one sub-agent) inside a task run. */
 export interface OperationUsage {
   operation: string;
-  model_name: string;
+  modelName: string;
   requests: number;
-  uncached_input_tokens: number;
-  cache_read_tokens: number;
-  cache_write_tokens: number;
-  output_tokens: number;
-  tool_calls: number;
-  cost_usd: number | null;
+  uncachedInputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  outputTokens: number;
+  toolCalls: number;
+  costUsd: number | null;
 }
 
 export interface TokenUsage {
-  model_name: string;
-  input_tokens: number;
-  output_tokens: number;
-  total_tokens: number;
-  cache_read_tokens: number;
+  modelName: string;
+  inputTokens: number;
+  outputTokens: number;
+  totalTokens: number;
+  cacheReadTokens: number;
   requests: number;
-  tool_calls: number;
-  cost_usd: number | null;
+  toolCalls: number;
+  costUsd: number | null;
   /** Absent for external agents emitting the older usage shape. */
   operations?: OperationUsage[];
 }
@@ -54,13 +54,12 @@ export interface TokenUsage {
 export interface AgentCapabilities {
   streaming?: boolean;
   pushNotifications?: boolean;
-  stateTransitionHistory?: boolean;
 }
 
 export interface RunningTask {
-  task_id: string;
+  taskId: string;
   description: string;
-  start_time: string;
+  startTime: string;
 }
 
 export interface AgentInfo {
@@ -71,34 +70,33 @@ export interface AgentInfo {
   url: string;
   status: 'AVAILABLE' | 'BUSY' | 'BROKEN';
   capabilities: AgentCapabilities | null;
-  running_tasks: RunningTask[];
-  task_capacity: number;
-  broken_reason: 'OFFLINE' | 'TASK_STUCK' | null;
-  stuck_task_id: string | null;
+  runningTasks: RunningTask[];
+  taskCapacity: number;
+  brokenReason: 'OFFLINE' | 'TASK_STUCK' | null;
+  stuckTaskId: string | null;
 }
 
 export interface TaskInfo {
-  task_id: string;
-  agent_id: string;
-  agent_name: string;
+  taskId: string;
+  agentId: string;
+  agentName: string;
   description: string;
   status: 'PENDING' | 'RUNNING' | 'COMPLETED' | 'FAILED' | 'CANCELLED';
-  start_time: string;
-  end_time: string | null;
-  duration_ms: number | null;
-  error_message: string | null;
-  current_activity: string | null;
-  token_usage: TokenUsage | null;
+  startTime: string;
+  endTime: string | null;
+  durationMs: number | null;
+  errorMessage: string | null;
+  currentActivity: string | null;
+  tokenUsage: TokenUsage | null;
 }
 
 export interface ErrorInfo {
-  error_id: string;
+  errorId: string;
   timestamp: string;
   message: string;
-  task_id: string | null;
-  agent_id: string | null;
-  module: string | null;
-  traceback_snippet: string | null;
+  taskId: string | null;
+  agentId: string | null;
+  tracebackSnippet: string | null;
 }
 
 /** A parsed log line whose `id` a streamed line and the same line on a page share. */
@@ -108,19 +106,19 @@ export interface LogEntry {
   level: string;
   logger: string;
   message: string;
-  task_id?: string | null;
-  agent_id?: string | null;
-  agent_name?: string | null;
+  taskId?: string | null;
+  agentId?: string | null;
+  agentName?: string | null;
 }
 
 export interface RagSyncOutcome {
-  sync_type: string;
+  syncType: string;
   scope: string;
   status: string;
-  processed_count: number;
+  processedCount: number;
   message: string;
-  started_at?: string;
-  updated_at: string;
+  startedAt?: string;
+  updatedAt: string;
   stale: boolean;
 }
 
@@ -131,33 +129,33 @@ export interface DiscoveryResult {
 }
 
 export interface RunningTaskSnapshot {
-  task_id: string;
-  agent_id: string;
+  taskId: string;
+  agentId: string;
   description: string;
-  current_activity: string | null;
+  currentActivity: string | null;
 }
 
 export interface SnapshotPayload {
   version: number;
-  agents: Array<{ id: string; name: string; status: string; running_task_ids: string[] }>;
-  running_tasks: RunningTaskSnapshot[];
+  agents: Array<{ id: string; name: string; status: string; runningTaskIds: string[] }>;
+  runningTasks: RunningTaskSnapshot[];
 }
 
 export interface AgentActivityPayload {
-  task_id: string;
-  agent_id: string;
+  taskId: string;
+  agentId: string;
   text: string;
 }
 
 export interface TaskDonePayload {
-  task_id: string;
-  agent_id: string;
+  taskId: string;
+  agentId: string;
   status: TaskInfo['status'];
-  error_message?: string | null;
+  errorMessage?: string | null;
 }
 
 export interface LogBatchPayload {
-  task_id: string;
+  taskId: string;
   entries: LogEntry[];
 }
 

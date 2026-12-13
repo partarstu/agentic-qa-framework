@@ -1,0 +1,1713 @@
+{
+    "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+    "$id": "https://github.com/partarstu/agentic-qa-framework/blob/main/calm/architecture/execution-agents.arch.json",
+    "unique-id": "execution-agents",
+    "name": "AI-Powered Test Execution Agents",
+    "description": "Self-contained architecture of the UI and API test execution agents owned by this repository. The LLM provider, the system under test and the services that are not migrated yet are modeled as external systems.",
+    "nodes": [
+        {
+            "unique-id": "ui-test-execution-agent",
+            "node-type": "service",
+            "name": "UI Test Execution Agent",
+            "description": "Drives the system under test via computer vision and mouse/keyboard control, using a Neo4j-backed knowledge graph for UI element and procedure grounding. It serves two endpoints on two ports. The A2A endpoint is reachable only from inside the VPC and requires an `Authorization: Bearer <AGENT_AUTH_TOKEN>` header; a missing or mismatched token is rejected with 401. If AGENT_AUTH_TOKEN is unset, the endpoint is open and a warning is logged (local development only); the GCE VM does not start the agent without it. On the GCE VM the A2A endpoint is served over TLS with the PEM pair from AGENT_TLS_CERT/AGENT_TLS_KEY (self-signed allowed). The operator panel is public, served over HTTPS with the PEM pair from PANEL_TLS_CERT/PANEL_TLS_KEY (plain HTTP with a warning on local runs) and protected by a password login (PANEL_PASSWORD) with a session cookie; it carries every operator interaction (timeline, prompts, the live screen relayed from Xvnc over a Unix domain socket inside the container, knowledge graph health and exploration).",
+            "interfaces": [
+                {
+                    "unique-id": "ui-agent-a2a",
+                    "description": "A2A endpoint called by the orchestrator. The GCE VM sets PORT=443 and serves it over TLS; local runs serve plain HTTP.",
+                    "protocol": "A2A JSON-RPC over HTTPS",
+                    "port": 8005,
+                    "port-env": "PORT",
+                    "authentication": "Bearer token (AGENT_AUTH_TOKEN)",
+                    "exposure": "internal"
+                },
+                {
+                    "unique-id": "ui-agent-panel",
+                    "description": "Operator panel: the web page, its REST API, the SSE event stream and the WebSocket relay of the live screen.",
+                    "protocol": "HTTPS with SSE and WebSocket (plain HTTP on local runs)",
+                    "port": 8443,
+                    "port-env": "PANEL_PORT",
+                    "authentication": "Password login (PANEL_PASSWORD) with a session cookie",
+                    "exposure": "public"
+                }
+            ]
+        },
+        {
+            "unique-id": "api-test-execution-agent",
+            "node-type": "service",
+            "name": "API Test Execution Agent",
+            "description": "Drives the system under test by calling its HTTP APIs. The main A2A endpoint requires an `Authorization: Bearer <AGENT_AUTH_TOKEN>` header; a missing or mismatched token is rejected with 401. If AGENT_AUTH_TOKEN is unset, the endpoint is open and a warning is logged (local development only).",
+            "interfaces": [
+                {
+                    "unique-id": "api-agent-a2a",
+                    "description": "A2A endpoint called by the orchestrator. On Cloud Run the container listens on PORT=8005 behind the service's HTTPS URL with internal ingress.",
+                    "protocol": "A2A JSON-RPC over HTTP (HTTPS through Cloud Run)",
+                    "port": 8006,
+                    "port-env": "PORT",
+                    "authentication": "Bearer token (AGENT_AUTH_TOKEN)",
+                    "exposure": "internal"
+                }
+            ]
+        },
+        {
+            "unique-id": "neo4j",
+            "node-type": "database",
+            "name": "Neo4j Knowledge Graph",
+            "description": "Knowledge graph database storing UI elements and procedures used by the UI test execution agent for element grounding, and the history of its execution runs with their step resolutions.",
+            "controls": {
+                "data-store-network-isolation": {
+                    "description": "Neo4j accepts Bolt and HTTP connections only from QuAIA's VPC and, for operators, through Identity-Aware Proxy TCP forwarding; its public IP answers on no database port.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/network-isolation.requirement.json",
+                            "config": {
+                                "control-id": "quaia-neo4j-network-isolation",
+                                "name": "Neo4j Network Isolation",
+                                "description": "Neo4j accepts Bolt and HTTP connections only from QuAIA's VPC and, for operators, through Identity-Aware Proxy TCP forwarding; its public IP answers on no database port.",
+                                "mechanism": "VPC firewall rule allow-neo4j on tcp:7687 and tcp:7474 of agent-network",
+                                "allowed-sources": [
+                                    "agent-network internal ranges (10.128.0.0/9)",
+                                    "Identity-Aware Proxy TCP forwarding (35.235.240.0/20), authorised through IAM"
+                                ],
+                                "public-access": false,
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "orchestrator",
+            "node-type": "service",
+            "name": "Orchestrator",
+            "description": "Central hub of QuAIA: it discovers and health-checks the registered agents and recovers broken ones, routes each A2A task to the agent its model selects (an agent declaring a task capacity in its card runs that many tasks at once), runs the requirements review, test case design and test execution workflows started by Jira webhooks or API callers (worker queues with failover, result extraction, incident requests, the upload to the test management system and the Allure report), takes the RAG sync scope lock and starts the sync job or calls the local sync service, receives the sync outcomes, serves the monitoring dashboard (JWT login, SSE streams, history persisted in Qdrant) and exposes its own A2A endpoint through which the agents it supervises delegate a task to the registered agent that fits it.",
+            "interfaces": [
+                {
+                    "unique-id": "orchestrator-http",
+                    "description": "Workflow routes (/new-requirements-available, /story-ready-for-test-case-generation, /execute-tests, /execute-test, /update-*-db) with X-API-Key = ORCHESTRATOR_API_KEY, failing closed (HTTP 503) while it is unset; the dashboard API under /api with a JWT bearer token and its SSE streams with short-lived stream tokens; the static dashboard UI; the A2A delegation endpoint under /a2a with X-API-Key = INTERNAL_SERVICE_API_KEY.",
+                    "protocol": "HTTP (HTTPS through Cloud Run), A2A JSON-RPC under /a2a",
+                    "port": 8000,
+                    "port-env": "PORT",
+                    "authentication": "API key (X-API-Key), JWT bearer (dashboard), API key (X-API-Key = INTERNAL_SERVICE_API_KEY, delegation)",
+                    "exposure": "public"
+                }
+            ],
+            "controls": {
+                "orchestrator-api-key": {
+                    "description": "Control and webhook endpoints require an X-API-Key header and fail closed (HTTP 503) when ORCHESTRATOR_API_KEY is unset.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-orchestrator-api-key",
+                                "name": "Orchestrator API Key",
+                                "description": "Requests to control and webhook endpoints must carry a valid X-API-Key header.",
+                                "auth-method": "api-key",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                },
+                "dashboard-jwt": {
+                    "description": "Monitoring dashboard endpoints require a signed JWT; the login verifies the submitted password against the bcrypt hash DASHBOARD_PASSWORD_HASH (never plaintext) and is rate limited per client IP.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-dashboard-jwt",
+                                "name": "Dashboard JWT",
+                                "description": "Dashboard API access requires a valid JWT signed with DASHBOARD_JWT_SECRET; the login verifies credentials against DASHBOARD_PASSWORD_HASH with bcrypt.",
+                                "auth-method": "jwt",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                },
+                "login-rate-limit": {
+                    "description": "The login endpoint allows LOGIN_RATE_LIMIT_ATTEMPTS (5) attempts per LOGIN_RATE_LIMIT_WINDOW_SECONDS (60) per client IP, tracked in an in-process sliding window; exceeding it returns HTTP 429 with Retry-After.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/rate-limiting.requirement.json",
+                            "config": {
+                                "control-id": "quaia-login-rate-limit",
+                                "name": "Login Rate Limit",
+                                "description": "Login attempts per client IP are bounded to 5 per minute (application layer; a second layer is the platform load balancer's job).",
+                                "rate-limit": "5/minute per client IP",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "llm-provider",
+            "node-type": "system",
+            "name": "LLM Provider",
+            "description": "LLM provider used by both agents for vision grounding, test case extraction, and step/precondition execution decisions: a vendor API (Google Gemini, OpenAI, Groq, Anthropic) or a self-hosted OpenAI-compatible model service (Holo3.1, Qwen3.8) on Cloud Run, which the agents call with a Google identity token, or Qwen3.8 on a Compute Engine Spot VM reached through an IAP tunnel and called with an API key."
+        },
+        {
+            "unique-id": "system-under-test",
+            "node-type": "system",
+            "name": "System Under Test",
+            "description": "External application under test, driven by the UI agent through UI interaction and by the API agent through its HTTP APIs."
+        },
+        {
+            "unique-id": "gce-vm",
+            "node-type": "system",
+            "name": "GCE VM",
+            "description": "Google Compute Engine VM hosting the UI test execution agent in a Docker container. It publishes two ports: the A2A port (443), served over TLS and opened by the firewall to the VPC only, and the operator panel port (8443), open to the panel's source ranges. The X display is served by Xvnc on a Unix domain socket inside the container, so no VNC or noVNC port is published."
+        },
+        {
+            "unique-id": "cloud-run",
+            "node-type": "system",
+            "name": "Cloud Run",
+            "description": "Google Cloud Run hosting the API test execution agent, the incident creation agent and the self-hosted Holo3.1 and Qwen3.8 model services (Holo3.1 from ui_test_execution_agent/deployment/holo)."
+        },
+        {
+            "unique-id": "otel-collector",
+            "node-type": "system",
+            "name": "OpenTelemetry Collector",
+            "description": "External OpenTelemetry collector receiving the GenAI token-usage and call-duration metrics of the agents over OTLP. Configured through the standard OTEL_* environment variables and not provisioned by this repository; with no endpoint configured the agents export nothing."
+        },
+        {
+            "unique-id": "operator",
+            "node-type": "actor",
+            "name": "Operator",
+            "description": "The person who supervises the UI agent's runs in a browser: answers its prompts, watches or drives the live screen and reviews the knowledge graph. The panel credential belongs to one person, so the panel has no user identities."
+        },
+        {
+            "unique-id": "incident-creation-agent",
+            "node-type": "service",
+            "name": "Incident Creation Agent",
+            "description": "Creates a Jira bug for a failed test execution that QuAIA's orchestrator sends, unless it finds the failure already reported: it gathers duplicate candidates from the issues linked to the test case and from a vector search of the project's open bugs, lets a duplicate detection sub-agent confirm them, and otherwise creates the bug, links it to the test case and attaches the execution's artifacts. The A2A endpoint requires an `Authorization: Bearer <AGENT_AUTH_TOKEN>` header when AGENT_AUTH_TOKEN is set; if it is unset, the endpoint is open and a warning is logged.",
+            "interfaces": [
+                {
+                    "unique-id": "incident-agent-a2a",
+                    "description": "A2A endpoint called by the orchestrator. On Cloud Run the container listens behind the service's HTTPS URL with internal ingress.",
+                    "protocol": "A2A JSON-RPC over HTTP (HTTPS through Cloud Run)",
+                    "port": 8007,
+                    "port-env": "PORT",
+                    "authentication": "Bearer token (AGENT_AUTH_TOKEN)",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "prompt-injection-guard": {
+                    "description": "Untrusted text is screened for prompt injection before it reaches the LLM when PROMPT_INJECTION_CHECK_ENABLED is set; a flagged text or a failed check ends the task.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/prompt-injection.requirement.json",
+                            "config": {
+                                "control-id": "quaia-prompt-injection-incident-creation-agent",
+                                "name": "Prompt Injection Guard",
+                                "description": "Every model request of the agent and its sub-agent is checked by the prompt guard service before it is sent.",
+                                "provider": "protect_ai",
+                                "min-score": 0.8,
+                                "enabled-by-default": false
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "atlassian-mcp-server",
+            "node-type": "system",
+            "name": "Atlassian MCP Server",
+            "description": "MCP server (streamable HTTP) that exposes Jira and Confluence operations as tools; the incident creation and requirements review agents use only their allow-listed Jira tools and authenticate every request with the Jira account's basic auth. Operated outside this repository."
+        },
+        {
+            "unique-id": "test-management-system",
+            "node-type": "system",
+            "name": "Test Management System",
+            "description": "Zephyr Scale Cloud or Xray Cloud (with the Jira REST API for the links of an Xray test), selected by TEST_MANAGEMENT_SYSTEM: it holds the test cases and the issues linked to them; the RAG sync service lists a project's test cases there."
+        },
+        {
+            "unique-id": "qdrant",
+            "node-type": "database",
+            "name": "Qdrant Vector Database",
+            "description": "Vector database shared with QuAIA's services: the Jira issues collection searched for duplicate bugs, the Confluence and SharePoint document collections searched for reference documentation and the metadata collection recording which embedding model produced each collection's vectors. The RAG sync service writes all of them, the test case collection and the metadata records of the syncs (locks, cursors, fingerprints, outcomes). Accessed over its REST API.",
+            "controls": {
+                "data-store-network-isolation": {
+                    "description": "Qdrant accepts requests only from QuAIA's VPC: its Cloud Run service has internal ingress, and its callers route all their traffic through the VPC.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/network-isolation.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-network-isolation",
+                                "name": "Qdrant Network Isolation",
+                                "description": "Qdrant accepts requests only from QuAIA's VPC: its Cloud Run service has internal ingress, and its callers route all their traffic through the VPC.",
+                                "mechanism": "Cloud Run ingress internal on qdrant-vector-db",
+                                "allowed-sources": [
+                                    "agent-network, through the callers' Direct VPC egress that routes all traffic through the VPC"
+                                ],
+                                "public-access": false,
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "embedding-service",
+            "node-type": "service",
+            "name": "Embedding Service",
+            "description": "Turns texts into the dense vectors of the vector database with the text encoder of EmbeddingGemma 2 (the ONNX export onnx-community/embeddinggemma-2-ONNX, fp32, pinned revision) on ONNX Runtime, in process, and reports the configured model identity (EMBEDDING_TEXT_MODEL) that the metadata collection records for every collection. Document texts and queries get the model's retrieval prompts and are embedded whole, one model run per text. The model is loaded in the background at start; requests that arrive during the load wait for it, and a failed load is tried again by the next request. Batches are limited to EMBEDDING_MAX_BATCH_SIZE texts of at most EMBEDDING_MAX_TEXT_LENGTH characters. Called with the internal service API key by the agents and the RAG sync service.",
+            "interfaces": [
+                {
+                    "unique-id": "embedding-service-http",
+                    "description": "POST /embed-document-text and POST /embed-query-text take a list of texts and answer one dense vector per text with the model identity; GET /health is liveness and GET /ready answers 200 once the model is loaded (the Cloud Run startup probe); neither needs a key. While INTERNAL_SERVICE_API_KEY is set, the two embed routes require X-API-Key equal to it; while it is unset the service is open and relies on network isolation.",
+                    "protocol": "HTTP",
+                    "port": 8080,
+                    "port-env": "PORT",
+                    "authentication": "API key (X-API-Key = INTERNAL_SERVICE_API_KEY) when configured",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Callers must present a matching X-API-Key (INTERNAL_SERVICE_API_KEY) when the service is not network-isolated.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-embedding",
+                                "name": "Internal Service API Key",
+                                "description": "Embedding service requires a shared X-API-Key from internal callers.",
+                                "auth-method": "api-key",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "document-conversion-service",
+            "node-type": "service",
+            "name": "Document Conversion Service",
+            "description": "Converts office documents that no model reads into formats every model reads: documents and presentations (.doc, .docx, .ppt, .pptx, .odt, .odp, .rtf) into PDF with a headless LibreOffice, spreadsheets (.xlsx, .xls, .ods) into Markdown, one section with a table per worksheet, and PDFs into one PNG image per page for the models that cannot read PDF. Each conversion runs in its own LibreOffice profile with macros disabled, bounded in time and in the number of conversions at once; a request beyond that bound is refused with HTTP 503 and retried by the caller. It holds no credential except the internal service API key and makes no outbound calls, so a malicious file converted here reaches no secret. Called with the internal service API key by the requirements review agent and the test case design agent for Jira attachments and by the RAG sync service for ingested files.",
+            "interfaces": [
+                {
+                    "unique-id": "document-conversion-service-http",
+                    "description": "POST /convert/pdf takes a document or presentation and its file name and answers the PDF; POST /convert/markdown takes a spreadsheet and its file name and answers the name and Markdown of each worksheet; POST /convert/page-images takes a PDF and answers one PNG per page with the total page count; GET /health is liveness and GET /ready answers 200 once LibreOffice is found (the Cloud Run startup probe); neither needs a key. While INTERNAL_SERVICE_API_KEY is set, the two convert routes require X-API-Key equal to it; while it is unset the service is open and relies on network isolation.",
+                    "protocol": "HTTP",
+                    "port": 8080,
+                    "port-env": "PORT",
+                    "authentication": "API key (X-API-Key = INTERNAL_SERVICE_API_KEY) when configured",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Callers must present a matching X-API-Key (INTERNAL_SERVICE_API_KEY) when the service is not network-isolated.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-document-conversion",
+                                "name": "Internal Service API Key",
+                                "description": "Document conversion service requires a shared X-API-Key from internal callers.",
+                                "auth-method": "api-key",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "prompt-guard-service",
+            "node-type": "service",
+            "name": "Prompt Guard Service",
+            "description": "Tells whether a text is a prompt injection with the multilingual mmBERT-small classifier Horizon-Labs/prompt-injection-guard-small (pinned revision) on ONNX Runtime, in process. The model is loaded on the first check; a text longer than 2,048 tokens is checked in overlapping windows, the caller's description is put in front of each, and the text counts as an injection when any window is classified as not safe with a score at or above the caller's threshold. Checks run one at a time. Called with the internal service API key by every agent and the orchestrator when the prompt injection check is enabled.",
+            "interfaces": [
+                {
+                    "unique-id": "prompt-guard-service-http",
+                    "description": "POST /check takes the text, its description and the threshold and answers whether the text is a prompt injection; GET /health needs no key. While INTERNAL_SERVICE_API_KEY is set, /check requires X-API-Key equal to it; while it is unset the service is open and relies on network isolation.",
+                    "protocol": "HTTP",
+                    "port": 8080,
+                    "port-env": "PORT",
+                    "authentication": "API key (X-API-Key = INTERNAL_SERVICE_API_KEY) when configured",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Callers must present a matching X-API-Key (INTERNAL_SERVICE_API_KEY) when the service is not network-isolated.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-prompt-guard",
+                                "name": "Internal Service API Key",
+                                "description": "Prompt guard service requires a shared X-API-Key from internal callers.",
+                                "auth-method": "api-key",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "requirements-review-agent",
+            "node-type": "service",
+            "name": "Requirements Review Agent",
+            "description": "Reviews a Jira story that QuAIA's orchestrator sends: it reads the story, picks its review focus areas, downloads the story's attachments, retrieves reference documentation from the Confluence and SharePoint document collections when retrieval is enabled, runs one focused review sub-agent per focus area in parallel, merges their findings with a merge sub-agent and posts the feedback as a comment on the story. The A2A endpoint requires an `Authorization: Bearer <AGENT_AUTH_TOKEN>` header when AGENT_AUTH_TOKEN is set; if it is unset, the endpoint is open and a warning is logged.",
+            "interfaces": [
+                {
+                    "unique-id": "requirements-review-agent-a2a",
+                    "description": "A2A endpoint called by the orchestrator. On Cloud Run the container listens behind the service's HTTPS URL with internal ingress.",
+                    "protocol": "A2A JSON-RPC over HTTP (HTTPS through Cloud Run)",
+                    "port": 8001,
+                    "port-env": "PORT",
+                    "authentication": "Bearer token (AGENT_AUTH_TOKEN)",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "prompt-injection-guard": {
+                    "description": "Untrusted text is screened for prompt injection before it reaches the LLM when PROMPT_INJECTION_CHECK_ENABLED is set; a flagged text or a failed check ends the task.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/prompt-injection.requirement.json",
+                            "config": {
+                                "control-id": "quaia-prompt-injection-requirements-review-agent",
+                                "name": "Prompt Injection Guard",
+                                "description": "Every model request of the agent and its sub-agents is checked by the prompt guard service before it is sent.",
+                                "provider": "protect_ai",
+                                "min-score": 0.8,
+                                "enabled-by-default": false
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "test-case-design-agent",
+            "node-type": "service",
+            "name": "Test Case Design Agent",
+            "description": "Designs the test cases of a Jira user story that QuAIA's orchestrator sends through four step tools its model calls in order: generate, review, fix and publish. It reads the story and downloads its attachments over the Jira REST API, extracts the acceptance criteria and generates, reviews and fixes the test cases with in-process generation, review and classification sub-agents sharing one design session, until no finding at or above the configured severity remains, the iteration limit is reached or a review shows no progress. Each review round checks the new and changed test cases for duplicates in the test case collection; publishing saves them in the test management system linked to the story, classifies them and posts each one's review comment and review status, resuming after the last completed write. The A2A endpoint requires an `Authorization: Bearer <AGENT_AUTH_TOKEN>` header when AGENT_AUTH_TOKEN is set; if it is unset, the endpoint is open and a warning is logged.",
+            "interfaces": [
+                {
+                    "unique-id": "test-case-design-agent-a2a",
+                    "description": "A2A endpoint called by the orchestrator. On Cloud Run the container listens behind the service's HTTPS URL with internal ingress.",
+                    "protocol": "A2A JSON-RPC over HTTP (HTTPS through Cloud Run)",
+                    "port": 8005,
+                    "port-env": "PORT",
+                    "authentication": "Bearer token (AGENT_AUTH_TOKEN)",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "prompt-injection-guard": {
+                    "description": "Untrusted text is screened for prompt injection before it reaches the LLM when PROMPT_INJECTION_CHECK_ENABLED is set; a flagged text or a failed check ends the task.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/prompt-injection.requirement.json",
+                            "config": {
+                                "control-id": "quaia-prompt-injection-test-case-design-agent",
+                                "name": "Prompt Injection Guard",
+                                "description": "Every model request of the agent and its sub-agents is checked by the prompt guard service before it is sent.",
+                                "provider": "protect_ai",
+                                "min-score": 0.8,
+                                "enabled-by-default": false
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "jira",
+            "node-type": "system",
+            "name": "Jira",
+            "description": "Jira Cloud REST API: the requirements review agent downloads the attachments of the reviewed story and posts its review comment there; the test case design agent reads the text and downloads the attachments of the designed story there; the incident creation agent reads the bugs linked to a failed test case and attaches the execution's files to the bug it created there; the Xray client reads the links of an Xray test there and, for the test case design agent, creates, links, comments, labels and transitions the test issues. The RAG sync service searches the issues of a project there for the issue collection. Operated outside this repository."
+        },
+        {
+            "unique-id": "rag-sync-service",
+            "node-type": "service",
+            "name": "RAG Sync Service",
+            "description": "Synchronizes the RAG content of QuAIA's vector database: the Jira issues of a project (incrementally, by a cursor), the test cases of a project from the test management system (full resync), the page bodies and attachments of a Confluence space or page, and the files of a SharePoint drive or folder (delta enumeration). Documents are normalized to Markdown, chunked with breadcrumbs, extracted page by page with page images and OCR (Tesseract), office files converted by the document conversion service, embedded and upserted; fingerprints skip unchanged items and removed items are reconciled. One sync per scope runs at a time under a lock in the metadata collection, and the terminal outcome is stored there and posted to the orchestrator when configured. One image with two entry points: the command-line runner of the Cloud Run job `rag-sync-job`, which the orchestrator starts with the scope options and its lock token as arguments and whose exit code reports the outcome, and the local sync service for development.",
+            "interfaces": [
+                {
+                    "unique-id": "rag-sync-service-http",
+                    "description": "Local sync service called by the orchestrator in local mode: POST /sync/jira, /sync/test_cases, /sync/confluence and /sync/sharepoint run one sync inline; GET /health needs no key. Every other route requires X-API-Key equal to INTERNAL_SERVICE_API_KEY and fails closed (HTTP 503) while it is unset.",
+                    "protocol": "HTTP",
+                    "port": 8080,
+                    "port-env": "PORT",
+                    "authentication": "API key (X-API-Key = INTERNAL_SERVICE_API_KEY)",
+                    "exposure": "internal"
+                }
+            ],
+            "controls": {
+                "vector-db-api-key": {
+                    "description": "Calls to Qdrant carry the shared QDRANT_API_KEY when one is configured.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-api-key",
+                                "name": "Qdrant API Key",
+                                "description": "Every client into the vector database authenticates with the shared QDRANT_API_KEY when one is configured.",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "confluence",
+            "node-type": "system",
+            "name": "Confluence",
+            "description": "Atlassian Confluence Cloud (REST API v2), source of the page bodies and attachments ingested into the Confluence document collection. Operated outside this repository."
+        },
+        {
+            "unique-id": "sharepoint",
+            "node-type": "system",
+            "name": "Microsoft SharePoint",
+            "description": "Microsoft SharePoint document libraries (drive items), read through the Microsoft Graph API with app-only access, source of the files ingested into the SharePoint document collection. Operated outside this repository."
+        }
+    ],
+    "relationships": [
+        {
+            "unique-id": "rel-orchestrator-a2a-agents",
+            "description": "Orchestrator routes test-execution tasks to both agents over A2A (HTTPS to the API agent on Cloud Run; HTTPS inside the VPC to the UI agent, whose certificate the orchestrator pins).",
+            "controls": {
+                "ui-agent-transport-encryption": {
+                    "description": "The orchestrator reaches the UI agent's A2A endpoint on its GCE VM only over TLS and accepts only the certificate stored for it in Secret Manager (AGENT_TLS_CERT, self-signed allowed), so the bearer token never travels in plain text; any other certificate or a plain-text answer ends the connection.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/transport-encryption.requirement.json",
+                            "config": {
+                                "control-id": "quaia-ui-agent-transport-encryption",
+                                "name": "UI Agent Transport Encryption",
+                                "description": "Calls to the UI agent's A2A endpoint on its VM are encrypted with TLS against a pinned certificate.",
+                                "protocol": "TLS 1.3 only, on a listener that serves no plain HTTP",
+                                "server-certificate": "PEM pair from the Secret Manager secrets AGENT_TLS_CERT and AGENT_TLS_KEY, read by the VM at boot",
+                                "certificate-validation": "The orchestrator pins the certificate from AGENT_TLS_CERT for the UI agent's host, checks its validity period and refuses every other certificate",
+                                "plaintext-allowed": false,
+                                "enforced": true
+                            }
+                        }
+                    ]
+                },
+                "execution-agent-bearer-token": {
+                    "description": "When AGENT_AUTH_TOKEN is set, the orchestrator presents it as an Authorization: Bearer token on the agents' guarded main A2A endpoint; the agents reject mismatching or missing tokens with HTTP 401.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-execution-agent-bearer-token",
+                                "name": "Execution Agent Bearer Token",
+                                "description": "Calls to the execution agents' main A2A endpoint are authenticated with a shared bearer token.",
+                                "auth-method": "api-key",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "interacts": {
+                    "actor": "orchestrator",
+                    "nodes": [
+                        "ui-test-execution-agent",
+                        "api-test-execution-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-ui-agent-neo4j",
+            "description": "UI agent reads/writes the knowledge graph (Bolt, over the internal address of the Neo4j VM in the VPC).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "ui-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "neo4j"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-ui-agent-llm",
+            "description": "UI agent calls the LLM provider (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "ui-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "llm-provider"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-api-agent-llm",
+            "description": "API agent calls the LLM provider (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "api-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "llm-provider"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-ui-agent-sut",
+            "description": "UI agent drives the system under test via UI interaction.",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "ui-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "system-under-test"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-api-agent-sut",
+            "description": "API agent calls the system under test HTTP APIs.",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "api-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "system-under-test"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-ui-deployed-gce",
+            "description": "UI agent runs in a Docker container on the GCE VM, which publishes the A2A port to the VPC only and the operator panel port publicly; no VNC or noVNC port is published.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "gce-vm",
+                    "nodes": [
+                        "ui-test-execution-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-api-deployed-cloud-run",
+            "description": "API agent runs on Cloud Run.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "api-test-execution-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-ui-agent-otel",
+            "description": "UI agent exports its GenAI metrics to the OpenTelemetry collector (OTLP).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "ui-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "otel-collector"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-api-agent-otel",
+            "description": "API agent exports its GenAI metrics to the OpenTelemetry collector (OTLP).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "api-test-execution-agent"
+                    },
+                    "destination": {
+                        "node": "otel-collector"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-operator-panel",
+            "description": "Operator supervises runs, answers prompts, reviews the knowledge graph health and explores the knowledge graph through the operator panel over HTTPS with a password login.",
+            "relationship-type": {
+                "interacts": {
+                    "actor": "operator",
+                    "nodes": [
+                        "ui-test-execution-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-incident-agent",
+            "description": "Orchestrator discovers and health-checks the incident creation agent and sends it one incident creation task per failed test execution over A2A (HTTPS to Cloud Run with internal ingress), with the execution's artifacts as file parts.",
+            "relationship-type": {
+                "interacts": {
+                    "actor": "orchestrator",
+                    "nodes": [
+                        "incident-creation-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-llm",
+            "description": "Incident creation agent and its duplicate detection sub-agent call the LLM provider (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "llm-provider"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-atlassian-mcp",
+            "description": "Incident creation agent creates the bug through the allow-listed Jira tool `jira_create_issue` of the Atlassian MCP server, one session per task (HTTPS).",
+            "controls": {
+                "atlassian-mcp-basic-auth": {
+                    "description": "Every request to the Atlassian MCP server carries basic auth with the agent's Jira account (JIRA_USERNAME, JIRA_API_TOKEN); the server runs without ALLOW_GLOBAL_CRED_FALLBACK and refuses a request without credentials (HTTP 401).",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-atlassian-mcp-basic-auth-incident-creation",
+                                "name": "Atlassian MCP Basic Auth",
+                                "description": "The agent's MCP requests authenticate with Jira basic auth; the server refuses unauthenticated requests.",
+                                "auth-method": "basic",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "atlassian-mcp-server"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-jira",
+            "description": "Incident creation agent reads the bugs linked to a failed test case by JQL and attaches the execution's files to the bug it created over the Jira REST API with basic auth (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "jira"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-test-management",
+            "description": "Incident creation agent reads the issues linked to a test case and links the created bug to it (Zephyr Scale REST, or Xray with Jira REST; HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "test-management-system"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-qdrant",
+            "description": "Incident creation agent searches the Jira issues collection for duplicate bugs and reads, or records when absent, the collection's embedding model identity in the metadata collection (REST over HTTPS).",
+            "controls": {
+                "vector-db-api-key": {
+                    "description": "Calls to Qdrant carry the shared QDRANT_API_KEY when one is configured.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-api-key",
+                                "name": "Qdrant API Key",
+                                "description": "Every client into the vector database authenticates with the shared QDRANT_API_KEY when one is configured.",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "qdrant"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-embedding",
+            "description": "Incident creation agent embeds the incident description through the embedding service before the duplicate search (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "embedding-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-prompt-guard",
+            "description": "Incident creation agent screens the text of every model request through the prompt guard service when the prompt injection check is enabled (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "prompt-guard-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-deployed-cloud-run",
+            "description": "Incident creation agent runs on Cloud Run with internal ingress.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "incident-creation-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-incident-agent-otel",
+            "description": "Incident creation agent exports its per-task token-usage metrics to the OpenTelemetry collector (OTLP).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "incident-creation-agent"
+                    },
+                    "destination": {
+                        "node": "otel-collector"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-requirements-review-agent",
+            "description": "Orchestrator discovers and health-checks the requirements review agent and sends it one review task per story over A2A (HTTPS to Cloud Run with internal ingress).",
+            "relationship-type": {
+                "interacts": {
+                    "actor": "orchestrator",
+                    "nodes": [
+                        "requirements-review-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-llm",
+            "description": "Requirements review agent, its focused review sub-agents and its merge sub-agent call the LLM provider (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "llm-provider"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-atlassian-mcp",
+            "description": "Requirements review agent reads the story and may comment on it through the allow-listed Jira tools of the Atlassian MCP server, one session per task (HTTPS).",
+            "controls": {
+                "atlassian-mcp-basic-auth": {
+                    "description": "Every request to the Atlassian MCP server carries basic auth with the agent's Jira account (JIRA_USERNAME, JIRA_API_TOKEN); the server runs without ALLOW_GLOBAL_CRED_FALLBACK and refuses a request without credentials (HTTP 401).",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-atlassian-mcp-basic-auth-requirements-review",
+                                "name": "Atlassian MCP Basic Auth",
+                                "description": "The agent's MCP requests authenticate with Jira basic auth; the server refuses unauthenticated requests.",
+                                "auth-method": "basic",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "atlassian-mcp-server"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-jira",
+            "description": "Requirements review agent downloads the reviewed story's attachments and posts the review comment over the Jira REST API with basic auth (HTTPS).",
+            "controls": {
+                "jira-credential-origin-scope": {
+                    "description": "Jira credentials are sent only to attachment URLs whose scheme, host and port match JIRA_URL; attachments on another origin are skipped.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/credential-scope.requirement.json",
+                            "config": {
+                                "control-id": "quaia-jira-credential-origin-scope-requirements-review",
+                                "name": "Jira Credential Origin Scope",
+                                "description": "The attachment download sends Jira basic auth only to the configured Jira origin.",
+                                "allowed-origin": "JIRA_URL",
+                                "on-mismatch": "skip",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "jira"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-qdrant",
+            "description": "Requirements review agent runs scoped dense retrieval over the Confluence and SharePoint document collections, reads the page images of the retrieved attachment pages and checks the collections' embedding model identity in the metadata collection (REST over HTTPS).",
+            "controls": {
+                "vector-db-api-key": {
+                    "description": "Calls to Qdrant carry the shared QDRANT_API_KEY when one is configured.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-api-key",
+                                "name": "Qdrant API Key",
+                                "description": "Every client into the vector database authenticates with the shared QDRANT_API_KEY when one is configured.",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "qdrant"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-embedding",
+            "description": "Requirements review agent embeds its focused retrieval queries through the embedding service (HTTPS).",
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Calls to the embedding service carry the shared internal X-API-Key.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-embedding",
+                                "name": "Internal Service API Key",
+                                "description": "Calls to the embedding service carry the shared X-API-Key (INTERNAL_SERVICE_API_KEY).",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "embedding-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-prompt-guard",
+            "description": "Requirements review agent screens the text of every model request through the prompt guard service when the prompt injection check is enabled (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "prompt-guard-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-deployed-cloud-run",
+            "description": "Requirements review agent runs on Cloud Run with internal ingress.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "requirements-review-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-otel",
+            "description": "Requirements review agent exports its per-task token-usage metrics to the OpenTelemetry collector (OTLP).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "otel-collector"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-test-case-design-agent",
+            "description": "Orchestrator discovers and health-checks the test case design agent and sends it one design task per story over A2A, with the story key as the task's data part (HTTPS to Cloud Run with internal ingress).",
+            "relationship-type": {
+                "interacts": {
+                    "actor": "orchestrator",
+                    "nodes": [
+                        "test-case-design-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-llm",
+            "description": "Test case design agent and its generation, review, duplicate judge and classification sub-agents call the LLM provider (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "llm-provider"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-jira",
+            "description": "Test case design agent reads the story's text and ID and downloads its attachments over the Jira REST API with basic auth, and comments on the story once when its design fails; with Xray it also creates, links, comments, labels and transitions the test issues there (HTTPS).",
+            "controls": {
+                "jira-credential-origin-scope": {
+                    "description": "Jira credentials are sent only to attachment URLs whose scheme, host and port match JIRA_URL; attachments on another origin are skipped.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/credential-scope.requirement.json",
+                            "config": {
+                                "control-id": "quaia-jira-credential-origin-scope-test-case-design",
+                                "name": "Jira Credential Origin Scope",
+                                "description": "The attachment download sends Jira basic auth only to the configured Jira origin.",
+                                "allowed-origin": "JIRA_URL",
+                                "on-mismatch": "skip",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "jira"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-test-management",
+            "description": "Test case design agent saves the designed test cases linked to the story, appends their review comments, sets their review status and adds the labels of their classification (Zephyr Scale REST, or Xray GraphQL with Jira REST; HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "test-management-system"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-qdrant",
+            "description": "Test case design agent searches the project's saved test cases in the test case collection for duplicates of its final test cases and checks the collection's embedding model identity in the metadata collection (REST over HTTPS).",
+            "controls": {
+                "vector-db-api-key": {
+                    "description": "Calls to Qdrant carry the shared QDRANT_API_KEY when one is configured.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-api-key",
+                                "name": "Qdrant API Key",
+                                "description": "Every client into the vector database authenticates with the shared QDRANT_API_KEY when one is configured.",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "qdrant"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-embedding",
+            "description": "Test case design agent embeds the texts of its final test cases for the duplicate search through the embedding service (HTTPS).",
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Calls to the embedding service carry the shared internal X-API-Key.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-embedding",
+                                "name": "Internal Service API Key",
+                                "description": "Calls to the embedding service carry the shared X-API-Key (INTERNAL_SERVICE_API_KEY).",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "embedding-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-prompt-guard",
+            "description": "Test case design agent screens the text of every model request through the prompt guard service when the prompt injection check is enabled (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "prompt-guard-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-deployed-cloud-run",
+            "description": "Test case design agent runs on Cloud Run with internal ingress.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "test-case-design-agent"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-otel",
+            "description": "Test case design agent exports its per-task token-usage metrics to the OpenTelemetry collector (OTLP).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "otel-collector"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-rag-sync-service",
+            "description": "Orchestrator acquires the scope lock and starts the RAG sync job execution with per-execution container argument overrides (scope options and lock token), or calls the local sync service in local mode; before every test case design it does so for the story's project and waits until that sync ended.",
+            "controls": {
+                "job-invocation-iam": {
+                    "description": "The orchestrator's runtime service account may only run the sync job with overrides (least privilege, scoped to the job).",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/job-invocation.requirement.json",
+                            "config": {
+                                "control-id": "quaia-rag-sync-job-invocation",
+                                "name": "RAG Sync Job Invocation IAM",
+                                "description": "The orchestrator's runtime identity holds run.jobs.runWithOverrides on the sync job only.",
+                                "role": "roles/run.jobsExecutorWithOverrides",
+                                "permissions": [
+                                    "run.jobs.runWithOverrides"
+                                ],
+                                "scoped-to": "rag-sync-job",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "interacts": {
+                    "actor": "orchestrator",
+                    "nodes": [
+                        "rag-sync-service"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-qdrant",
+            "description": "RAG sync service writes the Jira issue, test case, Confluence and SharePoint collections (collections, payload indexes, points, payload updates, deletions) and the metadata collection (model identity, scope locks, cursors, fingerprints, outcomes) over Qdrant's REST API.",
+            "controls": {
+                "vector-db-api-key": {
+                    "description": "Calls to Qdrant carry the shared QDRANT_API_KEY when one is configured.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-api-key",
+                                "name": "Qdrant API Key",
+                                "description": "Every client into the vector database authenticates with the shared QDRANT_API_KEY when one is configured.",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "qdrant"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-embedding",
+            "description": "RAG sync service embeds every indexed text through the embedding service, one call per batch (HTTPS).",
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Calls to the embedding service carry the shared internal X-API-Key.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-embedding",
+                                "name": "Internal Service API Key",
+                                "description": "Calls to the embedding service carry the shared X-API-Key (INTERNAL_SERVICE_API_KEY).",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "embedding-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-jira",
+            "description": "RAG sync service searches the issues of a project by JQL over the Jira Cloud REST API with basic auth (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "jira"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-test-management",
+            "description": "RAG sync service lists the test cases of a project with their status (Zephyr Scale REST, or Xray GraphQL) for the full resync of the test case collection (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "test-management-system"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-confluence",
+            "description": "RAG sync service lists the pages and attachments of a space, reads page bodies in storage format and downloads attachments over the Confluence REST API v2 with basic auth; a download redirected to another origin is followed without the credentials (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "confluence"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-sharepoint",
+            "description": "RAG sync service enumerates a drive by delta and downloads its files through the Microsoft Graph API with app-only access (HTTPS).",
+            "controls": {
+                "graph-oauth-client-credentials": {
+                    "description": "Graph access uses Entra app-only (client-credentials) tokens; the least-privilege Sites.Selected application permission is granted per site.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-graph-oauth-client-credentials",
+                                "name": "Graph OAuth Client Credentials",
+                                "description": "Calls to Microsoft Graph authenticate with an app-only OAuth 2.0 client-credentials access token requested from the Entra token endpoint.",
+                                "auth-method": "oauth2",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                },
+                "graph-credential-origin-scope": {
+                    "description": "The Graph bearer token is sent only to URLs whose scheme, host and port match SHAREPOINT_GRAPH_BASE_URL; a stored delta link on another origin is refused and a full enumeration starts instead.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/credential-scope.requirement.json",
+                            "config": {
+                                "control-id": "quaia-graph-credential-origin-scope-rag-sync",
+                                "name": "Graph Credential Origin Scope",
+                                "description": "The delta enumeration sends the app-only Graph token only to the configured Graph origin, never to a delta link taken from response data that names another origin.",
+                                "allowed-origin": "SHAREPOINT_GRAPH_BASE_URL",
+                                "on-mismatch": "skip",
+                                "enforced": true
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "sharepoint"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-deployed-cloud-run",
+            "description": "The RAG sync service's command-line runner is deployed as the Cloud Run job rag-sync-job; the local sync service is local only.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "rag-sync-service"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-prompt-guard-deployed-cloud-run",
+            "description": "The prompt guard service is deployed as the internal Cloud Run service prompt-guard-service.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "prompt-guard-service"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-embedding-deployed-cloud-run",
+            "description": "The embedding service is deployed as the internal Cloud Run service embedding-service.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "embedding-service"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-requirements-review-agent-document-conversion",
+            "description": "Requirements review agent converts the office attachments of the reviewed Jira issue through the document conversion service (HTTPS) before the model reads them.",
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Calls to the document conversion service carry the shared internal X-API-Key.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-document-conversion",
+                                "name": "Internal Service API Key",
+                                "description": "Calls to the document conversion service carry the shared X-API-Key (INTERNAL_SERVICE_API_KEY).",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "requirements-review-agent"
+                    },
+                    "destination": {
+                        "node": "document-conversion-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-test-case-design-agent-document-conversion",
+            "description": "Test case design agent converts the office attachments of the story through the document conversion service (HTTPS) before the model reads them.",
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Calls to the document conversion service carry the shared internal X-API-Key.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-document-conversion",
+                                "name": "Internal Service API Key",
+                                "description": "Calls to the document conversion service carry the shared X-API-Key (INTERNAL_SERVICE_API_KEY).",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "test-case-design-agent"
+                    },
+                    "destination": {
+                        "node": "document-conversion-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-rag-sync-service-document-conversion",
+            "description": "RAG sync service converts the office files it ingests through the document conversion service (HTTPS) before extracting their pages.",
+            "controls": {
+                "internal-service-api-key": {
+                    "description": "Calls to the document conversion service carry the shared internal X-API-Key.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-internal-api-key-document-conversion",
+                                "name": "Internal Service API Key",
+                                "description": "Calls to the document conversion service carry the shared X-API-Key (INTERNAL_SERVICE_API_KEY).",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "rag-sync-service"
+                    },
+                    "destination": {
+                        "node": "document-conversion-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-document-conversion-deployed-cloud-run",
+            "description": "The document conversion service is deployed as the internal Cloud Run service document-conversion-service.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "document-conversion-service"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-jira-webhook-orchestrator",
+            "description": "Jira automation (or a CI/CD system) calls the orchestrator's workflow routes to start the requirements review, the test case design, the test execution and the RAG syncs (HTTPS, X-API-Key).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "jira"
+                    },
+                    "destination": {
+                        "node": "orchestrator"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-operator-dashboard",
+            "description": "The operator monitors agents, tasks, logs, errors and sync outcomes on the orchestrator's dashboard (HTTPS, JWT login, SSE streams) and starts a manual agent discovery.",
+            "relationship-type": {
+                "interacts": {
+                    "actor": "operator",
+                    "nodes": [
+                        "orchestrator"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-llm",
+            "description": "Orchestrator calls the LLM provider to route a task to one agent, to select every agent suitable for a test label and to extract the structured result of a test execution.",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "orchestrator"
+                    },
+                    "destination": {
+                        "node": "llm-provider"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-prompt-guard",
+            "description": "Orchestrator screens its model requests with the prompt guard service when PROMPT_INJECTION_CHECK_ENABLED is set (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "orchestrator"
+                    },
+                    "destination": {
+                        "node": "prompt-guard-service"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-qdrant",
+            "description": "Orchestrator takes and releases the RAG sync scope locks and reads the sync outcomes in the metadata collection, and persists the dashboard's task, error and log history as payload-only records when DASHBOARD_PERSISTENCE_ENABLED is set (HTTPS, API key).",
+            "controls": {
+                "vector-db-api-key": {
+                    "description": "Calls to Qdrant carry the shared QDRANT_API_KEY when one is configured.",
+                    "requirements": [
+                        {
+                            "requirement-url": "https://quaia.finos.calm/controls/authentication.requirement.json",
+                            "config": {
+                                "control-id": "quaia-qdrant-api-key",
+                                "name": "Qdrant API Key",
+                                "description": "Every client into the vector database authenticates with the shared QDRANT_API_KEY when one is configured.",
+                                "auth-method": "api-key",
+                                "enforced": false
+                            }
+                        }
+                    ]
+                }
+            },
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "orchestrator"
+                    },
+                    "destination": {
+                        "node": "qdrant"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-test-management",
+            "description": "Orchestrator reads the test cases ready for execution and single test cases, creates the test plan of a run and uploads its executions with their incident links to Zephyr Scale or Xray (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "orchestrator"
+                    },
+                    "destination": {
+                        "node": "test-management-system"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-otel",
+            "description": "Orchestrator exports the GenAI token usage and cost metrics of its model calls when OPEN_TELEMETRY_URL is set (OTLP).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "orchestrator"
+                    },
+                    "destination": {
+                        "node": "otel-collector"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-deployed-cloud-run",
+            "description": "The orchestrator is deployed as the Cloud Run service orchestrator with one instance at most, since its registry and task state live in the process.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "orchestrator"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-orchestrator-jira",
+            "description": "Orchestrator reads, labels and moves the Xray test cases, which are Jira issues, over the Jira REST API when the test management system is Xray (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "orchestrator"
+                    },
+                    "destination": {
+                        "node": "jira"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-atlassian-mcp-jira",
+            "description": "The Atlassian MCP server communicates with the external Jira instance (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "atlassian-mcp-server"
+                    },
+                    "destination": {
+                        "node": "jira"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-atlassian-mcp-confluence",
+            "description": "The Atlassian MCP server reads Confluence content over the Confluence REST API (HTTPS).",
+            "relationship-type": {
+                "connects": {
+                    "source": {
+                        "node": "atlassian-mcp-server"
+                    },
+                    "destination": {
+                        "node": "confluence"
+                    }
+                }
+            }
+        },
+        {
+            "unique-id": "rel-qdrant-deployed-cloud-run",
+            "description": "The Qdrant vector database is deployed as a Cloud Run service of the QuAIA deployment.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "qdrant"
+                    ]
+                }
+            }
+        },
+        {
+            "unique-id": "rel-atlassian-mcp-deployed-cloud-run",
+            "description": "The Atlassian MCP server is deployed as a Cloud Run service of the QuAIA deployment.",
+            "relationship-type": {
+                "deployed-in": {
+                    "container": "cloud-run",
+                    "nodes": [
+                        "atlassian-mcp-server"
+                    ]
+                }
+            }
+        }
+    ]
+}

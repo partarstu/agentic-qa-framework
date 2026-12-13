@@ -1,0 +1,4 @@
+<configuration>
+    <property name="SERVICE_NAME" value="document_conversion_service"/>
+    <include resource="logback-structured.xml"/>
+</configuration>

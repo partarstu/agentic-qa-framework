@@ -1,0 +1,2863 @@
+{
+ "chunks": [
+  {
+   "name": "corpus page 6606",
+   "markdown": "# Password Reset Requirements\n\nOverview of the password reset feature.\n\n### Reset Link Policy\n\n- A reset link stays valid for 60 minutes.\n- At most 3 reset requests per account per hour.\n\n### Security Considerations\n\n> Reset links are single-use and bound to the requesting session.\n\n### Rate Limits\n\n| Scenario | Limit |\n| --- | --- |\n| Requests per hour | 3 |",
+   "title": "Password Reset Requirements",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "Overview of the password reset feature.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "- A reset link stays valid for 60 minutes.\n- At most 3 reset requests per account per hour.",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "> Reset links are single-use and bound to the requesting session.",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "| Scenario | Limit |\n| --- | --- |\n| Requests per hour | 3 |",
+      "index": 3
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "Overview of the password reset feature.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "- A reset link stays valid for 60 minutes.",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "- At most 3 reset requests per account per hour.",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "> Reset links are single-use and bound to the requesting session.",
+      "index": 3
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "| Scenario | Limit |\n| --- | --- |\n| Requests per hour | 3 |",
+      "index": 4
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "Overview of",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "the",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "password",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "reset",
+      "index": 3
+     },
+     {
+      "breadcrumb": "Password Reset Requirements",
+      "text": "feature.",
+      "index": 4
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "-",
+      "index": 5
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "A",
+      "index": 6
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 7
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 8
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 9
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 10
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 11
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "l",
+      "index": 12
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "i",
+      "index": 13
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "n",
+      "index": 14
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "k",
+      "index": 15
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 16
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 17
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "a",
+      "index": 18
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "y",
+      "index": 19
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 20
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "v",
+      "index": 21
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "a",
+      "index": 22
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "l",
+      "index": 23
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "i",
+      "index": 24
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "d",
+      "index": 25
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "f",
+      "index": 26
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "o",
+      "index": 27
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 28
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "6",
+      "index": 29
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "0",
+      "index": 30
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "m",
+      "index": 31
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "i",
+      "index": 32
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "n",
+      "index": 33
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "u",
+      "index": 34
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 35
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 36
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 37
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": ".",
+      "index": 38
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "-",
+      "index": 39
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "A",
+      "index": 40
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 41
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "m",
+      "index": 42
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "o",
+      "index": 43
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 44
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 45
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "3",
+      "index": 46
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 47
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 48
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 49
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 50
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 51
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 52
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 53
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "q",
+      "index": 54
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "u",
+      "index": 55
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 56
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 57
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 58
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "s",
+      "index": 59
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "p",
+      "index": 60
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 61
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 62
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "a",
+      "index": 63
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "c",
+      "index": 64
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "c",
+      "index": 65
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "o",
+      "index": 66
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "u",
+      "index": 67
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "n",
+      "index": 68
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "t",
+      "index": 69
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "p",
+      "index": 70
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "e",
+      "index": 71
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 72
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "h",
+      "index": 73
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "o",
+      "index": 74
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "u",
+      "index": 75
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": "r",
+      "index": 76
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Reset Link Policy",
+      "text": ".",
+      "index": 77
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": ">",
+      "index": 78
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "R",
+      "index": 79
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 80
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 81
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 82
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "t",
+      "index": 83
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "l",
+      "index": 84
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "i",
+      "index": 85
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "n",
+      "index": 86
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "k",
+      "index": 87
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 88
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "a",
+      "index": 89
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "r",
+      "index": 90
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 91
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 92
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "i",
+      "index": 93
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "n",
+      "index": 94
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "g",
+      "index": 95
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "l",
+      "index": 96
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 97
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "-",
+      "index": 98
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "u",
+      "index": 99
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 100
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 101
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "a",
+      "index": 102
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "n",
+      "index": 103
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "d",
+      "index": 104
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "b",
+      "index": 105
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "o",
+      "index": 106
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "u",
+      "index": 107
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "n",
+      "index": 108
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "d",
+      "index": 109
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "t",
+      "index": 110
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "o",
+      "index": 111
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "t",
+      "index": 112
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "h",
+      "index": 113
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 114
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "r",
+      "index": 115
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 116
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "q",
+      "index": 117
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "u",
+      "index": 118
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 119
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 120
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "t",
+      "index": 121
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "i",
+      "index": 122
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "n",
+      "index": 123
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "g",
+      "index": 124
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 125
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "e",
+      "index": 126
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 127
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "s",
+      "index": 128
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "i",
+      "index": 129
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "o",
+      "index": 130
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": "n",
+      "index": 131
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Security Considerations",
+      "text": ".",
+      "index": 132
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 133
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "S",
+      "index": 134
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "c",
+      "index": 135
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "e",
+      "index": 136
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "n",
+      "index": 137
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "a",
+      "index": 138
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "r",
+      "index": 139
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "i",
+      "index": 140
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "o",
+      "index": 141
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 142
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "L",
+      "index": 143
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "i",
+      "index": 144
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "m",
+      "index": 145
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "i",
+      "index": 146
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "t",
+      "index": 147
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 148
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 149
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "-",
+      "index": 150
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "-",
+      "index": 151
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "-",
+      "index": 152
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 153
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "-",
+      "index": 154
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "-",
+      "index": 155
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "-",
+      "index": 156
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 157
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 158
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "R",
+      "index": 159
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "e",
+      "index": 160
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "q",
+      "index": 161
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "u",
+      "index": 162
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "e",
+      "index": 163
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "s",
+      "index": 164
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "t",
+      "index": 165
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "s",
+      "index": 166
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "p",
+      "index": 167
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "e",
+      "index": 168
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "r",
+      "index": 169
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "h",
+      "index": 170
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "o",
+      "index": 171
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "u",
+      "index": 172
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "r",
+      "index": 173
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 174
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "3",
+      "index": 175
+     },
+     {
+      "breadcrumb": "Password Reset Requirements > Rate Limits",
+      "text": "|",
+      "index": 176
+     }
+    ]
+   }
+  },
+  {
+   "name": "corpus page 7707",
+   "markdown": "# Rename Candidate\n\n### Section\n\nStable page text.",
+   "title": "Rename Candidate",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Rename Candidate > Section",
+      "text": "Stable page text.",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Rename Candidate > Section",
+      "text": "Stable page text.",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Rename Candidate > Section",
+      "text": "Stable page",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Rename Candidate > Section",
+      "text": "text.",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "headings paragraphs and lists",
+   "markdown": "# Title\n\n## Title\n\nIntro text.\n\n### Section\n\n- one\n- two\n\n1. first\n2. second",
+   "title": "Title",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Title > Title",
+      "text": "Intro text.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Title > Title > Section",
+      "text": "- one\n- two\n\n1. first\n2. second",
+      "index": 1
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Title > Title",
+      "text": "Intro text.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Title > Title > Section",
+      "text": "- one\n- two\n\n1. first\n2. second",
+      "index": 1
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Title > Title",
+      "text": "Intro text.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Title > Title > Section",
+      "text": "- one\n- two",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Title > Title > Section",
+      "text": "1. first",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Title > Title > Section",
+      "text": "2. second",
+      "index": 3
+     }
+    ]
+   }
+  },
+  {
+   "name": "heading levels shift down and stop at six",
+   "markdown": "# Levels\n\n## One\n\n### Two\n\n#### Three\n\n##### Four\n\n###### Five\n\n###### Six\n\nx",
+   "title": "Levels",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Levels > One > Two > Three > Four > Six",
+      "text": "x",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Levels > One > Two > Three > Four > Six",
+      "text": "x",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Levels > One > Two > Three > Four > Six",
+      "text": "x",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "inline formatting",
+   "markdown": "# T\n\na\nb **bold** **b2** *em* *it* `x < y`  ` `",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "a\nb **bold** **b2** *em* *it* `x < y`  ` `",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "a\nb **bold** **b2** *em* *it* `x < y`  ` `",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "a",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "b **bold** **b2** *em* *it* `x < y` ",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "` `",
+      "index": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "unclosed br keeps what follows",
+   "markdown": "# T\n\nfirst\nsecond\n\nthird",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "first\nsecond\n\nthird",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "first\nsecond\n\nthird",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "first\nsecond\n\nthird",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "table",
+   "markdown": "# T\n\n| Key | Value |\n| --- | --- |\n| a | 1 |",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "| Key | Value |\n| --- | --- |\n| a | 1 |",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "| Key | Value |\n| --- | --- |\n| a | 1 |",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "| Key | Value |\n| --- | --- |",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "| a | 1 |",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "table cells header first padded line breaks",
+   "markdown": "# T\n\n| h1 | d1 |  |\n| --- | --- | --- |\n| only |  |  |\n| line break | p1    p2 | x |",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "| h1 | d1 |  |\n| --- | --- | --- |\n| only |  |  |\n| line break | p1    p2 | x |",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "| h1 | d1 |  |\n| --- | --- | --- |\n| only |  |  |\n| line break | p1    p2 | x |",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "| h1 | d1 |  |\n| --- | --- | --- |",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "| only |  |  |",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "| line break | p1    p2 | x |",
+      "index": 2
+     }
+    ]
+   }
+  },
+  {
+   "name": "nested table",
+   "markdown": "# T\n\n| outer  | inner | | --- | | b |\n| --- | --- |",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "| outer  | inner | | --- | | b |\n| --- | --- |",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "| outer  | inner | | --- | | b |\n| --- | --- |",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "| outer  | inner | | --- | | b |",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "| --- | --- |",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "code macro default parameter",
+   "markdown": "# T\n\n```python\nprint('hi')\n```",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "```python\nprint('hi')\n```",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "```python\nprint('hi')\n```",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "```python\nprint('hi')\n```",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "code macro named language tabs and blank lines",
+   "markdown": "# T\n\n```python\ndef f():\n    if x:\n\n\n        return 1\n    return 2\n```",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "```python\ndef f():\n    if x:\n\n\n        return 1\n    return 2\n```",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "```python\ndef f():\n    if x:\n\n\n        return 1\n    return 2\n```",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "```python\ndef f():\n    if x:",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "        return 1\n    return 2\n```",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "code macro empty body",
+   "markdown": "# T\n\n```\n\n```",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "```\n\n```",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "```\n\n```",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "```\n\n```",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "code macro language blank falls back",
+   "markdown": "# T\n\n```sql\nselect 1\n```",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "```sql\nselect 1\n```",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "```sql\nselect 1\n```",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "```sql\nselect 1\n```",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "noformat and pre",
+   "markdown": "# T\n\nfirst\n  second\n\n```\na\n  b\n    c\n```\n\n```\n\n```",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "first\n  second\n\n```\na\n  b\n    c\n```\n\n```\n\n```",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "first\n  second\n\n```\na\n  b\n    c\n```\n\n```\n\n```",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "first\n  second\n\n```\na\n  b\n    c\n```",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "```\n\n```",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "container macro",
+   "markdown": "# T\n\n> Note text.",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> Note text.",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> Note text.",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> Note text.",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "every box quoted",
+   "markdown": "# T\n\n> First paragraph.\n>\n> Second paragraph.\n>\n> - item",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> First paragraph.\n>\n> Second paragraph.\n>\n> - item",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> First paragraph.\n>\n> Second paragraph.\n>\n> - item",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> First paragraph.\n>",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "> Second paragraph.\n>\n> - item",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "box title only and empty box",
+   "markdown": "# T\n\n> Only Title",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> Only Title",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> Only Title",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> Only Title",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "box title first",
+   "markdown": "# T\n\n> Panel Title\n>\n> Body.",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> Panel Title\n>\n> Body.",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> Panel Title\n>\n> Body.",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> Panel Title\n>\n> Body.",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "nested boxes",
+   "markdown": "# T\n\n> > Left",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> > Left",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> > Left",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> > Left",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "nested macro parameters",
+   "markdown": "# T\n\n> Outer\n>\n> > Inner Title\n> >\n> > Inner",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> Outer\n>\n> > Inner Title\n> >\n> > Inner",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> Outer\n>\n> > Inner Title\n> >\n> > Inner",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> Outer\n>\n> > Inner Title\n> >",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "> > Inner",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "layout",
+   "markdown": "# T\n\n> Left\n>\n> more\n\n> Right\n\nAfter",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "> Left\n>\n> more\n\n> Right\n\nAfter",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "> Left\n>\n> more\n\n> Right\n\nAfter",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "> Left\n>\n> more\n\n> Right\n\nAfter",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "navigation macros dropped",
+   "markdown": "# T\n\nKept.",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "Kept.",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "Kept.",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "Kept.",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "status and date",
+   "markdown": "# T\n\nState: IN REVIEW due 2026-12-24 on 2026-01-02 none",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "State: IN REVIEW due 2026-12-24 on 2026-01-02 none",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "State: IN REVIEW due 2026-12-24 on 2026-01-02 none",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "State: IN REVIEW due 2026-12-24 on",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "2026-01-02 none",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "file macros",
+   "markdown": "# T\n\n[image: view-file.bin]\n\n[image: viewpdf.bin]\n\n[image: viewdoc.bin]\n\n[image: viewxls.bin]\n\n[image: viewppt.bin]",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: view-file.bin]\n\n[image: viewpdf.bin]\n\n[image: viewdoc.bin]\n\n[image: viewxls.bin]\n\n[image: viewppt.bin]",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: view-file.bin]\n\n[image: viewpdf.bin]\n\n[image: viewdoc.bin]\n\n[image: viewxls.bin]\n\n[image: viewppt.bin]",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: view-file.bin]",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: viewpdf.bin]",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: viewdoc.bin]",
+      "index": 2
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: viewxls.bin]",
+      "index": 3
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: viewppt.bin]",
+      "index": 4
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown macros",
+   "markdown": "# T\n\nMystery content\n\nplain fallback\n\n\n",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "Mystery content\n\nplain fallback",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "Mystery content\n\nplain fallback",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "Mystery content\n\nplain fallback",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "placeholders and task lists",
+   "markdown": "# T\n\nBeforeAfter.\n\nxy\n\nend",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "BeforeAfter.\n\nxy\n\nend",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "BeforeAfter.\n\nxy\n\nend",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "BeforeAfter.\n\nxy\n\nend",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "links and images",
+   "markdown": "# T\n\nLink text\n\n[image: diagram.png]",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "Link text\n\n[image: diagram.png]",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "Link text\n\n[image: diagram.png]",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "Link text\n\n[image: diagram.png]",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "shown files and images",
+   "markdown": "# T\n\n[image: spec.pdf]\n\n[image: picé.png] [image: diagram.png] [image: https://example.com/dir/] [image: default.png] [image: plain+name%2]  [image: bare.txt]",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: spec.pdf]\n\n[image: picé.png] [image: diagram.png] [image: https://example.com/dir/] [image: default.png] [image: plain+name%2]  [image: bare.txt]",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: spec.pdf]",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: picé.png] [image: diagram.png] [image: https://example.com/dir/] [image: default.png] [image: plain+name%2] ",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: bare.txt]",
+      "index": 2
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: spec.pdf]",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: picé.png] [image:",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "diagram.png] [image:",
+      "index": 2
+     },
+     {
+      "breadcrumb": "T",
+      "text": "https://example.com/dir/] [image:",
+      "index": 3
+     },
+     {
+      "breadcrumb": "T",
+      "text": "default.png] [image: plain+name%2] ",
+      "index": 4
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: bare.txt]",
+      "index": 5
+     }
+    ]
+   }
+  },
+  {
+   "name": "link forms",
+   "markdown": "# T\n\nthe data [image: x.pdf] Other Page plain body after",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "the data [image: x.pdf] Other Page plain body after",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "the data [image: x.pdf] Other Page plain body after",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "the data [image: x.pdf] Other Page",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "plain body after",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "nested lists",
+   "markdown": "# T\n\n- Alpha\n    - Alpha-1\n        - Alpha-1-a\n    - Alpha-2\n- Beta\n\n1. First\n    1. First-a\n    2. First-b\n2. Second",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "- Alpha\n    - Alpha-1\n        - Alpha-1-a\n    - Alpha-2\n- Beta\n\n1. First\n    1. First-a\n    2. First-b\n2. Second",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "- Alpha\n    - Alpha-1\n        - Alpha-1-a\n    - Alpha-2\n- Beta\n\n1. First\n    1. First-a\n    2. First-b\n2. Second",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "- Alpha\n    - Alpha-1",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "        - Alpha-1-a\n    - Alpha-2",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "- Beta",
+      "index": 2
+     },
+     {
+      "breadcrumb": "T",
+      "text": "1. First\n    1. First-a",
+      "index": 3
+     },
+     {
+      "breadcrumb": "T",
+      "text": "    2. First-b\n2. Second",
+      "index": 4
+     }
+    ]
+   }
+  },
+  {
+   "name": "list items with blocks and empty items",
+   "markdown": "# T\n\n1. one\n3. three a\n    \n    three b\n5. five\n\n- p\n    \n    - sub",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "1. one\n3. three a\n    \n    three b\n5. five\n\n- p\n    \n    - sub",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "1. one\n3. three a\n    \n    three b\n5. five\n\n- p\n    \n    - sub",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "1. one\n3. three a",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "    three b\n5. five\n\n- p\n\n    - sub",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "entities and whitespace",
+   "markdown": "# T\n\nA&B\n\nspaced\n\nend <tag> café a b\n\nx",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "A&B\n\nspaced\n\nend <tag> café a b\n\nx",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "A&B\n\nspaced\n\nend <tag> café a b\n\nx",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "A&B\n\nspaced\n\nend <tag> café a b\n\nx",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "line ends",
+   "markdown": "# T\n\none\ntwo\nthree\n\nfour",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "one\ntwo\nthree\n\nfour",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "one\ntwo\nthree\n\nfour",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "one\ntwo\nthree\n\nfour",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "time",
+   "markdown": "# T\n\nat 2026-01-01 later",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "at 2026-01-01 later",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "at 2026-01-01 later",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "at 2026-01-01 later",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "other elements and unclosed elements",
+   "markdown": "# T\n\na b\n\n| c |\n| --- |\n\nafter hr\n\n> cell\n\nunclosed **bold\n\nnext**",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "a b\n\n| c |\n| --- |\n\nafter hr\n\n> cell\n\nunclosed **bold\n\nnext**",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "a b\n\n| c |\n| --- |\n\nafter hr\n\n> cell\n\nunclosed **bold\n\nnext**",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "a b\n\n| c |\n| --- |\n\nafter hr\n\n> cell",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "unclosed **bold\n\nnext**",
+      "index": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "image url parameters",
+   "markdown": "# T\n\n[image: pic.png] [image: https://x/img/;v=2] [image: y.png;base64] [image: p q.png] [image: plain] [image: b.png;c] [image: c.png] [image: a.png]",
+   "title": "T",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: pic.png] [image: https://x/img/;v=2] [image: y.png;base64] [image: p q.png] [image: plain] [image: b.png;c] [image: c.png] [image: a.png]",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: pic.png] [image: https://x/img/;v=2] [image: y.png;base64] [image: p q.png] [image: plain] [image: b.png;c]",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: c.png] [image: a.png]",
+      "index": 1
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "T",
+      "text": "[image: pic.png] [image:",
+      "index": 0
+     },
+     {
+      "breadcrumb": "T",
+      "text": "https://x/img/;v=2] [image:",
+      "index": 1
+     },
+     {
+      "breadcrumb": "T",
+      "text": "y.png;base64] [image: p q.png]",
+      "index": 2
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: plain] [image: b.png;c]",
+      "index": 3
+     },
+     {
+      "breadcrumb": "T",
+      "text": "[image: c.png] [image: a.png]",
+      "index": 4
+     }
+    ]
+   }
+  },
+  {
+   "name": "plain text body",
+   "markdown": "# Plain\n\njust text",
+   "title": "Plain",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Plain",
+      "text": "just text",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Plain",
+      "text": "just text",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Plain",
+      "text": "just text",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "long page",
+   "markdown": "# Page\n\nIntro paragraph.\n\n## Big\n\nword word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \n\nShort after.\n\n### Deep\n\n- item 00 wwwwwwwwwwwwwwwwwwww\n- item 01 wwwwwwwwwwwwwwwwwwww\n- item 02 wwwwwwwwwwwwwwwwwwww\n- item 03 wwwwwwwwwwwwwwwwwwww\n- item 04 wwwwwwwwwwwwwwwwwwww\n- item 05 wwwwwwwwwwwwwwwwwwww\n- item 06 wwwwwwwwwwwwwwwwwwww\n- item 07 wwwwwwwwwwwwwwwwwwww\n- item 08 wwwwwwwwwwwwwwwwwwww\n- item 09 wwwwwwwwwwwwwwwwwwww\n- item 10 wwwwwwwwwwwwwwwwwwww\n- item 11 wwwwwwwwwwwwwwwwwwww\n\n## Code\n\n```python\n# not a heading\nx = 1\n```\n\n#### Skipped\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n\n## Long word\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\n## Unicode\n\n😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji \n\n#\n\nspans lines\n\n# Second title\n\n### Reset\n\nafter reset.\n",
+   "title": "Page",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Page",
+      "text": "Intro paragraph.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word \n\nShort after.",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 00 wwwwwwwwwwwwwwwwwwww\n- item 01 wwwwwwwwwwwwwwwwwwww\n- item 02 wwwwwwwwwwwwwwwwwwww\n- item 03 wwwwwwwwwwwwwwwwwwww\n- item 04 wwwwwwwwwwwwwwwwwwww\n- item 05 wwwwwwwwwwwwwwwwwwww\n- item 06 wwwwwwwwwwwwwwwwwwww\n- item 07 wwwwwwwwwwwwwwwwwwww\n- item 08 wwwwwwwwwwwwwwwwwwww\n- item 09 wwwwwwwwwwwwwwwwwwww\n- item 10 wwwwwwwwwwwwwwwwwwww\n- item 11 wwwwwwwwwwwwwwwwwwww",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Page > Code",
+      "text": "```python\n# not a heading\nx = 1\n```",
+      "index": 3
+     },
+     {
+      "breadcrumb": "Page > Code > Skipped",
+      "text": "| a | b |\n| --- | --- |\n| 1 | 2 |",
+      "index": 4
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "index": 5
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji",
+      "index": 6
+     },
+     {
+      "breadcrumb": "Page > Reset",
+      "text": "after reset.",
+      "index": 7
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Page",
+      "text": "Intro paragraph.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word word word word word word word",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word word word word word word word",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word word word word word word word",
+      "index": 3
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word word word word word word word",
+      "index": 4
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word word word word word word word",
+      "index": 5
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word word word word word word word word word word word ",
+      "index": 6
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "Short after.",
+      "index": 7
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 00 wwwwwwwwwwwwwwwwwwww\n- item 01 wwwwwwwwwwwwwwwwwwww\n- item 02 wwwwwwwwwwwwwwwwwwww",
+      "index": 8
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 03 wwwwwwwwwwwwwwwwwwww\n- item 04 wwwwwwwwwwwwwwwwwwww\n- item 05 wwwwwwwwwwwwwwwwwwww",
+      "index": 9
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 06 wwwwwwwwwwwwwwwwwwww\n- item 07 wwwwwwwwwwwwwwwwwwww\n- item 08 wwwwwwwwwwwwwwwwwwww",
+      "index": 10
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 09 wwwwwwwwwwwwwwwwwwww\n- item 10 wwwwwwwwwwwwwwwwwwww\n- item 11 wwwwwwwwwwwwwwwwwwww",
+      "index": 11
+     },
+     {
+      "breadcrumb": "Page > Code",
+      "text": "```python\n# not a heading\nx = 1\n```",
+      "index": 12
+     },
+     {
+      "breadcrumb": "Page > Code > Skipped",
+      "text": "| a | b |\n| --- | --- |\n| 1 | 2 |",
+      "index": 13
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "index": 14
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "index": 15
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "index": 16
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji",
+      "index": 17
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji 😀 emoji",
+      "index": 18
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji 😀 emoji",
+      "index": 19
+     },
+     {
+      "breadcrumb": "Page > Reset",
+      "text": "after reset.",
+      "index": 20
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Page",
+      "text": "Intro paragraph.",
+      "index": 0
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 1
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 2
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 3
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 4
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 5
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 6
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 7
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 8
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 9
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 10
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 11
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 12
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 13
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 14
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 15
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 16
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 17
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 18
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 19
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 20
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 21
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 22
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word",
+      "index": 23
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "word word word word word ",
+      "index": 24
+     },
+     {
+      "breadcrumb": "Page > Big",
+      "text": "Short after.",
+      "index": 25
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 00",
+      "index": 26
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 27
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 01",
+      "index": 28
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 29
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 02",
+      "index": 30
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 31
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 03",
+      "index": 32
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 33
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 04",
+      "index": 34
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 35
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 05",
+      "index": 36
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 37
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 06",
+      "index": 38
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 39
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 07",
+      "index": 40
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 41
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 08",
+      "index": 42
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 43
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 09",
+      "index": 44
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 45
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 10",
+      "index": 46
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 47
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "- item 11",
+      "index": 48
+     },
+     {
+      "breadcrumb": "Page > Big > Deep",
+      "text": "wwwwwwwwwwwwwwwwwwww",
+      "index": 49
+     },
+     {
+      "breadcrumb": "Page > Code",
+      "text": "```python\n# not a heading",
+      "index": 50
+     },
+     {
+      "breadcrumb": "Page > Code",
+      "text": "x = 1\n```",
+      "index": 51
+     },
+     {
+      "breadcrumb": "Page > Code > Skipped",
+      "text": "| a | b |",
+      "index": 52
+     },
+     {
+      "breadcrumb": "Page > Code > Skipped",
+      "text": "| --- | --- |",
+      "index": 53
+     },
+     {
+      "breadcrumb": "Page > Code > Skipped",
+      "text": "| 1 | 2 |",
+      "index": 54
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 55
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 56
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 57
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 58
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 59
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 60
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 61
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 62
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 63
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 64
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 65
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 66
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxxxxxxxxxx",
+      "index": 67
+     },
+     {
+      "breadcrumb": "Page > Long word",
+      "text": "xxxxxxxxxxxxxx",
+      "index": 68
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 69
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 70
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 71
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 72
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 73
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 74
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 75
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 76
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 77
+     },
+     {
+      "breadcrumb": "Page > Unicode",
+      "text": "😀 emoji 😀 emoji 😀 emoji",
+      "index": 78
+     },
+     {
+      "breadcrumb": "Page > Reset",
+      "text": "after reset.",
+      "index": 79
+     }
+    ]
+   }
+  },
+  {
+   "name": "only title",
+   "markdown": "# Page\n",
+   "title": "Page",
+   "chunks_by_max_tokens": {
+    "512": [],
+    "30": [],
+    "10": []
+   }
+  },
+  {
+   "name": "no headings",
+   "markdown": "  just text\n\nmore  ",
+   "title": "Page",
+   "chunks_by_max_tokens": {
+    "512": [
+     {
+      "breadcrumb": "Page",
+      "text": "just text\n\nmore",
+      "index": 0
+     }
+    ],
+    "30": [
+     {
+      "breadcrumb": "Page",
+      "text": "just text\n\nmore",
+      "index": 0
+     }
+    ],
+    "10": [
+     {
+      "breadcrumb": "Page",
+      "text": "just text\n\nmore",
+      "index": 0
+     }
+    ]
+   }
+  },
+  {
+   "name": "no content",
+   "markdown": "",
+   "title": "Page",
+   "chunks_by_max_tokens": {
+    "512": [],
+    "30": [],
+    "10": []
+   }
+  }
+ ],
+ "budget_splits": [
+  {
+   "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+   "breadcrumb": "Home > guide.pdf > page 1 of 3",
+   "budget": 80,
+   "pieces": [
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word word word word word word word word word",
+    "word "
+   ]
+  },
+  {
+   "text": "",
+   "breadcrumb": "b",
+   "budget": 80,
+   "pieces": []
+  },
+  {
+   "text": "short",
+   "breadcrumb": "b",
+   "budget": 80,
+   "pieces": [
+    "short"
+   ]
+  },
+  {
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "breadcrumb": "a breadcrumb longer than the budget",
+   "budget": 20,
+   "pieces": [
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ]
+  },
+  {
+   "text": "line one\nline two\n\nblock two",
+   "breadcrumb": "b",
+   "budget": 14,
+   "pieces": [
+    "line one",
+    "line two",
+    "block two"
+   ]
+  }
+ ]
+}

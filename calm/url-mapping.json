@@ -1,5 +1,9 @@
 {
   "https://quaia.finos.calm/controls/authentication.requirement.json": "controls/requirements/authentication.requirement.json",
   "https://quaia.finos.calm/controls/credential-scope.requirement.json": "controls/requirements/credential-scope.requirement.json",
-  "https://quaia.finos.calm/controls/job-invocation.requirement.json": "controls/requirements/job-invocation.requirement.json"
+  "https://quaia.finos.calm/controls/prompt-injection.requirement.json": "controls/requirements/prompt-injection.requirement.json",
+  "https://quaia.finos.calm/controls/job-invocation.requirement.json": "controls/requirements/job-invocation.requirement.json",
+  "https://quaia.finos.calm/controls/rate-limiting.requirement.json": "controls/requirements/rate-limiting.requirement.json",
+  "https://quaia.finos.calm/controls/network-isolation.requirement.json": "controls/requirements/network-isolation.requirement.json",
+  "https://quaia.finos.calm/controls/transport-encryption.requirement.json": "controls/requirements/transport-encryption.requirement.json"
 }

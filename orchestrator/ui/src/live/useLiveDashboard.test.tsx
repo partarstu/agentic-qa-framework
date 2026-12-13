@@ -22,8 +22,8 @@ const PATHS = { agents: '/api/dashboard/agents', summary: '/api/dashboard/summar
 
 const agent = (runningTaskIds: string[]): AgentInfo => ({
   id: 'design', name: 'Design', version: '1.0.0', description: '', url: 'http://design', status: runningTaskIds.length > 0 ? 'BUSY' : 'AVAILABLE',
-  capabilities: null, running_tasks: runningTaskIds.map((task_id) => ({ task_id, description: 'Design tests', start_time: '2026-10-16T10:00:00Z' })),
-  task_capacity: 2, broken_reason: null, stuck_task_id: null,
+  capabilities: null, runningTasks: runningTaskIds.map((taskId) => ({ taskId, description: 'Design tests', startTime: '2026-10-16T10:00:00Z' })),
+  taskCapacity: 2, brokenReason: null, stuckTaskId: null,
 });
 
 let agents: AgentInfo[] = [];
@@ -48,7 +48,7 @@ async function openStream() {
   await settle();
   const stream = FakeEventSource.latest();
   act(() => stream.open());
-  act(() => stream.emit('snapshot', { version: 1, agents: [], running_tasks: [] }));
+  act(() => stream.emit('snapshot', { version: 1, agents: [], runningTasks: [] }));
   return stream;
 }
 
@@ -87,7 +87,7 @@ describe('useLiveDashboard', () => {
 
     act(() => {
       for (let index = 0; index < 20; index += 1) {
-        stream.emit('task_done', { task_id: `task-${index}`, agent_id: 'design', status: index < 15 ? 'COMPLETED' : 'FAILED' });
+        stream.emit('taskDone', { taskId: `task-${index}`, agentId: 'design', status: index < 15 ? 'COMPLETED' : 'FAILED' });
       }
     });
     await act(() => vi.advanceTimersByTimeAsync(INVALIDATE_DELAY_MS));
@@ -118,7 +118,7 @@ describe('useLiveDashboard', () => {
     const { result } = renderDashboard();
     await settle();
     const stream = FakeEventSource.latest();
-    act(() => stream.emit('snapshot', { version: 1, agents: [], running_tasks: [{ task_id: 'task-1', agent_id: 'design', description: '', current_activity: null }] }));
+    act(() => stream.emit('snapshot', { version: 1, agents: [], runningTasks: [{ taskId: 'task-1', agentId: 'design', description: '', currentActivity: null }] }));
 
     await act(() => vi.advanceTimersByTimeAsync(ANNOUNCE_DELAY_MS + INVALIDATE_DELAY_MS));
 
@@ -127,8 +127,8 @@ describe('useLiveDashboard', () => {
   });
 
   it.each([
-    ['a reconnect snapshot', (stream: FakeEventSource) => stream.emit('snapshot', { version: 1, agents: [], running_tasks: [] })],
-    ['a gap', (stream: FakeEventSource) => stream.emit('gap', { reason: 'queue_overflow', since: 3, until: 3 })],
+    ['a reconnect snapshot', (stream: FakeEventSource) => stream.emit('snapshot', { version: 1, agents: [], runningTasks: [] })],
+    ['a gap', (stream: FakeEventSource) => stream.emit('gap', { reason: 'queueOverflow', since: 3, until: 3 })],
   ])('refetches every query on %s, but no loaded log page', async (_name, emit) => {
     renderDashboard();
     const stream = await openStream();
@@ -146,10 +146,10 @@ describe('useLiveDashboard', () => {
     const { result } = renderDashboard();
     const stream = await openStream();
 
-    act(() => stream.emit('agent_activity', { task_id: 'task-2', agent_id: 'design', text: 'Classifying 4/9' }));
+    act(() => stream.emit('agentActivity', { taskId: 'task-2', agentId: 'design', text: 'Classifying 4/9' }));
 
     expect(result.current.live.activity).toEqual([
-      { key: 1, task_id: 'task-2', agent_id: 'design', text: 'Classifying 4/9', receivedAt: Date.parse('2026-10-16T12:00:00Z') },
+      { key: 1, taskId: 'task-2', agentId: 'design', text: 'Classifying 4/9', receivedAt: Date.parse('2026-10-16T12:00:00Z') },
     ]);
     expect(result.current.streamStatus).toBe('open');
   });

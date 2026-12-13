@@ -32,8 +32,8 @@ interface Actions {
 export function dashboardCommands({ agents, tasks, select, openAgent, openTask, discover, showShortcuts, signOut }: Actions): Command[] {
   const commands: Command[] = VIEWS.map(({ id, label, Icon }) => ({ id: `view-${id}`, label, group: 'Go to', Icon, run: () => select(id) }));
   commands.push(...agents.map(({ id, name }): Command => ({ id: `agent-${id}`, label: name, group: 'Agent', Icon: Bot, run: () => openAgent(id) })));
-  commands.push(...tasks.map(({ task_id, agent_name, description }): Command => ({
-    id: `task-${task_id}`, label: description, group: `Task of ${agent_name}`, Icon: ListChecks, run: () => openTask(task_id),
+  commands.push(...tasks.map(({ taskId, agentName, description }): Command => ({
+    id: `task-${taskId}`, label: description, group: `Task of ${agentName}`, Icon: ListChecks, run: () => openTask(taskId),
   })));
   if (discover) {
     commands.push({ id: 'discover', label: 'Discover agents', group: 'Agents', Icon: Radar, run: discover });

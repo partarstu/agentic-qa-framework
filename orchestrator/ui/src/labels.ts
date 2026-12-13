@@ -6,7 +6,7 @@ import type { Tone } from './kit/Aspect';
 import type { AgentInfo, TaskInfo } from './types/dashboard';
 
 type AgentStatus = AgentInfo['status'];
-type BrokenReason = NonNullable<AgentInfo['broken_reason']>;
+type BrokenReason = NonNullable<AgentInfo['brokenReason']>;
 type TaskStatus = TaskInfo['status'];
 
 export const AGENT_STATUS_LABELS: Record<AgentStatus, string> = {
